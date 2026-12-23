@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAP Employee Journey Cloud — Journey Map v2</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #07090f;
+    color: #e8eaf6;
+    padding: 36px 40px;
+    min-width: 1700px;
+  }
+
+  /* ── HEADER ── */
+  .header { text-align:center; margin-bottom:36px; }
+  .header h1 { font-size:26px; font-weight:700; color:#fff; letter-spacing:.4px; }
+  .header .sub { font-size:12px; color:#8892b0; margin-top:5px; text-transform:uppercase; letter-spacing:1.2px; }
+  .header .tagline { font-size:13px; color:#64b5f6; margin-top:8px; font-style:italic; }
+
+  /* ── ROW LABEL ── */
+  .rl { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .rl span { font-size:10px; text-transform:uppercase; letter-spacing:1.4px; color:#8892b0; font-weight:700; white-space:nowrap; min-width:160px; }
+  .rl hr { flex:1; border:none; border-top:1px solid rgba(255,255,255,0.06); }
+
+  /* ── LIFECYCLE ── */
+  .tl { display:flex; align-items:center; justify-content:center; margin-bottom:28px; }
+  .stage { display:flex; flex-direction:column; align-items:center; flex:1; max-width:160px; }
+  .si {
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; border:3px solid transparent; position:relative; z-index:2;
+  }
+  .sl { font-size:10px; font-weight:700; text-align:center; margin-top:7px; text-transform:uppercase; letter-spacing:.7px; max-width:100px; }
+  .ss { font-size:9px; color:#8892b0; text-align:center; margin-top:2px; max-width:110px; }
+  .arr { flex:.35; height:2px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent); margin-top:-36px; position:relative; }
+  .arr::after { content:'▶'; position:absolute; right:-7px; top:-8px; font-size:9px; color:rgba(255,255,255,.25); }
+
+  .s1 .si { background:linear-gradient(135deg,#1565c0,#1e88e5); border-color:#42a5f5; } .s1 .sl { color:#42a5f5; }
+  .s2 .si { background:linear-gradient(135deg,#6a1b9a,#8e24aa); border-color:#ba68c8; } .s2 .sl { color:#ce93d8; }
+  .s3 .si { background:linear-gradient(135deg,#00695c,#00897b); border-color:#4db6ac; } .s3 .sl { color:#4db6ac; }
+  .s4 .si { background:linear-gradient(135deg,#e65100,#f4511e); border-color:#ff8a65; } .s4 .sl { color:#ff8a65; }
+  .s5 .si { background:linear-gradient(135deg,#283593,#3949ab); border-color:#7986cb; } .s5 .sl { color:#7986cb; }
+  .s6 .si { background:linear-gradient(135deg,#558b2f,#7cb342); border-color:#aed581; } .s6 .sl { color:#aed581; }
+  .s7 .si { background:linear-gradient(135deg,#4527a0,#5e35b1); border-color:#9575cd; } .s7 .sl { color:#9575cd; }
+  .s8 .si { background:linear-gradient(135deg,#ad1457,#e91e63); border-color:#f48fb1; } .s8 .sl { color:#f48fb1; }
+  .s9 .si { background:linear-gradient(135deg,#37474f,#546e7a); border-color:#90a4ae; } .s9 .sl { color:#90a4ae; }
+  .s10 .si{ background:linear-gradient(135deg,#1565c0,#0288d1); border-color:#4fc3f7; } .s10 .sl{ color:#4fc3f7; }
+
+  /* ── EMOTION ── */
+  .emo-box { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:16px 24px; margin-bottom:24px; }
+
+  /* ── AGENTS ── */
+  .agents { display:flex; gap:9px; margin-bottom:24px; }
+  .ac {
+    flex:1; border-radius:10px; padding:13px 14px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    position:relative; overflow:hidden;
+  }
+  .ac::before { content:''; position:absolute; top:0;left:0;right:0; height:3px; border-radius:10px 10px 0 0; }
+  .ac.coord::before  { background:linear-gradient(90deg,#f39c12,#e74c3c); }
+  .ac.orient::before { background:linear-gradient(90deg,#3498db,#9b59b6); }
+  .ac.mgr::before    { background:linear-gradient(90deg,#e74c3c,#f39c12); }
+  .ac.comp::before   { background:linear-gradient(90deg,#27ae60,#2ecc71); }
+  .ac.prov::before   { background:linear-gradient(90deg,#8e44ad,#3498db); }
+  .ac.mob::before    { background:linear-gradient(90deg,#2ecc71,#1abc9c); }
+  .ac.alum::before   { background:linear-gradient(90deg,#95a5a6,#7f8c8d); }
+  .an { font-size:11px; font-weight:700; color:#fff; margin-bottom:3px; }
+  .at { font-size:9px; margin-bottom:5px; }
+  .as { font-size:9px; color:#8892b0; line-height:1.4; }
+
+  /* ── TOUCHPOINTS ── */
+  .tp-row { display:flex; gap:0; margin-bottom:24px; }
+  .tpc { flex:1; max-width:160px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .chip { font-size:9px; padding:2px 6px; border-radius:9px; background:rgba(255,255,255,.07); color:#b0bec5; border:1px solid rgba(255,255,255,.1); text-align:center; white-space:nowrap; }
+  .chip.hi { background:rgba(100,181,246,.15); color:#64b5f6; border-color:rgba(100,181,246,.3); }
+
+  /* ── BEFORE / AFTER ── */
+  .ba-section { margin-bottom:24px; }
+  .ba-grid { display:flex; gap:0; }
+  .ba-col { flex:1; max-width:160px; }
+  .ba-col:not(:last-child) { border-right:1px solid rgba(255,255,255,.04); }
+
+  .ba-stage-hdr {
+    text-align:center; padding:5px 4px;
+    font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.7px;
+    background:rgba(255,255,255,.03); border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .ba-pair { padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
+  .ba-before, .ba-after { border-radius:6px; padding:6px 8px; }
+  .ba-before { background:rgba(231,76,60,.08); border:1px solid rgba(231,76,60,.2); }
+  .ba-after  { background:rgba(39,174,96,.08);  border:1px solid rgba(39,174,96,.2); }
+  .ba-tag { font-size:8px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; margin-bottom:3px; }
+  .ba-tag.red { color:#e74c3c; }
+  .ba-tag.grn { color:#2ecc71; }
+  .ba-text { font-size:9px; color:#b0bec5; line-height:1.4; }
+
+  /* ── API ── */
+  .api-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; }
+  .ai { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:8px; padding:10px 11px; }
+  .aname { font-size:10px; font-weight:700; color:#64b5f6; margin-bottom:3px; }
+  .adesc { font-size:9px; color:#8892b0; line-height:1.4; }
+  .badge { display:inline-block; font-size:8px; padding:1px 5px; border-radius:4px; margin-top:4px; font-weight:700; text-transform:uppercase; }
+  .b-ok   { background:rgba(39,174,96,.2);  color:#2ecc71; border:1px solid rgba(39,174,96,.4); }
+  .b-no   { background:rgba(231,76,60,.2);  color:#e74c3c; border:1px solid rgba(231,76,60,.4); }
+  .b-part { background:rgba(243,156,18,.2); color:#f39c12; border:1px solid rgba(243,156,18,.4); }
+
+  /* ── VISION ── */
+  .vision {
+    background:linear-gradient(135deg,rgba(21,101,192,.35),rgba(74,20,140,.35));
+    border:1px solid rgba(100,181,246,.2); border-radius:12px;
+    padding:18px 32px; text-align:center; margin-bottom:18px;
+  }
+  .vision p { font-size:14px; font-weight:700; color:#fff; }
+  .vision small { font-size:10px; color:#8892b0; margin-top:6px; display:block; }
+
+  .footer { text-align:center; font-size:9px; color:#4a5568; letter-spacing:.5px; }
+
+  .sbox { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:16px 24px; margin-bottom:24px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>SAP Employee Journey Cloud — Agentic OS · User Journey Map</h1>
+  <div class="sub">SuccessFactors Onboarding 2.0 &nbsp;·&nbsp; BTP &nbsp;·&nbsp; Joule Agents &nbsp;·&nbsp; SmartRecruiters</div>
+  <div class="tagline">"No employee waits &nbsp;·&nbsp; No manager guesses &nbsp;·&nbsp; No compliance gap goes undetected"</div>
+</div>
+
+<!-- 1. LIFECYCLE -->
+<div class="rl"><span>① Lifecycle stages</span><hr></div>
+<div class="tl">
+  <div class="stage s1"><div class="si">🎯</div><div class="sl">Candidate</div><div class="ss">Offer accepted</div></div><div class="arr"></div>
+  <div class="stage s2"><div class="si">📋</div><div class="sl">Pre-boarding</div><div class="ss">Day −30 to −1</div></div><div class="arr"></div>
+  <div class="stage s3"><div class="si">🚀</div><div class="sl">Day 1</div><div class="ss">Arrival & access</div></div><div class="arr"></div>
+  <div class="stage s4"><div class="si">📈</div><div class="sl">Ramp-up</div><div class="ss">30/60/90 days</div></div><div class="arr"></div>
+  <div class="stage s5"><div class="si">⚡</div><div class="sl">Productive</div><div class="ss">Fully contributing</div></div><div class="arr"></div>
+  <div class="stage s6"><div class="si">🔄</div><div class="sl">Internal Move</div><div class="ss">Role/location</div></div><div class="arr"></div>
+  <div class="stage s7"><div class="si">🌍</div><div class="sl">Global Mobility</div><div class="ss">Cross-border</div></div><div class="arr"></div>
+  <div class="stage s8"><div class="si">🚪</div><div class="sl">Offboarding</div><div class="ss">Exit / LOA</div></div><div class="arr"></div>
+  <div class="stage s9"><div class="si">🎓</div><div class="sl">Alumni</div><div class="ss">Post-employment</div></div><div class="arr"></div>
+  <div class="stage s10"><div class="si">♻️</div><div class="sl">Rehire</div><div class="ss">Boomerang hire</div></div>
+</div>
+
+<!-- 2. SENTIMENT -->
+<div class="rl"><span>② Employee sentiment</span><hr></div>
+<div class="emo-box">
+  <div style="display:flex;justify-content:space-around;margin-bottom:6px;">
+    <span style="font-size:20px;flex:1;text-align:center;">😊</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😰</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😅</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😤</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😎</span>
+    <span style="font-size:20px;flex:1;text-align:center;">🤔</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😬</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😔</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😐</span>
+    <span style="font-size:20px;flex:1;text-align:center;">😄</span>
+  </div>
+  <svg width="100%" height="72" viewBox="0 0 1600 72" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#4fc3f7"/>
+        <stop offset="15%"  stop-color="#e74c3c"/>
+        <stop offset="30%"  stop-color="#f39c12"/>
+        <stop offset="45%"  stop-color="#e67e22"/>
+        <stop offset="55%"  stop-color="#2ecc71"/>
+        <stop offset="65%"  stop-color="#3498db"/>
+        <stop offset="75%"  stop-color="#9b59b6"/>
+        <stop offset="85%"  stop-color="#e74c3c"/>
+        <stop offset="93%"  stop-color="#95a5a6"/>
+        <stop offset="100%" stop-color="#4fc3f7"/>
+      </linearGradient>
+      <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="rgba(100,181,246,.2)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,22 C100,17 130,58 240,53 C320,48 350,66 460,63 C540,61 570,17 680,11 C790,5 820,27 990,21 C1070,17 1130,54 1200,57 C1260,60 1320,46 1380,44 C1420,42 1480,15 1600,8 L1600,72 L0,72 Z" fill="url(#fg)"/>
+    <path d="M0,22 C100,17 130,58 240,53 C320,48 350,66 460,63 C540,61 570,17 680,11 C790,5 820,27 990,21 C1070,17 1130,54 1200,57 C1260,60 1320,46 1380,44 C1420,42 1480,15 1600,8"
+          fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0"    cy="22" r="5" fill="#4fc3f7"/>
+    <circle cx="160"  cy="53" r="5" fill="#e74c3c"/>
+    <circle cx="320"  cy="63" r="5" fill="#f39c12"/>
+    <circle cx="480"  cy="63" r="5" fill="#e67e22"/>
+    <circle cx="640"  cy="11" r="5" fill="#2ecc71"/>
+    <circle cx="800"  cy="21" r="5" fill="#3498db"/>
+    <circle cx="960"  cy="21" r="5" fill="#9b59b6"/>
+    <circle cx="1120" cy="57" r="5" fill="#e74c3c"/>
+    <circle cx="1280" cy="44" r="5" fill="#95a5a6"/>
+    <circle cx="1600" cy="8"  r="5" fill="#4fc3f7"/>
+  </svg>
+  <div style="display:flex;justify-content:space-around;margin-top:5px;">
+    <span style="font-size:8px;color:#4fc3f7;flex:1;text-align:center;">High excitement</span>
+    <span style="font-size:8px;color:#e74c3c;flex:1;text-align:center;">Peak anxiety</span>
+    <span style="font-size:8px;color:#f39c12;flex:1;text-align:center;">Confusion</span>
+    <span style="font-size:8px;color:#e67e22;flex:1;text-align:center;">Frustration</span>
+    <span style="font-size:8px;color:#2ecc71;flex:1;text-align:center;">Peak productivity</span>
+    <span style="font-size:8px;color:#3498db;flex:1;text-align:center;">Uncertainty</span>
+    <span style="font-size:8px;color:#9b59b6;flex:1;text-align:center;">Stress</span>
+    <span style="font-size:8px;color:#e74c3c;flex:1;text-align:center;">Disengagement</span>
+    <span style="font-size:8px;color:#95a5a6;flex:1;text-align:center;">Neutral</span>
+    <span style="font-size:8px;color:#4fc3f7;flex:1;text-align:center;">Re-energised</span>
+  </div>
+</div>
+
+<!-- 3. AGENTS -->
+<div class="rl"><span>③ Agent coverage</span><hr></div>
+<div class="agents">
+  <div class="ac coord">
+    <div class="an">🧠 Journey Coordinator</div>
+    <div class="at" style="color:#f39c12;">ALL STAGES · always-on</div>
+    <div class="as">Plans, delegates, monitors SLAs, escalates. The orchestration brain driving every agent.</div>
+  </div>
+  <div class="ac orient">
+    <div class="an">👋 Orientation Companion</div>
+    <div class="at" style="color:#64b5f6;">Pre-boarding → 90 days</div>
+    <div class="as">AI buddy, personalised first-week plan, FAQ, culture immersion, milestone check-ins.</div>
+  </div>
+  <div class="ac mgr">
+    <div class="an">🎯 Manager Coach</div>
+    <div class="at" style="color:#ff8a65;">Pre-boarding → Productive</div>
+    <div class="as">30/60/90 plan draft, meeting agendas, remote onboarding playbooks, coaching nudges.</div>
+  </div>
+  <div class="ac comp">
+    <div class="an">📜 Compliance Agent</div>
+    <div class="at" style="color:#4db6ac;">Pre-boarding + Global Mobility</div>
+    <div class="as">Country forms, visa reasoning, cross-border policy — drafts + routes to counsel.</div>
+  </div>
+  <div class="ac prov">
+    <div class="an">💻 Provisioning Agent</div>
+    <div class="at" style="color:#ce93d8;">Pre-boarding → Day 1</div>
+    <div class="as">IT, identity (Entra ID), facilities, payroll readiness. Auto-escalates delays.</div>
+  </div>
+  <div class="ac mob">
+    <div class="an">🔄 Mobility Agent</div>
+    <div class="at" style="color:#aed581;">Internal Move + Global</div>
+    <div class="as">Transition checklist, access re-provisioning, learning reassignment, notifications.</div>
+  </div>
+  <div class="ac alum">
+    <div class="an">🎓 Alumni Agent</div>
+    <div class="at" style="color:#90a4ae;">Offboarding → Rehire · Year 3</div>
+    <div class="as">Relationship, referrals, boomerang pipeline, contractor opportunities.</div>
+  </div>
+</div>
+
+<!-- 4. TOUCHPOINTS -->
+<div class="rl"><span>④ Touchpoints &amp; channels</span><hr></div>
+<div class="sbox" style="padding:12px 24px;">
+  <div class="tp-row">
+    <div class="tpc"><div class="chip hi">Winston/Joule</div><div class="chip">SmartRecruiters</div><div class="chip">Email offer</div></div>
+    <div class="tpc"><div class="chip hi">Teams/Outlook</div><div class="chip">SF Onboarding</div><div class="chip">SMS</div></div>
+    <div class="tpc"><div class="chip hi">Mobile app</div><div class="chip">Teams card</div><div class="chip">Badge/laptop</div></div>
+    <div class="tpc"><div class="chip hi">Joule chat</div><div class="chip">LMS portal</div><div class="chip">Mentoring</div></div>
+    <div class="tpc"><div class="chip hi">EC self-service</div><div class="chip">Performance</div><div class="chip">Analytics</div></div>
+    <div class="tpc"><div class="chip hi">Position change</div><div class="chip">LMS re-enrol</div><div class="chip">Slack/Teams</div></div>
+    <div class="tpc"><div class="chip hi">Global Assign API</div><div class="chip">Visa portal</div><div class="chip">Tax advisory</div></div>
+    <div class="tpc"><div class="chip hi">Exit survey</div><div class="chip">Knowledge capture</div><div class="chip">IT de-provision</div></div>
+    <div class="tpc"><div class="chip">Alumni portal</div><div class="chip">LinkedIn</div><div class="chip">Events</div></div>
+    <div class="tpc"><div class="chip hi">SmartRecruiters</div><div class="chip">Fast-track hire</div><div class="chip">Pre-fill EC</div></div>
+  </div>
+</div>
+
+<!-- 5. BEFORE / AFTER AI -->
+<div class="rl"><span>⑤ Before AI vs. After AI — pain point elimination</span><hr></div>
+<div class="ba-section">
+  <div class="ba-grid">
+
+    <!-- Candidate -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#42a5f5;">🎯 Candidate</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Manual offer letter, 3–5 day lag before any contact, candidate goes dark</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Winston triggers welcome journey within minutes of offer accept in SmartRecruiters</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pre-boarding -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#ce93d8;">📋 Pre-boarding</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">HR emails 12 attachments; IT ticket forgotten; laptop arrives after Day 1</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Coordinator auto-opens IT ticket, compliance forms, payroll setup in parallel. Escalates if Day 1 readiness drops below threshold</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#4db6ac;">🚀 Day 1</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">No access, no desk, manager forgot meeting, no-one to ask questions</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Orientation Companion is live from 8am. Manager Coach pre-booked welcome meeting. All access provisioned D−1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ramp-up -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#ff8a65;">📈 Ramp-up</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Generic LMS playlist, no 30/60/90 plan, manager ad-hoc, skills gap invisible</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Learning Agent assigns role-specific curriculum. Manager Coach surfaces 30/60/90 milestones. Workforce Insights flags productivity risk</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productive -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#7986cb;">⚡ Productive</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">HR disengages at 90 days. No signal on attrition risk. Manager on own</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Workforce Insights agent monitors signals. Coordinator stays warm with periodic nudges to manager. Surfaced in SAC dashboard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Internal Move -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#aed581;">🔄 Internal Move</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Internal hire treated as external. Old access lingers. No re-onboarding plan</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Mobility Agent detects Job Change event via ISC, triggers internal onboarding journey, re-provisions access, assigns new team curriculum</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Mobility -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#9575cd;">🌍 Global Mobility</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Manual visa lookup, spreadsheet tracking, missed tax filings, assignee confusion</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Compliance Agent identifies visa type, tax obligations, policy acks for Germany→US in minutes. Routes to counsel with pre-filled dossier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offboarding -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#f48fb1;">🚪 Offboarding</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Termination event triggers nothing. IT access stays active days later. Knowledge lost</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Termination ISC event triggers de-provisioning checklist, knowledge capture workflow, alumni relationship handoff — all same-day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alumni -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#90a4ae;">🎓 Alumni</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Zero contact post-exit. Boomerang hires re-enter as strangers. Referral pipeline cold</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">Alumni Agent maintains lightweight relationship: events, referral nudges, rehire signals. SAP's data advantage: tenure + skills verified</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rehire -->
+    <div class="ba-col">
+      <div class="ba-stage-hdr" style="color:#4fc3f7;">♻️ Rehire</div>
+      <div class="ba-pair">
+        <div class="ba-before">
+          <div class="ba-tag red">⚠ Before</div>
+          <div class="ba-text">Boomerang hire goes through full recruiting cycle. Prior EC data ignored. Day 1 reset</div>
+        </div>
+        <div class="ba-after">
+          <div class="ba-tag grn">✓ After</div>
+          <div class="ba-text">EC rehire API fast-tracks record. SmartRecruiters flags boomerang status. Coordinator skips completed onboarding steps. Time-to-productivity halved</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 6. API SURFACE -->
+<div class="rl"><span>⑥ SAP public API surface</span><hr></div>
+<div class="sbox">
+  <div class="api-grid">
+    <div class="ai"><div class="aname">SF Onboarding 2.0 OData</div><div class="adesc">Onboardee entity, task lists, form packages, notifications, custom data objects</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Employee Central OData v2</div><div class="adesc">PerPerson, EmpJob, EmpEmployment, position, compound employee, rehire</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Intelligent Services (ISC)</div><div class="adesc">Hire, Termination, Job Change, Return from LOA, Global Assignment lifecycle events</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Learning OData</div><div class="adesc">learningplan-service, course catalog, assignment, completion, skill mapping</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">BTP Advanced Event Mesh</div><div class="adesc">Async pub/sub event spine. Subscribes ISC events, fans out to all agents</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Joule Agents / Joule Studio</div><div class="adesc">Custom agent builder + orchestration runtime on BTP. Host for Coordinator + specialist agents</div><span class="badge b-part">Verify GA</span></div>
+    <div class="ai"><div class="aname">Integration Suite / CPI</div><div class="adesc">Bridge to ServiceNow, Entra ID, Ariba, M365. Pre-built iFlows for Onboarding → EC</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Global Assignment API (EC)</div><div class="adesc">Host/home assignment, country data, cross-border employee record management</div><span class="badge b-ok">Exists</span></div>
+    <div class="ai"><div class="aname">Compliance Forms API</div><div class="adesc">Country-scoped form package assignment exists — compliance reasoning corpus must be built</div><span class="badge b-part">Partial</span></div>
+    <div class="ai"><div class="aname">Alumni / Post-Employment</div><div class="adesc">No productised SAP alumni entity. Rehire covered by EC; post-employment relationship is a gap</div><span class="badge b-no">Build needed</span></div>
+  </div>
+</div>
+
+<!-- VISION -->
+<div class="vision">
+  <p>"The world's first AI operating system for the workforce — from offer accepted to alumni, one continuous intelligent journey."</p>
+  <small>SAP Employee Journey Cloud &nbsp;·&nbsp; Built on SuccessFactors Onboarding 2.0 + BTP + Joule Agents + SmartRecruiters</small>
+</div>
+
+<div class="footer">SAP Employee Journey Cloud &nbsp;·&nbsp; Agentic OS Design &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Confidential — Internal Use Only</div>
+
+</body>
+</html>

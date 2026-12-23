@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hire That Almost Got Lost — Grand Palms Resort, Orlando</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+    padding: 20px;
+  }
+
+  h1.title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #1a1a2e;
+    text-shadow: 3px 3px 0 #ffd700;
+    margin: 20px 0 4px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #666;
+    margin-bottom: 6px;
+    font-family: sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .location-tag {
+    text-align: center;
+    font-size: 0.8rem;
+    color: white;
+    background: #1a1a2e;
+    display: inline-block;
+    padding: 3px 16px;
+    border-radius: 20px;
+    font-family: sans-serif;
+    margin: 0 auto 28px;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 28px;
+  }
+
+  .comic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .panel {
+    background: white;
+    border: 3px solid #1a1a2e;
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    box-shadow: 5px 5px 0 #1a1a2e;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .panel.full-width { grid-column: span 2; }
+  .panel.accent-before { background: #fff3cd; }
+  .panel.accent-after  { background: #d4edda; }
+  .panel.accent-agent  { background: #cce5ff; }
+  .panel.accent-dark   { background: #1a1a2e; color: white; }
+  .panel.accent-resort { background: #f3e5f5; }
+
+  .panel-number {
+    position: absolute;
+    top: -14px;
+    left: 14px;
+    background: #1a1a2e;
+    color: #ffd700;
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: sans-serif;
+  }
+
+  .scene {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid #1a1a2e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .avatar-label {
+    font-size: 0.6rem;
+    font-family: sans-serif;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 3px;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .avatar-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  .bubble {
+    background: #f9f9f9;
+    border: 2px solid #1a1a2e;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    position: relative;
+    flex: 1;
+  }
+
+  .bubble.agent  { background: #e8f4fd; border-color: #2979ff; }
+  .bubble.worker { background: #fff8e1; border-color: #f9a825; }
+  .bubble.coord  { background: #fce4ec; border-color: #e91e63; }
+
+  .bubble::before {
+    content: '';
+    position: absolute;
+    left: -10px; top: 14px;
+    border: 6px solid transparent;
+    border-right-color: #1a1a2e;
+  }
+  .bubble.right::before {
+    left: auto; right: -10px;
+    border-right-color: transparent;
+    border-left-color: #1a1a2e;
+  }
+
+  .panel-caption {
+    font-size: 0.75rem;
+    color: #555;
+    font-family: sans-serif;
+    font-style: italic;
+    margin-top: 8px;
+    border-top: 1px dashed #ccc;
+    padding-top: 6px;
+  }
+
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .agent-row {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .agent-card {
+    background: white;
+    border: 2px solid #2979ff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 110px;
+    box-shadow: 3px 3px 0 #2979ff;
+  }
+
+  .agent-card .icon { font-size: 1.6rem; }
+  .agent-card .name { font-weight: bold; font-size: 0.88rem; color: #1a1a2e; margin: 3px 0 2px; }
+  .agent-card .role { font-size: 0.68rem; color: #555; font-family: sans-serif; }
+
+  .badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.7rem;
+    font-family: sans-serif;
+    margin: 2px 2px;
+  }
+  .badge.red   { background: #ffcdd2; color: #b71c1c; border: 1px solid #ef9a9a; }
+  .badge.green { background: #c8e6c9; color: #1b5e20; border: 1px solid #a5d6a7; }
+  .badge.blue  { background: #bbdefb; color: #0d47a1; border: 1px solid #90caf9; }
+  .badge.gold  { background: #fff9c4; color: #7a6300; border: 1px solid #fff176; }
+
+  .sms-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #1a1a2e;
+    font-family: sans-serif;
+    font-size: 0.78rem;
+  }
+
+  .sms-header {
+    background: #37474f;
+    color: white;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sms-body {
+    background: #eceff1;
+    padding: 10px 12px;
+  }
+
+  .sms-msg {
+    background: #e3f2fd;
+    border-radius: 10px 10px 10px 0;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+    border: 1px solid #bbdefb;
+  }
+
+  .sms-msg.sent {
+    background: #c8e6c9;
+    border-radius: 10px 10px 0 10px;
+    text-align: right;
+    border-color: #a5d6a7;
+    margin-left: 20px;
+  }
+
+  .sms-time { font-size: 0.65rem; color: #90a4ae; text-align: right; margin-top: 2px; }
+
+  .route-alert {
+    background: #fff3e0;
+    border: 2px solid #ff6f00;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.78rem;
+    font-family: sans-serif;
+  }
+  .route-alert .alert-title { font-weight: bold; color: #e65100; margin-bottom: 6px; }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+    gap: 10px;
+  }
+
+  .stat { text-align: center; }
+  .stat .number { font-size: 2rem; font-weight: bold; color: #ffd700; }
+  .stat .label  { font-size: 0.68rem; font-family: sans-serif; color: #bbb; letter-spacing: 1px; margin-top: 2px; }
+
+  .vs-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .vs-label { font-size: 1.4rem; font-weight: bold; color: #e91e63; text-align: center; padding-top: 24px; }
+
+  .before-col, .after-col {
+    font-size: 0.78rem;
+    font-family: sans-serif;
+    line-height: 1.8;
+  }
+
+  .before-col { color: #b71c1c; }
+  .after-col  { color: #1b5e20; }
+
+  .col-title {
+    font-weight: bold;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-family: sans-serif;
+  }
+
+  .timeline-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    border: 2px solid #1a1a2e;
+  }
+
+  .final-panel { text-align: center; padding: 20px; }
+  .final-panel .big-text { font-size: 1.3rem; color: #ffd700; margin: 10px 0; line-height: 1.6; }
+  .final-panel .small-text { font-size: 0.82rem; color: #bbb; font-family: sans-serif; margin-top: 10px; line-height: 1.7; }
+
+  .divider { text-align: center; font-size: 1.2rem; color: #2979ff; margin: 4px 0; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .info-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.78rem;
+    font-family: sans-serif;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="title">The Hire That Almost Got Lost</h1>
+<p class="subtitle">Carlos · New Valet Attendant &nbsp;|&nbsp; Luis · Onboarding Coordinator</p>
+<span class="location-tag">🏨 Grand Palms Resort &nbsp;·&nbsp; Orlando, Florida</span>
+
+<div class="comic-grid">
+
+  <!-- PANEL 1: The Offer -->
+  <div class="panel accent-resort">
+    <div class="panel-number">01</div>
+    <div class="panel-title">Thursday Evening — The Offer</div>
+    <div class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#f3e5f5;">🧑🏽</div>
+        <div class="avatar-label">Carlos</div>
+      </div>
+      <div class="bubble worker" style="flex:1">
+        "I got the job! Valet attendant at Grand Palms. Start Monday. But... nobody told me what to do next."
+      </div>
+    </div>
+    <div class="divider">↓</div>
+    <div class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#fce4ec;">👨🏻‍💼</div>
+        <div class="avatar-label">Luis</div>
+      </div>
+      <div class="bubble coord" style="flex:1">
+        "Back-to-back interviews all week. I'll get to Carlos's paperwork... eventually."
+      </div>
+    </div>
+    <div class="panel-caption">In the old world, Carlos would wait. Documents would pile up. Day one would be chaos.</div>
+  </div>
+
+  <!-- PANEL 2: Harmony steps in -->
+  <div class="panel accent-agent">
+    <div class="panel-number">02</div>
+    <div class="panel-title">One Hour Later — Harmony Arrives</div>
+    <div class="agent-row" style="margin-bottom:10px;">
+      <div class="agent-card">
+        <div class="icon">📥</div>
+        <div class="name">Gather</div>
+        <div class="role">Documents & forms</div>
+      </div>
+      <div class="agent-card">
+        <div class="icon">🧭</div>
+        <div class="name">Guide</div>
+        <div class="role">Answers & empathy</div>
+      </div>
+      <div class="agent-card">
+        <div class="icon">🔔</div>
+        <div class="name">Chase</div>
+        <div class="role">Reminders & nudges</div>
+      </div>
+      <div class="agent-card">
+        <div class="icon">🔀</div>
+        <div class="name">Route</div>
+        <div class="role">Escalates to Luis</div>
+      </div>
+      <div class="agent-card">
+        <div class="icon">✅</div>
+        <div class="name">Confirm</div>
+        <div class="role">Day-one readiness</div>
+      </div>
+    </div>
+    <div class="panel-caption">Luis doesn't have to do a thing yet. The agents have Carlos from the moment he accepted.</div>
+  </div>
+
+  <!-- PANEL 3: Gather's first message -->
+  <div class="panel">
+    <div class="panel-number">03</div>
+    <div class="panel-title">Gather — Not a Form. A Hello.</div>
+    <div class="sms-wrap">
+      <div class="sms-header">📱 SMS · Grand Palms Resort Onboarding</div>
+      <div class="sms-body">
+        <div class="sms-msg">
+          "Hi Carlos 👋 Congratulations — we're genuinely glad you're joining the team. I'm here to help you get everything sorted before Monday so there are no surprises. This won't take long, and if anything feels confusing — even late at night — just reply here."
+        </div>
+        <div class="sms-time">Thu 8:41 PM · Delivered ✓✓</div>
+      </div>
+    </div>
+    <div class="panel-caption">First message isn't a link to a portal. It's a welcome.</div>
+  </div>
+
+  <!-- PANEL 4: Guide handles the MVR question -->
+  <div class="panel">
+    <div class="panel-number">04</div>
+    <div class="panel-title">Guide — The Uncomfortable Question</div>
+    <div class="scene" style="margin-bottom:6px;">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#fff8e1;">🧑🏽</div>
+        <div class="avatar-label">Carlos</div>
+      </div>
+      <div class="bubble worker right" style="font-size:0.8rem;">
+        "Why are they pulling my driving record? Am I in trouble?"
+      </div>
+    </div>
+    <div class="divider">↓ Guide responds at 11:47 PM ↓</div>
+    <div class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#e8f4fd;">🧭</div>
+        <div class="avatar-label">Guide</div>
+      </div>
+      <div class="bubble agent" style="font-size:0.8rem;">
+        "It's standard for anyone handling guest vehicles — it protects you as much as the resort. Your record came back clean. ✓ One less thing to think about."
+      </div>
+    </div>
+    <div class="panel-caption">Luis was asleep. Guide wasn't. The anxiety didn't survive the night.</div>
+  </div>
+
+  <!-- PANEL 5: Guide handles the ID question -->
+  <div class="panel">
+    <div class="panel-number">05</div>
+    <div class="panel-title">Guide — "Is This Safe?"</div>
+    <div class="scene" style="margin-bottom:6px;">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#fff8e1;">🧑🏽</div>
+        <div class="avatar-label">Carlos</div>
+      </div>
+      <div class="bubble worker right" style="font-size:0.8rem;">
+        "Is it safe to send my ID through here?"
+      </div>
+    </div>
+    <div class="divider">↓</div>
+    <div class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#e8f4fd;">🧭</div>
+        <div class="avatar-label">Guide</div>
+      </div>
+      <div class="bubble agent" style="font-size:0.8rem;">
+        "Completely valid question. This link uses bank-level encryption. But if you'd prefer — bring a physical copy Monday instead. Your call, no pressure."
+      </div>
+    </div>
+    <div class="panel-caption">Guide didn't dismiss the concern. It gave Carlos a way out — and earned his trust.</div>
+  </div>
+
+  <!-- PANEL 6: Gather + Chase collect everything -->
+  <div class="panel accent-before">
+    <div class="panel-number">06</div>
+    <div class="panel-title">Gather &amp; Chase — Getting it Done</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#bbdefb;">📥</div>
+        <div><strong>Gather:</strong> Collects driver's license, MVR consent, bank details, tax forms — all over SMS link</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#fff9c4;">👕</div>
+        <div><strong>Gather:</strong> Sends uniform spec — black pants, white shirt. "Resort vest is provided on arrival — you don't need to buy it."</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#c8e6c9;">🔔</div>
+        <div><strong>Chase:</strong> "Just checking — payroll form still pending. 48 hrs to deadline. Need help?" Carlos replies in 10 mins.</div>
+      </div>
+    </div>
+    <div class="panel-caption">Carlos's file goes from empty to complete in 3 days. Luis hasn't made a single call.</div>
+  </div>
+
+  <!-- PANEL 7: Route escalates to Luis -->
+  <div class="panel">
+    <div class="panel-number">07</div>
+    <div class="panel-title">Route — The One Call Luis Gets</div>
+    <div class="route-alert">
+      <div class="alert-title">🔀 Route → Luis · Friday 9:14 AM</div>
+      <div style="margin-bottom:6px;"><strong>New hire:</strong> Carlos Mendez &nbsp;|&nbsp; Role: Valet Attendant</div>
+      <div style="margin-bottom:6px;"><strong>Flag:</strong> MVR shows a minor incident from 3 years ago. Policy review needed before Day 1 clearance.</div>
+      <div><strong>Action:</strong> Manager decision required. File held pending. ⚑</div>
+    </div>
+    <div style="margin-top:10px;" class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#fce4ec;">👨🏻‍💼</div>
+        <div class="avatar-label">Luis</div>
+      </div>
+      <div class="bubble coord" style="flex:1; font-size:0.78rem;">
+        "This is the kind of call that actually needs me. Let me look into it and get Carlos an answer today."
+      </div>
+    </div>
+    <div class="panel-caption">Route knows its limits. Luis only hears about what genuinely needs him.</div>
+  </div>
+
+  <!-- PANEL 8: Carlos admits he's nervous -->
+  <div class="panel accent-resort">
+    <div class="panel-number">08</div>
+    <div class="panel-title">Guide — The Honest Moment</div>
+    <div class="scene" style="margin-bottom:6px;">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#f3e5f5;">🧑🏽</div>
+        <div class="avatar-label">Carlos</div>
+      </div>
+      <div class="bubble worker right" style="font-size:0.8rem;">
+        "Honestly... I'm a little nervous about Monday."
+      </div>
+    </div>
+    <div class="divider">↓</div>
+    <div class="scene">
+      <div class="avatar-wrap">
+        <div class="avatar" style="background:#e8f4fd;">🧭</div>
+        <div class="avatar-label">Guide</div>
+      </div>
+      <div class="bubble agent" style="font-size:0.8rem;">
+        "That's completely normal — everyone feels it. Your shift lead has been at Grand Palms for 7 years and is one of the good ones. He'll have your back from the first hour."
+      </div>
+    </div>
+    <div class="panel-caption">Guide didn't say "you'll be fine." It gave Carlos something real to hold onto.</div>
+  </div>
+
+  <!-- PANEL 9: Confirm — night before -->
+  <div class="panel accent-after">
+    <div class="panel-number">09</div>
+    <div class="panel-title">Confirm — Sunday Night, 7:15 PM</div>
+    <div class="sms-wrap">
+      <div class="sms-header" style="background:#2e7d32;">✅ SMS · Grand Palms Resort Onboarding</div>
+      <div class="sms-body" style="background:#f1f8e9;">
+        <div class="sms-msg" style="background:#c8e6c9; border-color:#a5d6a7;">
+          "You're all set, Carlos 🏨<br><br>
+          Tomorrow: <strong>6:45am · Employee Entrance B</strong><br>
+          Ask for your shift lead — he's expecting you.<br>
+          Vest is ready at the front desk.<br><br>
+          Good luck, though we don't think you'll need it."
+        </div>
+        <div class="sms-time">Sun 7:15 PM · Delivered ✓✓</div>
+      </div>
+    </div>
+    <div class="panel-caption">Carlos doesn't arrive anxious. He arrives informed, expected, and welcome.</div>
+  </div>
+
+  <!-- PANEL 10: Day one -->
+  <div class="panel accent-dark">
+    <div class="panel-number">10</div>
+    <div class="panel-title" style="color:#ffd700;">Monday 7:05 AM — Day One</div>
+    <div class="two-col" style="margin-bottom:10px;">
+      <div class="info-box">
+        <div style="font-size:1.6rem; text-align:center; margin-bottom:6px;">🧑🏽</div>
+        <div style="font-weight:bold; text-align:center; margin-bottom:4px; color:white;">Carlos</div>
+        <div>Knows the entrance. Knows the dress code. Knows the shift lead's name. Parks his first car at 7:05am.</div>
+      </div>
+      <div class="info-box">
+        <div style="font-size:1.6rem; text-align:center; margin-bottom:6px;">👨🏻‍💼</div>
+        <div style="font-weight:bold; text-align:center; margin-bottom:4px; color:white;">Luis</div>
+        <div>Hasn't touched Carlos's file once. Spends the morning with three new hires who genuinely needed him.</div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="number">0</div>
+        <div class="label">Coordinator calls pre-Day 1</div>
+      </div>
+      <div class="stat">
+        <div class="number">1</div>
+        <div class="label">Escalation (MVR flag)</div>
+      </div>
+      <div class="stat">
+        <div class="number">4</div>
+        <div class="label">Days to full readiness</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 11: Luis's side — Before vs After -->
+  <div class="panel full-width">
+    <div class="panel-number">11</div>
+    <div class="panel-title">Luis's Week — Before vs. After</div>
+    <div class="vs-row">
+      <div class="before-col">
+        <div class="col-title">❌ Before</div>
+        <div>📞 Chasing paperwork between interviews</div>
+        <div>😓 Answering the same questions on repeat</div>
+        <div>🌙 Calling new hires who hadn't submitted forms</div>
+        <div>📋 Managing incomplete files on Day 1</div>
+        <div>🙁 Too stretched to give anyone real attention</div>
+      </div>
+      <div class="vs-label">VS</div>
+      <div class="after-col">
+        <div class="col-title">✅ After</div>
+        <div>☎️ One call — the MVR flag that needed judgment</div>
+        <div>🤝 Real conversation with nervous hires who needed him</div>
+        <div>🏨 Walking new valet staff through the property</div>
+        <div>📋 Files complete before he even looked at them</div>
+        <div>😊 Present, patient, doing the job he was hired for</div>
+      </div>
+    </div>
+    <div class="panel-caption" style="margin-top:12px;">The agents didn't replace Luis. They removed everything that was preventing Luis from being good at his actual job.</div>
+  </div>
+
+  <!-- PANEL 12: Closing -->
+  <div class="panel full-width accent-dark final-panel">
+    <div class="panel-number">12</div>
+    <div style="font-size:2rem; margin-bottom:8px;">🏨</div>
+    <div class="big-text">
+      Carlos didn't feel like a ticket being processed.<br>
+      <span style="font-size:1rem; color:#aaa;">He felt like someone was paying attention.</span>
+    </div>
+    <div style="display:flex; justify-content:center; gap:12px; margin:16px 0; flex-wrap:wrap;">
+      <span style="background:#2979ff; color:white; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-family:sans-serif;">📥 Gather</span>
+      <span style="background:#2979ff; color:white; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-family:sans-serif;">🧭 Guide</span>
+      <span style="background:#2979ff; color:white; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-family:sans-serif;">🔔 Chase</span>
+      <span style="background:#2979ff; color:white; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-family:sans-serif;">🔀 Route</span>
+      <span style="background:#2979ff; color:white; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-family:sans-serif;">✅ Confirm</span>
+    </div>
+    <div class="small-text">
+      Five agents. Every routine task absorbed before it ever reached Luis.<br>
+      What remained was the work only a human could do.<br><br>
+      <strong style="color:#ffd700;">Luis felt like a coordinator again. Carlos felt like he already belonged.</strong>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Sensitive files - NEVER commit these
+sap_cookies.json
+*.env
+.env.*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Node.js (project dependencies - too large)
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Large binary files (optional - remove lines if you want to include them)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.pptx
+*.ppt
+
+# Playwright / MCP runtime data
+.playwright-mcp/
+
+# Temp files
+*.tmp
+~$*
+
+# Claude internal
+.claude/

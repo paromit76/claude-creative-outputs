@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Category Breakdown – Jan–Sep 2026</title>
+  <style>
+    :root {
+      --surface-1: #fcfcfb;
+      --page: #f0efec;
+      --text-primary: #0b0b0b;
+      --text-secondary: #52514e;
+      --text-muted: #898781;
+      --gridline: #e1e0d9;
+      --series-1: #2a78d6;
+      --series-2: #eb6834;
+      --series-3: #1baf7a;
+      --series-4: #eda100;
+      --series-5: #e87ba4;
+      --series-6: #008300;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--page);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: var(--surface-1);
+      border-radius: 14px;
+      padding: 2rem 2rem 1.625rem;
+      box-shadow: 0 1px 3px rgba(11,11,11,.07), 0 4px 18px rgba(11,11,11,.07);
+      max-width: 700px;
+      width: 100%;
+    }
+    .header { margin-bottom: 1.625rem; }
+    .title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin-top: .3rem;
+      font-size: .8125rem;
+      color: var(--text-muted);
+    }
+    .body {
+      display: flex;
+      align-items: center;
+      gap: 2.75rem;
+      flex-wrap: wrap;
+    }
+    .donut-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 248px;
+      height: 248px;
+    }
+    #chart { display: block; }
+
+    .center-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .center-value {
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+      transition: all .15s;
+    }
+    .center-unit {
+      margin-top: .3rem;
+      font-size: .625rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      line-height: 1.3;
+    }
+
+    .legend { flex: 1; min-width: 210px; }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      padding: .45rem .5rem;
+      border-radius: 6px;
+      cursor: default;
+      transition: background .1s;
+      margin-bottom: .15rem;
+    }
+    .legend-item:hover { background: rgba(11,11,11,.04); }
+    .swatch {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .leg-label {
+      flex: 1;
+      font-size: .8rem;
+      color: var(--text-secondary);
+    }
+    .leg-pct {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .leg-hrs {
+      font-size: .75rem;
+      color: var(--text-muted);
+      margin-left: .4rem;
+      min-width: 2.5rem;
+      text-align: right;
+    }
+
+    .tooltip {
+      position: fixed;
+      background: rgba(11,11,11,.91);
+      color: #fff;
+      padding: .5rem .75rem;
+      border-radius: 7px;
+      font-size: .8rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .12s;
+      z-index: 300;
+      white-space: nowrap;
+    }
+    .tooltip strong { display: block; font-weight: 600; margin-bottom: .1rem; }
+
+    path.slice {
+      cursor: pointer;
+      transition: filter .15s;
+    }
+    path.slice:hover {
+      filter: brightness(1.08) drop-shadow(0 2px 8px rgba(0,0,0,.18));
+    }
+
+    .footer {
+      margin-top: 1.375rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--gridline);
+      font-size: .725rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
+
+    /* table view */
+    .table-toggle {
+      background: none; border: none;
+      font: inherit; font-size: .725rem;
+      color: var(--series-1);
+      cursor: pointer; text-decoration: underline;
+    }
+    .table-view {
+      display: none;
+      margin-top: 1rem;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .8rem;
+    }
+    .table-view.visible { display: table; }
+    .table-view th {
+      text-align: left;
+      padding: .4rem .5rem;
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-bottom: 1px solid var(--gridline);
+    }
+    .table-view td {
+      padding: .45rem .5rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--gridline);
+    }
+    .table-view td:last-child, .table-view th:last-child { text-align: right; }
+    .color-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      margin-right: .4rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<div class="card" aria-label="Work category breakdown chart">
+  <div class="header">
+    <div class="title">Work Category Breakdown</div>
+    <div class="subtitle">Calendar-derived · Jan 1 – Sep 14, 2026 · time allocated per category</div>
+  </div>
+
+  <div class="body">
+    <div class="donut-wrap">
+      <svg id="chart" width="248" height="248" viewBox="0 0 248 248" role="img" aria-label="Donut chart of work categories"></svg>
+      <div class="center-label">
+        <span class="center-value" id="center-val">1,579</span>
+        <span class="center-unit" id="center-unit">total hrs</span>
+      </div>
+    </div>
+
+    <div class="legend" id="legend" role="list" aria-label="Legend"></div>
+  </div>
+
+  <div class="footer">
+    <span>2,232 events analysed · Jan 1 – Sep 14, 2026 · OOO blocks, lunch &amp; personal time excluded</span>
+    <button class="table-toggle" id="toggle-table">Show table</button>
+  </div>
+
+  <table class="table-view" id="data-table" aria-label="Work category data">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Hours</th>
+        <th>Minutes</th>
+        <th>Share</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+const TOTAL_MIN = 94745;
+
+const data = [
+  { label: "Stakeholder Mgmt (>2 ppl)", minutes: 28720, color: "#2a78d6",
+    note: "R&D LT, APJ-EMEA Sync, Migrate calls, Continuous Planning, SF India Managers…" },
+  { label: "Self Learning",             minutes: 19590, color: "#eb6834",
+    note: "AI Demo Hours, LWTAIW, Project Halo, SAP d-com, HCM Advisory, All-hands…" },
+  { label: "Customer Meetings",         minutes: 14095, color: "#1baf7a",
+    note: "SmartRecruiters PMI/Steerco, Mahindra EBC, INGKA, Wipro, Ahold Delhaize…" },
+  { label: "Review Meetings",           minutes: 13590, color: "#e87ba4",
+    note: "AHA CleanCard, RECONB Demos, H1/H2 Planning, Demo Days, Check service tkts…" },
+  { label: "Onb / Vision",              minutes:  9485, color: "#008300",
+    note: "ONB Relaunch, Vision Prototyping, Onb Offsite (May), Agents Steerco, Roadmap…" },
+  { label: "1-1s",                      minutes:  9265, color: "#eda100",
+    note: "Amy, Ashish, Emily, Jay, KJ, Kalpana, Clement, Saty, Priya, Smita, Brent…" },
+];
+
+const CX = 124, CY = 124, R = 108, IR = 56;
+const GAP = 1.4;
+
+function polar(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+function arcPath(cx, cy, r, ir, a0, a1) {
+  const [ox0, oy0] = polar(cx, cy, r, a0);
+  const [ox1, oy1] = polar(cx, cy, r, a1);
+  const [ix0, iy0] = polar(cx, cy, ir, a1);
+  const [ix1, iy1] = polar(cx, cy, ir, a0);
+  const lg = a1 - a0 > 180 ? 1 : 0;
+  return `M${ox0},${oy0} A${r},${r} 0 ${lg} 1 ${ox1},${oy1}` +
+         ` L${ix0},${iy0} A${ir},${ir} 0 ${lg} 0 ${ix1},${iy1} Z`;
+}
+
+const svg      = document.getElementById("chart");
+const tooltip  = document.getElementById("tooltip");
+const legend   = document.getElementById("legend");
+const tBody    = document.getElementById("table-body");
+const cVal     = document.getElementById("center-val");
+const cUnit    = document.getElementById("center-unit");
+const toggle   = document.getElementById("toggle-table");
+const table    = document.getElementById("data-table");
+
+let cur = 0;
+const computed = data.map(d => {
+  const frac = d.minutes / TOTAL_MIN;
+  const span = frac * 360 - GAP;
+  const a0   = cur * 360 / TOTAL_MIN + GAP / 2;
+  const a1   = a0 + span;
+  cur += d.minutes;
+  const pct = (frac * 100).toFixed(1);
+  const hrs = (d.minutes / 60).toFixed(1);
+  return { ...d, a0, a1, pct, hrs };
+});
+
+// Draw slices
+computed.forEach(item => {
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", arcPath(CX, CY, R, IR, item.a0, item.a1));
+  path.setAttribute("fill", item.color);
+  path.setAttribute("stroke", "#fcfcfb");
+  path.setAttribute("stroke-width", "2");
+  path.setAttribute("class", "slice");
+  path.setAttribute("aria-label", `${item.label}: ${item.pct}%`);
+
+  path.addEventListener("mousemove", e => {
+    tooltip.style.opacity = "1";
+    tooltip.style.left = (e.clientX + 14) + "px";
+    tooltip.style.top  = (e.clientY - 10) + "px";
+    tooltip.innerHTML  = `<strong>${item.label}</strong>${item.pct}% &middot; ${item.hrs} hrs &middot; ${item.minutes.toLocaleString()} min`;
+  });
+  path.addEventListener("mouseleave", () => tooltip.style.opacity = "0");
+
+  svg.appendChild(path);
+});
+
+// Legend rows + center update on hover
+computed.forEach(item => {
+  const row = document.createElement("div");
+  row.className = "legend-item";
+  row.setAttribute("role", "listitem");
+  row.setAttribute("aria-label", `${item.label}: ${item.pct}%`);
+  row.innerHTML = `
+    <span class="swatch" style="background:${item.color}" aria-hidden="true"></span>
+    <span class="leg-label">${item.label}</span>
+    <span class="leg-pct">${item.pct}%</span>
+    <span class="leg-hrs">${item.hrs}h</span>
+  `;
+
+  row.addEventListener("mouseenter", () => {
+    cVal.textContent  = item.pct + "%";
+    cUnit.textContent = item.label.split("(")[0].trim();
+  });
+  row.addEventListener("mouseleave", () => {
+    cVal.textContent  = Math.round(TOTAL_MIN / 60).toLocaleString();
+    cUnit.textContent = "total hrs";
+  });
+  legend.appendChild(row);
+});
+
+// Table
+computed.forEach(item => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><span class="color-dot" style="background:${item.color}"></span>${item.label}</td>
+    <td>${item.hrs}</td>
+    <td>${item.minutes.toLocaleString()}</td>
+    <td>${item.pct}%</td>
+  `;
+  tBody.appendChild(tr);
+});
+
+toggle.addEventListener("click", () => {
+  const visible = table.classList.toggle("visible");
+  toggle.textContent = visible ? "Hide table" : "Show table";
+});
+</script>
+</body>
+</html>

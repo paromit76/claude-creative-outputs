@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Blueprint — Family Constellation</title>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1c1c1c;
+  --border: #2a2a2a;
+  --text: #e0e0e0;
+  --muted: #777;
+  --m-col: #c0392b;
+  --m-lit: #e05a4a;
+  --m-bg: rgba(192,57,43,0.07);
+  --d-col: #c9922a;
+  --d-lit: #e8a93a;
+  --d-bg: rgba(201,146,42,0.07);
+  --f-col: #7d3c98;
+  --f-lit: #a060c0;
+  --f-bg: rgba(125,60,152,0.07);
+  --p-col: #1a8c7a;
+  --p-lit: #22b09a;
+  --p-bg: rgba(26,140,122,0.07);
+  --b-col: #1e6fa8;
+  --b-lit: #3498db;
+  --b-bg: rgba(30,111,168,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Georgia',serif;line-height:1.75;padding:0 20px 40px}
+.wrap{max-width:1200px;margin:0 auto}
+
+/* ── Nav ── */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 20px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto}
+.nav-inner a{display:inline-block;padding:14px 16px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-inner a:hover{color:#fff;border-bottom-color:var(--border)}
+.nav-inner a.active{color:#fff;border-bottom-color:#555}
+.nav-brand{font-size:.82rem;color:#fff;letter-spacing:.1em;margin-right:20px;padding:14px 0;border-bottom:2px solid transparent;white-space:nowrap}
+
+/* ── Journey section ── */
+.journey-section{margin-bottom:60px}
+.journey-intro{font-size:.88rem;color:var(--muted);margin-bottom:24px;font-style:italic}
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.journey-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.journey-num{font-size:.72rem;color:var(--muted);min-width:22px;padding-top:2px;font-family:monospace}
+.journey-q{font-size:.84rem;color:#bbb;line-height:1.55}
+.journey-q strong{color:#ddd;display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;font-style:normal}
+
+/* ── Collapsible ── */
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);user-select:none;margin-bottom:4px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'▸';font-size:.9rem;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details[open] summary{border-radius:10px 10px 0 0;margin-bottom:0}
+details .detail-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:20px;margin-bottom:4px}
+
+/* ── Header ── */
+.site-header{text-align:center;padding:50px 20px 60px;border-bottom:1px solid var(--border);margin-bottom:60px}
+.site-header h1{font-size:2.2rem;font-weight:normal;letter-spacing:.12em;color:#fff;margin-bottom:10px}
+.site-header .sub{color:var(--muted);font-style:italic;font-size:.95rem;letter-spacing:.05em}
+.section-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:28px}
+
+/* ── Summary table ── */
+.summary-table{width:100%;border-collapse:collapse;margin-bottom:60px;font-size:.83rem}
+.summary-wrap{overflow-x:auto;margin-bottom:60px;-webkit-overflow-scrolling:touch}
+.summary-wrap .summary-table{margin-bottom:0}
+.summary-table th{padding:11px 14px;text-align:left;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--border);font-weight:normal}
+.summary-table td{padding:11px 14px;border-bottom:1px solid var(--border);color:#ccc;vertical-align:middle}
+.summary-table tr:last-child td{border-bottom:none}
+.summary-table tr:hover td{background:rgba(255,255,255,.02)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;flex-shrink:0}
+.dot-m{background:var(--m-col)}.dot-d{background:var(--d-col)}.dot-f{background:var(--f-col)}.dot-p{background:var(--p-col)}.dot-b{background:var(--b-col)}
+.name-cell{color:#fff;font-size:.9rem}
+.type-pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.72rem;border:1px solid}
+
+/* ── Profile cards ── */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-bottom:60px}
+.card{border-radius:12px;border:1px solid var(--border);overflow:hidden;background:var(--surface)}
+.card-m{border-top:3px solid var(--m-col);background:var(--m-bg)}
+.card-d{border-top:3px solid var(--d-col);background:var(--d-bg)}
+.card-f{border-top:3px solid var(--f-col);background:var(--f-bg)}
+.card-p{border-top:3px solid var(--p-col);background:var(--p-bg)}
+.card-b{border-top:3px solid var(--b-col);background:var(--b-bg)}
+
+.card-top{padding:20px 22px 16px;border-bottom:1px solid var(--border)}
+.role{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.card-m .role{color:var(--m-lit)}.card-d .role{color:var(--d-lit)}.card-f .role{color:var(--f-lit)}.card-p .role{color:var(--p-lit)}.card-b .role{color:var(--b-lit)}
+.person-name{font-size:1.4rem;font-weight:normal;color:#fff;margin-bottom:3px}
+.dob{font-size:.8rem;color:var(--muted)}
+.age-tag{display:inline-block;margin-top:5px;font-size:.72rem;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border)}
+
+.card-body{padding:18px 22px}
+
+.enn-block{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;border:1px solid;margin-bottom:16px}
+.card-m .enn-block{border-color:var(--m-col);background:rgba(192,57,43,.1)}
+.card-d .enn-block{border-color:var(--d-col);background:rgba(201,146,42,.1)}
+.card-f .enn-block{border-color:var(--f-col);background:rgba(125,60,152,.1)}
+.card-p .enn-block{border-color:var(--p-col);background:rgba(26,140,122,.1)}
+.card-b .enn-block{border-color:var(--b-col);background:rgba(30,111,168,.1)}
+.enn-num{font-size:2rem;font-weight:bold;line-height:1}
+.card-m .enn-num{color:var(--m-lit)}.card-d .enn-num{color:var(--d-lit)}.card-f .enn-num{color:var(--f-lit)}.card-p .enn-num{color:var(--p-lit)}.card-b .enn-num{color:var(--b-lit)}
+.enn-text .enn-title{font-size:.88rem;color:#ddd;line-height:1.2}
+.enn-text .enn-sub{font-size:.74rem;color:var(--muted)}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.03);border-radius:7px;padding:9px 11px}
+.stat-lbl{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.stat-val{font-size:.88rem;color:#e0e0e0}
+
+.profile-block{margin-bottom:13px}
+.profile-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.profile-txt{font-size:.85rem;color:#bbb;line-height:1.65}
+
+.wound-box{border-left:2px solid;padding:10px 13px;border-radius:0 7px 7px 0;margin-top:13px;background:rgba(255,255,255,.025)}
+.card-m .wound-box{border-color:var(--m-col)}.card-d .wound-box{border-color:var(--d-col)}.card-f .wound-box{border-color:var(--f-col)}.card-p .wound-box{border-color:var(--p-col)}.card-b .wound-box{border-color:var(--b-col)}
+.wound-box p{font-size:.82rem;color:#aaa;font-style:italic}
+
+/* ── Dynamics ── */
+.dynamics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;margin-bottom:60px}
+.dyn-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.dyn-header{display:flex;align-items:center;gap:0;margin-bottom:14px}
+.dyn-avatars{display:flex;gap:5px;margin-right:12px}
+.dyn-avatar{width:28px;height:28px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:bold;color:#fff;flex-shrink:0}
+.av-m{background:rgba(192,57,43,.3);border-color:var(--m-col)}.av-d{background:rgba(201,146,42,.3);border-color:var(--d-col)}.av-f{background:rgba(125,60,152,.3);border-color:var(--f-col)}.av-p{background:rgba(26,140,122,.3);border-color:var(--p-col)}.av-b{background:rgba(30,111,168,.3);border-color:var(--b-col)}
+.dyn-title-wrap .dyn-title{font-size:.95rem;color:#fff;font-weight:normal;line-height:1.2}
+.dyn-title-wrap .dyn-types{font-size:.74rem;color:var(--muted)}
+.compat-bar-wrap{margin:12px 0 14px}
+.compat-label{font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between}
+.compat-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.compat-fill{height:100%;border-radius:2px}
+.fill-m{background:linear-gradient(90deg,var(--m-col),var(--m-lit))}.fill-d{background:linear-gradient(90deg,var(--d-col),var(--d-lit))}.fill-f{background:linear-gradient(90deg,var(--f-col),var(--f-lit))}.fill-p{background:linear-gradient(90deg,var(--p-col),var(--p-lit))}
+.fill-mid{background:linear-gradient(90deg,#555,#888)}
+.fill-b{background:linear-gradient(90deg,var(--b-col),var(--b-lit))}
+.dyn-body{font-size:.84rem;color:#b0b0b0;line-height:1.7}
+.dyn-body p{margin-bottom:7px}.dyn-body p:last-child{margin-bottom:0}
+.dyn-insight{margin-top:12px;font-size:.82rem;color:#999;font-style:italic;padding:9px 13px;background:rgba(255,255,255,.025);border-radius:7px}
+
+/* ── Constellation summary ── */
+.constellation{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px;margin-bottom:60px}
+.constellation h3{font-size:1rem;font-weight:normal;color:#fff;margin-bottom:16px}
+.const-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.const-item{background:rgba(255,255,255,.025);border-radius:8px;padding:14px 16px}
+.const-item-title{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.const-item-text{font-size:.84rem;color:#bbb;line-height:1.6}
+
+/* ── Footer ── */
+.site-footer{text-align:center;color:var(--muted);font-size:.78rem;font-style:italic;padding-top:20px;border-top:1px solid var(--border)}
+
+@media(max-width:640px){
+  .cards-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .site-header h1{font-size:1.5rem}
+  .summary-table{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Soul Blueprint</span>
+    <a href="#overview">Overview</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#dynamics">Dynamics</a>
+    <a href="#constellation">Constellation</a>
+    <a href="#journey">The Journey</a>
+  </div>
+</nav>
+
+<div class="wrap" style="padding-top:40px">
+
+<!-- ── HEADER ── -->
+<div class="site-header">
+  <h1>Soul Blueprint</h1>
+  <p class="sub">Family Constellation · Numerology · Astrology · Enneagram</p>
+</div>
+
+<!-- ── SUMMARY TABLE ── -->
+<p class="section-label" id="overview">At a Glance</p>
+<div class="summary-wrap">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Person</th>
+      <th>DOB</th>
+      <th>Age '26</th>
+      <th>Life Path</th>
+      <th>Sun Sign</th>
+      <th>Chinese</th>
+      <th>Enneagram</th>
+      <th>Core Drive</th>
+      <th>Ideal Partner Types</th>
+      <th>Peak Year Ahead</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="name-cell"><span class="dot dot-m"></span>Maa (Mother)</td>
+      <td>19 Nov 1976</td>
+      <td>50</td>
+      <td>8 · Karmic 19/1</td>
+      <td>♏ Scorpio</td>
+      <td>Fire Dragon</td>
+      <td><span class="type-pill" style="border-color:var(--m-col);color:var(--m-lit)">2w8 Protector</span></td>
+      <td>Love through action &amp; protection</td>
+      <td>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">8 · Equal Power</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">4 · Depth Match</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;display:inline-block">9 · Grounding Peace</span>
+      </td>
+      <td>
+        <strong style="color:#e05a4a">2030</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Personal Year 8<br>Harvest &amp; Recognition</span><br><br>
+        <strong style="color:#aaa">2028</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Year 6 · Love &amp; Home<br>Soulmate window<br>Jupiter in Libra</span><br><br>
+        <strong style="color:#aaa">2027</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Year 5 · Liberation<br>Corporate exit window</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="name-cell"><span class="dot dot-d"></span>Daughter</td>
+      <td>26 Jul 2006</td>
+      <td>20</td>
+      <td>5</td>
+      <td>♌ Leo</td>
+      <td>Fire Dog</td>
+      <td><span class="type-pill" style="border-color:var(--d-col);color:var(--d-lit)">4w5 Bohemian</span></td>
+      <td>Be found, not fixed</td>
+      <td>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">5 · Depth + Intellect</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">9 · Steady Witness</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;display:inline-block">1 · Challenge + Integrity</span>
+      </td>
+      <td>
+        <strong style="color:#e8a93a">2027</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Personal Year 8<br>Work reaches public<br>London + recognition</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="name-cell"><span class="dot dot-f"></span>Father</td>
+      <td>29 Nov 1977</td>
+      <td>49</td>
+      <td>1 · Karmic 19/1</td>
+      <td>♐ Sagittarius</td>
+      <td>Fire Snake</td>
+      <td><span class="type-pill" style="border-color:var(--f-col);color:var(--f-lit)">7w8 Realist</span></td>
+      <td>Freedom from pain; expansive living</td>
+      <td>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">9 · Peaceful Anchor</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">5 · Depth w/o Drama</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;display:inline-block">2 · Nurturing Ground</span>
+      </td>
+      <td>
+        <strong style="color:#a060c0">2029</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Personal Year 8<br>Peak achievement<br>Career &amp; authority</span><br><br>
+        <strong style="color:#aaa">2027</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Year 6 · Love &amp; Home<br>Soulmate window<br>Jupiter Leo trine</span><br><br>
+        <strong style="color:#aaa">2027</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Year 6 · Family repair<br>Last window before<br>daughter leaves London</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="name-cell"><span class="dot dot-p"></span>Son (Male)</td>
+      <td>16 Feb 2009</td>
+      <td>17</td>
+      <td>2 · Karmic 16/7</td>
+      <td>♒ Aquarius</td>
+      <td>Earth Ox</td>
+      <td><span class="type-pill" style="border-color:var(--p-col);color:var(--p-lit)">5w6 Investigator*</span></td>
+      <td>Understand before engaging</td>
+      <td>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">2 · Warmth + Care</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">9 · Space + Peace</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;display:inline-block">4 · Creative Depth</span>
+      </td>
+      <td>
+        <strong style="color:#22b09a">2027</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Personal Year 11<br>Master awakening<br>Key partnerships form</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="name-cell"><span class="dot dot-b"></span>Chosen Brother</td>
+      <td>16 Mar 1991</td>
+      <td>35</td>
+      <td>3 · Creative Voice</td>
+      <td>♓ Pisces</td>
+      <td>Metal Goat</td>
+      <td><span class="type-pill" style="border-color:var(--b-col);color:var(--b-lit)">9w1 Idealist</span></td>
+      <td>Inner peace; harmony through integrity</td>
+      <td>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">3 · Motivation + Action</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;margin-bottom:3px;display:inline-block">2 · Warmth + Care</span><br>
+        <span class="type-pill" style="border-color:#666;color:#ccc;display:inline-block">4 · Depth + Meaning</span>
+      </td>
+      <td>
+        <strong style="color:#3498db">2028</strong><br>
+        <span style="font-size:.74rem;color:var(--muted)">Personal Year 7<br>Deepening &amp; Inner truth</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="section-label" id="profiles">Individual Profiles</p>
+<div class="cards-grid">
+
+  <!-- MOTHER -->
+  <div class="card card-m">
+    <div class="card-top">
+      <div class="role">Mother · Maa</div>
+      <div class="person-name">The Protector</div>
+      <div class="dob">19 November 1976</div>
+      <div class="age-tag">Age 50 · Chiron Return 2026–27</div>
+    </div>
+    <div class="card-body">
+      <div class="enn-block">
+        <div class="enn-num">2</div>
+        <div class="enn-text">
+          <div class="enn-title">The Helper / Protector</div>
+          <div class="enn-sub">Wing 8 · The 2w8</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-lbl">Life Path</div><div class="stat-val">8 · Power &amp; Legacy</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Day</div><div class="stat-val">19 → 1 · Pioneer</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Month</div><div class="stat-val">11 · Master Intuitive</div></div>
+        <div class="stat"><div class="stat-lbl">Karmic Debt</div><div class="stat-val">19/1 · Independent Lead</div></div>
+        <div class="stat"><div class="stat-lbl">Sun Sign</div><div class="stat-val">♏ Scorpio</div></div>
+        <div class="stat"><div class="stat-lbl">Chinese Zodiac</div><div class="stat-val">🐉 Fire Dragon</div></div>
+        <div class="stat"><div class="stat-lbl">Personal Year '26</div><div class="stat-val">4 · Foundation</div></div>
+        <div class="stat"><div class="stat-lbl">Personal Year '27</div><div class="stat-val">5 · Change</div></div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Gift</div>
+        <div class="profile-txt">Fierce protective love combined with executive power and the capacity to build lasting institutions. Deeply intuitive beneath a strong exterior.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Fear</div>
+        <div class="profile-txt">Being unlovable when no longer useful. That love was given for function, not for self.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Shadow Pattern</div>
+        <div class="profile-txt">Loves through doing and fixing. Struggles to witness without solving. ADHD/anxiety creates inconsistent emotional availability despite constant loving intent.</div>
+      </div>
+      <div class="wound-box">
+        <p>"Do people love me for me — or for what I do for them?"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAUGHTER -->
+  <div class="card card-d">
+    <div class="card-top">
+      <div class="role">Daughter</div>
+      <div class="person-name">The Individualist</div>
+      <div class="dob">26 July 2006</div>
+      <div class="age-tag">Age 20 · London Sept 2027</div>
+    </div>
+    <div class="card-body">
+      <div class="enn-block">
+        <div class="enn-num">4</div>
+        <div class="enn-text">
+          <div class="enn-title">The Individualist / Bohemian</div>
+          <div class="enn-sub">Wing 5 · The 4w5</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-lbl">Life Path</div><div class="stat-val">5 · Communicator</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Day</div><div class="stat-val">26 → 8 · Ambition</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Month</div><div class="stat-val">7 · The Seeker</div></div>
+        <div class="stat"><div class="stat-lbl">Karmic Debt</div><div class="stat-val">None</div></div>
+        <div class="stat"><div class="stat-lbl">Sun Sign</div><div class="stat-val">♌ Leo</div></div>
+        <div class="stat"><div class="stat-lbl">Chinese Zodiac</div><div class="stat-val">🐕 Fire Dog</div></div>
+        <div class="stat"><div class="stat-lbl">Personal Year '27</div><div class="stat-val">8 · Recognition</div></div>
+        <div class="stat"><div class="stat-lbl">Saturn Return</div><div class="stat-val">2027–2029</div></div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Gift</div>
+        <div class="profile-txt">Original creative vision with emotional depth and intellectual rigor. A natural writer and future filmmaker. Authenticity that cannot be manufactured.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Fear</div>
+        <div class="profile-txt">Being fundamentally defective or ordinary. Having no identity. Never being fully known or accepted as she actually is.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Shadow Pattern</div>
+        <div class="profile-txt">Self-parented her inner world. Push-pull in relationships. Tests love through difficult behaviour. Mistakes intensity for depth in partnerships.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">2021 — The Hardest Year</div>
+        <div class="profile-txt">Diagnosed with OCD, ADHD, and Bipolar Disorder at age 15, in the same year her parents began living separately. The legal divorce followed in September 2023. She navigated both earthquakes with no stable ground beneath her — the years that crystallised her belief that she is fundamentally alone in the world.</div>
+      </div>
+      <div class="wound-box">
+        <p>"I am too much. My inner world was too much even for my own mother."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FATHER -->
+  <div class="card card-f">
+    <div class="card-top">
+      <div class="role">Father</div>
+      <div class="person-name">The Enthusiast</div>
+      <div class="dob">29 November 1977</div>
+      <div class="age-tag">Age 49</div>
+    </div>
+    <div class="card-body">
+      <div class="enn-block">
+        <div class="enn-num">7</div>
+        <div class="enn-text">
+          <div class="enn-title">The Enthusiast / Realist</div>
+          <div class="enn-sub">Wing 8 · The 7w8</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-lbl">Life Path</div><div class="stat-val">1 · Pioneer</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Day</div><div class="stat-val">29 → 11 · Master No.</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Month</div><div class="stat-val">11 · Master Intuitive</div></div>
+        <div class="stat"><div class="stat-lbl">Karmic Debt</div><div class="stat-val">19/1 · Same as Maa</div></div>
+        <div class="stat"><div class="stat-lbl">Sun Sign</div><div class="stat-val">♐ Sagittarius</div></div>
+        <div class="stat"><div class="stat-lbl">Chinese Zodiac</div><div class="stat-val">🐍 Fire Snake</div></div>
+        <div class="stat"><div class="stat-lbl">Double Master</div><div class="stat-val">11 · Month &amp; Day</div></div>
+        <div class="stat"><div class="stat-lbl">Shared with Maa</div><div class="stat-val">Nov birthday · 11</div></div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Gift</div>
+        <div class="profile-txt">Visionary, expansive, freedom-generating energy. Brings lightness and possibility. Intuitive flashes of deep insight beneath the Sagittarian surface.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Fear</div>
+        <div class="profile-txt">Being trapped in pain, limitation, or deprivation. Missing out on what life offers. Emotional confinement.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Shadow Pattern</div>
+        <div class="profile-txt">Moves away from depth and difficulty. Reframes pain toward lightness. Cannot stay in a child's emotional storm — leaves the daughter feeling abandoned in her inner world.</div>
+      </div>
+      <div class="wound-box">
+        <p>"If I go into the depth with you, I may never find my way back out."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON 4 -->
+  <div class="card card-p">
+    <div class="card-top">
+      <div class="role">Son · Male</div>
+      <div class="person-name">The Investigator</div>
+      <div class="dob">16 February 2009</div>
+      <div class="age-tag">Age 17 · Still forming</div>
+    </div>
+    <div class="card-body">
+      <div class="enn-block">
+        <div class="enn-num">5</div>
+        <div class="enn-text">
+          <div class="enn-title">The Investigator *</div>
+          <div class="enn-sub">Wing 6 · Chart-inferred · Likely</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-lbl">Life Path</div><div class="stat-val">2 · Partnership</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Day</div><div class="stat-val">16 → 7 · The Seeker</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Month</div><div class="stat-val">2 · Harmony</div></div>
+        <div class="stat"><div class="stat-lbl">Karmic Debt</div><div class="stat-val">16/7 · Ego &amp; Humility</div></div>
+        <div class="stat"><div class="stat-lbl">Sun Sign</div><div class="stat-val">♒ Aquarius</div></div>
+        <div class="stat"><div class="stat-lbl">Chinese Zodiac</div><div class="stat-val">🐂 Earth Ox</div></div>
+        <div class="stat"><div class="stat-lbl">Year 2027</div><div class="stat-val">Personal Year 9</div></div>
+        <div class="stat"><div class="stat-lbl">Nature</div><div class="stat-val">Intellectual · Loyal</div></div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Gift</div>
+        <div class="profile-txt">Independent intellectual depth. Reliable and loyal like the Earth Ox. Aquarius Sun brings humanitarian vision and unconventional thinking. Observes before engaging.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Fear</div>
+        <div class="profile-txt">Being overwhelmed or incompetent. Not having enough inner resources to cope. Loss of privacy and mental space.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Karmic Lesson 16/7</div>
+        <div class="profile-txt">Learning humility — that intellectual knowing is not the same as genuine spiritual understanding. The ego built through learning must eventually dissolve into wisdom.</div>
+      </div>
+      <div class="wound-box">
+        <p>"I need to understand everything fully before I can trust myself to act."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHOSEN BROTHER -->
+  <div class="card card-b">
+    <div class="card-top">
+      <div class="role">Chosen Brother · Person 5</div>
+      <div class="person-name">The Peacemaker</div>
+      <div class="dob">16 March 1991</div>
+      <div class="age-tag">Age 35 · Met 2017 · Bond since 2021</div>
+    </div>
+    <div class="card-body">
+      <div class="enn-block">
+        <div class="enn-num">9</div>
+        <div class="enn-text">
+          <div class="enn-title">The Peacemaker / Idealist</div>
+          <div class="enn-sub">Wing 1 · The 9w1</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-lbl">Life Path</div><div class="stat-val">3 · Creative Voice</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Day</div><div class="stat-val">16 → 7 · The Seeker</div></div>
+        <div class="stat"><div class="stat-lbl">Birth Month</div><div class="stat-val">3 · Expression</div></div>
+        <div class="stat"><div class="stat-lbl">Karmic Debt</div><div class="stat-val">16/7 · Same as Son</div></div>
+        <div class="stat"><div class="stat-lbl">Sun Sign</div><div class="stat-val">♓ Pisces</div></div>
+        <div class="stat"><div class="stat-lbl">Chinese Zodiac</div><div class="stat-val">🐐 Metal Goat</div></div>
+        <div class="stat"><div class="stat-lbl">Personal Year '26</div><div class="stat-val">3 · Expression &amp; Joy</div></div>
+        <div class="stat"><div class="stat-lbl">Bond Year</div><div class="stat-val">2021 · Year of Fire</div></div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Core Gift</div>
+        <div class="profile-txt">Rare combination of inner peace and principled conscience (Wing 1). The 9 brings a calming presence that can hold even the most turbulent storms without escalating. Pisces depth ensures the still-water runs remarkably deep.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">Why the Bond Holds</div>
+        <div class="profile-txt">The Type 9w1 is one of the most reliable, non-reactive presences for a 2w8 who has learned the world requires constant guard. He doesn't need anything from her — which is precisely why she can receive from him. The bond formed in the same year the world broke (2021). That is not coincidence — that is constellation.</div>
+      </div>
+      <div class="profile-block">
+        <div class="profile-lbl">His Shadow</div>
+        <div class="profile-txt">Numbs and merges — may lose his own position to keep the peace. The 9 delays action on his own needs. The Wing 1's inner critic eventually surfaces as self-judgement or quiet withdrawal when his values are compromised. Life Path 3 wants to express — when this is suppressed, flatness follows.</div>
+      </div>
+      <div class="wound-box">
+        <p>"If I disappear into what everyone else needs, at least there will be no conflict — but where did I go?"</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /cards -->
+
+<!-- ── RELATIONSHIP DYNAMICS ── -->
+<p class="section-label" id="dynamics">Relationship Dynamics</p>
+<div class="dynamics-grid">
+
+  <!-- Mother + Daughter -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-m">M</div>
+        <div class="dyn-avatar av-d">D</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Mother &amp; Daughter</div>
+        <div class="dyn-types">2w8 · 4w5 · Scorpio + Leo</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Natural Friction</span><span>65 / 100 · Healable</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-m" style="width:65%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">The Core Mismatch:</strong> Mother loves through doing and fixing. Daughter feels loved only when witnessed. Opposite love languages operating in the same family.</p>
+      <p><strong style="color:#ddd">The Wound Created:</strong> ADHD/anxiety made the emotional mirror inconsistent. Daughter concluded the problem was her — not enough to hold her mother's attention. This landed on the Type 4's core fear: I am fundamentally defective.</p>
+      <p><strong style="color:#ddd">What She Needed:</strong> To be found in her inner world. Not guided toward somewhere better. Met exactly where she is — without it costing her autonomy.</p>
+      <p><strong style="color:#ddd">Current Status:</strong> Active repair. Letters started. Rs 1000 sent clean. First bridge stones being laid.</p>
+    </div>
+    <div class="dyn-insight">The repair is not an apology for the past. It is a different experience in the present — accumulated evidence, over months, that the belief was wrong.</div>
+  </div>
+
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-m">M</div>
+        <div class="dyn-avatar av-f">F</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Mother &amp; Father</div>
+        <div class="dyn-types">2w8 · 7w8 · Scorpio + Sagittarius · Karmic Contract</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Karmic Tension · Completed</span><span>Separated 2021 · Divorced 11 Sep 2024</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-mid" style="width:60%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">Karmic Contract Confirmed:</strong> Both carry the identical Karmic Debt 19/1 — the wound of leading alone, refusing vulnerability, using independence as armour. When two people share the same karmic debt they do not arrive by accident. They were drawn together to mirror that wound in each other, and to either heal it jointly or trigger it until one of them does. The contract was real. The contract was the daughter.</p>
+      <p><strong style="color:#ddd">The Two-Stage Closing:</strong> Physical separation began in 2021 — his Personal Year 9 (completion, natural endings) and her Personal Year 8 (power crisis). The emotional reality closed here. The legal finalization came on <strong style="color:#ccc">11 September 2024</strong> — a date that reduces to 1 (9+1+1+2+0+2+4 = 19 → 1), the number of new beginnings. The emotional end was stamped with completion (9); the legal close was stamped with fresh start (1). Two perfect numerological bookmarks.</p>
+      <p><strong style="color:#ddd">The Numerological Signatures of 2024:</strong> She signed in her <strong style="color:#e05a4a">Personal Year 11</strong> — a Master Number year of illumination, heightened spiritual sensitivity, and soul-level awakening. He signed in his <strong style="color:#a060c0">Personal Year 3</strong> — the year of expression, voice returning, creativity and social re-emergence after the heaviness of separation. The legal close landed at exactly the right moment for both: her awakening, his re-emergence.</p>
+      <p><strong style="color:#ddd">Will It Repair Romantically:</strong> No — and the numerology confirms the closure is genuine. The emotional end in 2021 (his PY9 — completion) and the legal seal in 2024 (date→1, her PY11, his PY3) together form a complete arc. The karmic contract completed when the daughter was formed. What can repair is the co-parent relationship — the shared milestone of the daughter leaving for London in 2027 is the natural forcing function for a truce.</p>
+      <p><strong style="color:#ddd">Soulmate Windows:</strong> <strong style="color:#a060c0">Father reaches his PY6 (love &amp; home) in 2027</strong> — amplified by Jupiter transiting Leo (his fire trine), flooding his world with warmth and magnetic pull. <strong style="color:#e05a4a">Mother reaches her PY6 in 2028</strong> — with Jupiter entering Libra (the relationship axis) simultaneously. He finds his soulmate window first, roughly a year before she does. Both cycles track cleanly from the legal close in 2024.</p>
+      <p><strong style="color:#ddd">What the daughter witnessed:</strong> Two powerful, self-sufficient people carrying everything alone. Neither leaned on the other. She learned that being a person means never asking for help — and she is living that lesson now.</p>
+    </div>
+    <div class="dyn-insight">Both share the 8 wing — intensity, power, forcefulness. The relationship had real fire. The gap was depth vs. movement. The karmic contract was not a mistake — it produced the daughter, who carries both their lessons forward in one soul.</div>
+  </div>
+
+  <!-- Father + Daughter -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-f">F</div>
+        <div class="dyn-avatar av-d">D</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Father &amp; Daughter</div>
+        <div class="dyn-types">7w8 · 4w5 · Sagittarius + Leo</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Most Difficult Pairing</span><span>50 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-f" style="width:50%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">The Core Conflict:</strong> Type 7 avoids pain. Type 4 needs to be met in pain. Every time he redirected her intensity toward lightness — however lovingly — she received it as: you cannot hold me.</p>
+      <p><strong style="color:#ddd">What He Gave:</strong> Freedom, possibility, expansive energy. She loved this. It showed her a world beyond the heaviness of her inner life.</p>
+      <p><strong style="color:#ddd">What He Couldn't Give:</strong> Sustained presence in her darkness. Staying in one difficult feeling long enough for her to feel truly accompanied.</p>
+      <p><strong style="color:#ddd">Next 10 Years:</strong> Her Saturn Return (2027–29) forces identity consolidation. She will need less from him as she builds her own authority. The relationship can evolve into peer-level mutual respect if he learns to tolerate her depth.</p>
+    </div>
+    <div class="dyn-insight">She keeps attracting Type 7 partners — recreating this dynamic, hoping for a different ending. Recognising this pattern before London is essential.</div>
+  </div>
+
+  <!-- Mother + Son -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-m">M</div>
+        <div class="dyn-avatar av-p">S</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Mother &amp; Son</div>
+        <div class="dyn-types">2w8 · 5w6 · Scorpio + Aquarius</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Workable with Awareness</span><span>70 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-p" style="width:70%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">The Dynamic:</strong> The 2w8's natural mode — emotionally intense, present, opinionated — can overwhelm a Type 5 who needs space and autonomy to feel safe. The 5 withdraws when flooded; the 2 interprets withdrawal as rejection and moves closer. A potential chase cycle.</p>
+      <p><strong style="color:#ddd">What Works:</strong> The Earth Ox in Son is reliable and loyal — values the 2w8's consistent love once they trust it's not conditional. The Aquarius Sun and the 2w8's Scorpio depth both operate at a non-surface level — real conversations are possible.</p>
+      <p><strong style="color:#ddd">Key:</strong> Give space without interpreting it as distance. The 5 returns when given room. Pursue and they disappear.</p>
+    </div>
+    <div class="dyn-insight">Less emotional management needed here than with the daughter — the 5 type processes internally and doesn't create storms. But their silence is not emptiness.</div>
+  </div>
+
+  <!-- Daughter + Son -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-d">D</div>
+        <div class="dyn-avatar av-p">S</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Daughter &amp; Son</div>
+        <div class="dyn-types">4w5 · 5w6 · Leo + Aquarius</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Deep Natural Resonance</span><span>80 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-d" style="width:80%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">The Bond:</strong> Both live primarily in the inner world. The 4's emotional depth and the 5's intellectual depth are complementary — they speak different dialects of the same language. Neither wants surface conversation.</p>
+      <p><strong style="color:#ddd">Leo + Aquarius:</strong> Opposite signs — magnetic polarity. Leo wants to be seen and expressed; Aquarius sees the collective and thinks independently. Each has what the other lacks. Strong attraction and genuine fascination.</p>
+      <p><strong style="color:#ddd">The Risk:</strong> Both need significant alone time. Neither is a natural initiator of reconnection after withdrawal. If not intentionally maintained, this bond can quietly starve despite deep mutual care.</p>
+    </div>
+    <div class="dyn-insight">The 4w5 daughter and a 5w6 — especially as a potential close bond — is one of the most intellectually and emotionally generative pairings possible. If they're siblings, this is a resource for both of them.</div>
+  </div>
+
+  <!-- Father + Son -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-f">F</div>
+        <div class="dyn-avatar av-p">S</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Father &amp; Son</div>
+        <div class="dyn-types">7w8 · 5w6 · Sagittarius + Aquarius</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Easier than Father–Daughter</span><span>68 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-f" style="width:68%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">Why It Works Better:</strong> The Type 5 doesn't bring emotional storms for the 7 to navigate. Both are more intellectually oriented. The 7's expansive ideas meet the 5's analytical depth — conversations can be genuinely stimulating for both.</p>
+      <p><strong style="color:#ddd">Sagittarius + Aquarius:</strong> Air and Fire — compatible elements. Both value freedom, independence, and ideas. Neither is clingy or emotionally demanding in the conventional sense.</p>
+      <p><strong style="color:#ddd">The Gap:</strong> The 5 needs solitude and inner resource protection. The 7's energy and social pull can feel depleting over time. Boundaries around alone-time must be respected.</p>
+    </div>
+    <div class="dyn-insight">This pairing has less inherent friction than the father–daughter dynamic. The 5 doesn't need depth the way the 4 does — which makes the 7 more naturally adequate as a parent figure here.</div>
+  </div>
+
+  <!-- Mother + Chosen Brother -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-m">M</div>
+        <div class="dyn-avatar av-b">B</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Mother &amp; Chosen Brother</div>
+        <div class="dyn-types">2w8 · 9w1 · Scorpio + Pisces · Bond since 2021</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Deep Natural Alliance</span><span>85 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-b" style="width:85%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">Why This Bond Formed in 2021:</strong> The same year that took everything — separation, daughter's diagnoses, startup failure — also delivered a 9w1 Pisces who could absorb the earthquake without leaving. The 2w8 is fierce and intense; the 9w1 is non-reactive. She met a person who wasn't frightened by her depth. For a Scorpio who is used to others flinching, that is extraordinary.</p>
+      <p><strong style="color:#ddd">The Gift He Gives Her:</strong> A space with no agenda — no ask, no power struggle, no need for her to manage anyone's feelings. The 9w1 doesn't require her to perform strength. This frees the 2 from the helper role in at least one relationship.</p>
+      <p><strong style="color:#ddd">The Risk to Watch:</strong> The 9 may merge with her reality and lose his own footing. The 2w8's Force-of-nature energy can inadvertently swallow the 9's quieter selfhood. She must actively ask what he needs — his default is to disappear his own wants.</p>
+    </div>
+    <div class="dyn-insight">This bond is a gift — not because it heals anything, but because in its presence nothing needs to be healed. That is rarer than love.</div>
+  </div>
+
+  <!-- Chosen Brother + Daughter -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-b">B</div>
+        <div class="dyn-avatar av-d">D</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Chosen Brother &amp; Daughter</div>
+        <div class="dyn-types">9w1 · 4w5 · Pisces + Leo</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Potential Healing Bond</span><span>78 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-b" style="width:78%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">What He Offers Her:</strong> A Type 9 uncle-figure who can sit inside her emotional storms without trying to redirect them. This is precisely what her parents could not provide — the 2w8 fixes, the 7w8 leaves. The 9 stays. For a 4w5 who aches to be witnessed, this is medicine.</p>
+      <p><strong style="color:#ddd">The 2021 Connection:</strong> He became family in the same year she received her diagnoses. Without knowing it, he stepped into the constellation exactly when she needed someone outside the nuclear unit. The fact that he is not her parent lets him be something neither parent can be — a steady outside witness with no inherited wound.</p>
+      <p><strong style="color:#ddd">Healing Year:</strong> When the daughter's Personal Year and his Personal Year align toward 6 and 3 (around 2027–28), the uncle-niece depth will likely surface consciously. As she prepares for London, this bond becomes a resource to protect and name.</p>
+    </div>
+    <div class="dyn-insight">He is not trying to parent her. That may be exactly why she can receive him. The 4w5 needs witnesses, not parents — and a 9w1 chosen brother is the quietest, most reliable witness in the room.</div>
+  </div>
+
+  <!-- Chosen Brother + Son -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-b">B</div>
+        <div class="dyn-avatar av-p">S</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Chosen Brother &amp; Son</div>
+        <div class="dyn-types">9w1 · 5w6 · Pisces + Aquarius</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Quiet Natural Resonance</span><span>80 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-b" style="width:80%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">What Works:</strong> Both are non-confrontational by nature — the 9 avoids conflict, the 5 avoids emotional overwhelm. Neither will demand more than the other can give. Conversations can run deep when they find shared intellectual or philosophical ground, and silence between them is comfortable rather than awkward.</p>
+      <p><strong style="color:#ddd">Pisces + Aquarius:</strong> Water meets Air — the 9w1's empathy and flow softens the 5w6's detached analytical mind. The Son's Aquarius idealism and the Chosen Brother's principled Wing 1 conscience find natural overlap. Both can think about systems, society, meaning — not just surface talk.</p>
+      <p><strong style="color:#ddd">The Karmic Mirror:</strong> Both carry the 16/7 Karmic Debt — the same lesson of moving from intellectual ego to embodied wisdom. They are mirrors for each other's core spiritual work, even if they never name it as such.</p>
+      <p><strong style="color:#ddd">What to Watch:</strong> Two people who default to withdrawal when stressed — if neither initiates reconnection, the bond can quietly starve. Requires one of them to reach out first.</p>
+    </div>
+    <div class="dyn-insight">A quietly generative pairing. No drama, no power struggle — just two inward-facing people who recognise something familiar in the other. The shared 16/7 Karmic Debt makes this bond subtly significant beyond its surface simplicity.</div>
+  </div>
+
+  <!-- Chosen Brother + Father -->
+  <div class="dyn-card">
+    <div class="dyn-header">
+      <div class="dyn-avatars">
+        <div class="dyn-avatar av-b">B</div>
+        <div class="dyn-avatar av-f">F</div>
+      </div>
+      <div class="dyn-title-wrap">
+        <div class="dyn-title">Chosen Brother &amp; Father</div>
+        <div class="dyn-types">9w1 · 7w8 · Pisces + Sagittarius</div>
+      </div>
+    </div>
+    <div class="compat-bar-wrap">
+      <div class="compat-label"><span>Cordial but Surface-Level</span><span>62 / 100</span></div>
+      <div class="compat-bar"><div class="compat-fill fill-b" style="width:62%"></div></div>
+    </div>
+    <div class="dyn-body">
+      <p><strong style="color:#ddd">The Natural Friction:</strong> The 7w8 is expansive, outward-facing, quick-moving. The 9w1 is inward, slow-to-commit, peace-seeking. The Father's energy can inadvertently steamroll the Chosen Brother's quieter presence — the 9 will not push back, but he will slowly withdraw. The 7 may read this as disengagement or lack of ambition.</p>
+      <p><strong style="color:#ddd">Pisces + Sagittarius:</strong> Water and Fire — not naturally hostile but mismatched in pace and depth. The Sagittarius needs movement and possibility; the Pisces needs stillness and meaning. Each can appreciate what the other has without fully resonating.</p>
+      <p><strong style="color:#ddd">The Complexity:</strong> He is the Mother's chosen brother — which places him in implicit relational tension with the Father post-separation. The 9w1's conflict-avoidance means he will instinctively stay neutral, but the 7w8's directness may put him in uncomfortable positions. Loyalty navigation is the hidden dynamic here.</p>
+      <p><strong style="color:#ddd">What Works:</strong> Both can enjoy a good conversation about ideas, travel, vision. The 7's enthusiasm meets the 9's receptivity — the Father will feel heard and enjoyed, and the Chosen Brother will appreciate the energy without being flooded by it in short doses.</p>
+    </div>
+    <div class="dyn-insight">Functional and warm on the surface, but unlikely to go deep. The real complexity is structural — he entered this constellation through the Mother, which defines his invisible allegiance even without words.</div>
+  </div>
+
+</div><!-- /dynamics -->
+
+<!-- ── FAMILY CONSTELLATION PATTERNS ── -->
+<p class="section-label" id="constellation">Family Constellation — Deeper Patterns</p>
+<div class="constellation">
+  <div class="const-items">
+    <div class="const-item">
+      <div class="const-item-title">The Shared Karmic Wound</div>
+      <div class="const-item-text">Mother and Father both carry the Karmic Debt 19/1 — the wound of leading alone, resisting vulnerability. The daughter learned from both parents that being strong means carrying everything alone. She is living out what she was taught.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">Three Fire Chinese Signs</div>
+      <div class="const-item-text">Mother (Fire Dragon), Daughter (Fire Dog), Father (Fire Snake) — three Fire signs in one family. High intensity, passion, and creative force as the family temperature. Son's Earth Ox grounds and stabilises this fire energy.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">The Missing Mirror</div>
+      <div class="const-item-text">Every Type 4 needs a consistent emotional mirror in childhood. Neither parent — the 2w8 who fixed, nor the 7w8 who moved away from pain — could provide it reliably. Son's 5w6 nature may have been easier to parent, inadvertently deepening the daughter's wound.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">November Cluster</div>
+      <div class="const-item-text">Mother (Nov 19), Father (Nov 29), and daughter's father share November — both Scorpio/Sagittarius cusp energy. Intensity, transformation, and the collision of depth with freedom defines this family's emotional weather.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">The Turning Point: 2027</div>
+      <div class="const-item-text">Daughter's Saturn Return begins. Mother's Personal Year 5 (change). Daughter leaves for London. Son enters Personal Year 9 (completion). 2027 is a threshold year for the entire constellation — old structures ending, new ones forming.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">2021 — Physical Separation</div>
+      <div class="const-item-text">The year the household split: Mother's PY8 (power crisis — startup fails, everything fractures), Father's PY9 (completion — the 9 year always signals an ending reaching its natural close). Daughter diagnosed with OCD, ADHD &amp; Bipolar at 15. Chosen Brother bond solidified as the constellation's answer to its own upheaval. The lived reality of the marriage ended here.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">2024 — The Legal Close</div>
+      <div class="const-item-text">Legal divorce finalised 11 September 2024. The date reduces to 1 (9+1+1+2+0+2+4 = 19→1) — new beginning, not closure. Mother signed in her Personal Year 11 (Master Number — illumination, spiritual awakening). Father signed in his Personal Year 3 (expression, voice returning, re-emergence). The emotional end came in 2021 (completion); the legal seal in 2024 was the official start of what comes next.</div>
+    </div>
+      <div class="const-item-text">A 9w1 Pisces who entered 2017 as a stranger and arrived fully in 2021 as the stabilising fifth point. Life Path 3 brings voice and expression — a creative complement to the fire-heavy constellation. His presence completes a pattern: the family of fire signs receives a water-earth anchor precisely at its most volatile moment.</div>
+    </div>
+    <div class="const-item">
+      <div class="const-item-title">The Creative Thread</div>
+      <div class="const-item-text">Daughter's Life Path 5 + Leo Sun + 4w5 = a natural born storyteller. Son's Aquarius Sun + Birth Day 7 = unconventional thinker. The two youngest members of this constellation carry the most creative and intellectual potential — the family's future voice.</div>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">
+  <p>Generated December 2026 · Based on Numerology, Western Astrology, Chinese Zodiac &amp; Enneagram analysis · 5 Souls</p>
+  <p style="margin-top:6px">* Son Enneagram is chart-inferred — confirmation requires self-assessment &nbsp;·&nbsp; Chosen Brother Enneagram aligned to 9w1 based on DOB and profile match</p>
+</div>
+
+<!-- ── JOURNEY ── -->
+<div style="margin-top:50px;padding-top:40px;border-top:1px solid var(--border)" id="journey">
+<p class="section-label">The Journey — Every Question That Built This</p>
+<p class="journey-intro">Every insight on this page emerged from a question. These are the questions, in order, that shaped this blueprint.</p>
+
+<div class="journey-grid">
+
+  <div class="journey-item">
+    <span class="journey-num">01</span>
+    <div class="journey-q"><strong>Soul Purpose · Mother</strong>Using DOB 19th November 1976 — act as soul-purpose guide. What am I here to do?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">02</span>
+    <div class="journey-q"><strong>Career Path · Mother</strong>Act as future career mentor. What is the career path aligned with my soul?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">03</span>
+    <div class="journey-q"><strong>Purpose for Retirees</strong>Does running a shop to help retirees and singles find purpose and not feel lonely or unwanted work?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">04</span>
+    <div class="journey-q"><strong>Wealth &amp; Abundance · Mother</strong>Decode the exact way I am meant to attract wealth, opportunities, and abundance in life.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">05</span>
+    <div class="journey-q"><strong>Startup Failure</strong>Why did my startup fail in 2021?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">06</span>
+    <div class="journey-q"><strong>Building from 2026</strong>Astrologically how will building something small starting 2026 determine when I will see success?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">07</span>
+    <div class="journey-q"><strong>Land Investment</strong>Would this be a good time to invest in land to build a community in the future?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">08</span>
+    <div class="journey-q"><strong>Life Turning Points</strong>Use my DOB as a time map — show me key turning points and a 5-year roadmap 2026–2031.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">09</span>
+    <div class="journey-q"><strong>Compatibility &amp; Love</strong>Uncover the type of people I am most compatible with and the love lessons I must learn.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">10</span>
+    <div class="journey-q"><strong>Inner Genius</strong>Identify the unique talent or skill that sets me apart from 99% of people.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">11</span>
+    <div class="journey-q"><strong>Life-Path Decoder · Mother</strong>Analyze DOB 19th November 1976 using psychology, numerology, and brutally honest life-path decoding.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">12</span>
+    <div class="journey-q"><strong>Life Partner Timing</strong>When will I find my life partner?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">13</span>
+    <div class="journey-q"><strong>Corporate Exit Timing</strong>When should I quit my corporate job?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">14</span>
+    <div class="journey-q"><strong>Daughter — Full Reading</strong>Repeat all of the above for DOB 26th July 2006. This is for my daughter — can she be a good business partner or manage the legacy?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">15</span>
+    <div class="journey-q"><strong>Life-Path Decoder · Daughter</strong>Act as life-path decoder for 26th July 2006 — psychology, numerology, brutally honest.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">16</span>
+    <div class="journey-q"><strong>Mother vs Father Assumption</strong>Here you assumed I'm her father — why not mother? What changes if that is true?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">17</span>
+    <div class="journey-q"><strong>Father–Daughter Relationship</strong>For daughter DOB 26th July 2006 and father DOB 29th Nov 1977 — how will the relationship change over the next 10 years per astro charts?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">18</span>
+    <div class="journey-q"><strong>Past 10 Years · Father–Daughter</strong>How were the last 10 years between them supposed to be?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">19</span>
+    <div class="journey-q"><strong>Writing Fame · Daughter</strong>Will she be famous by writing? Read her astrological, numerological charts to predict.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">20</span>
+    <div class="journey-q"><strong>Indian Publishers 2027</strong>If she wants to make her writing known in 2027 — which websites, publishers, and marketing agencies in India should she work with?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">21</span>
+    <div class="journey-q"><strong>50th Birthday</strong>What should be my 50th birthday celebrations and how should I go about it? (DOB 19 Nov 1976 → turning 50 on 19 Nov 2026)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">22</span>
+    <div class="journey-q"><strong>Core Wounds Named</strong>What are the wounds?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">23</span>
+    <div class="journey-q"><strong>Unconditional Love Timing</strong>Which year is when I get unconditional love from a partner?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">24</span>
+    <div class="journey-q"><strong>Bollywood Jamming · Bangalore</strong>Find good places to do Bollywood jamming on 21st November in Bangalore. (2 days after 50th birthday)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">25</span>
+    <div class="journey-q"><strong>Life 2.0 Alignment</strong>Does https://life2-0.in/about-us match with my soul purpose and life path for 19th Nov 1976?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">26</span>
+    <div class="journey-q"><strong>Co-founder Role</strong>How about joining as a co-founder? The 2nd co-founder is no longer able to support — I come as a new one aligning to the larger goal of a physical retirement community.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">27</span>
+    <div class="journey-q"><strong>Role Split with Nitisha</strong>Would my role as product builder and Nitisha Singh's as business development work well? Her DOB is 2nd Nov 1985/6.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">28</span>
+    <div class="journey-q"><strong>Writing or Filmmaking · Daughter</strong>Is a writing or filmmaking career good for a person born on 26th July 2006?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">29</span>
+    <div class="journey-q"><strong>Enneagram · Daughter</strong>What is the Enneagram type of this person (daughter, DOB 26th July 2006)?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">30</span>
+    <div class="journey-q"><strong>Type 4 Confirmed</strong>Type 4. (Daughter confirms her Enneagram type after reading the core fear)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">31</span>
+    <div class="journey-q"><strong>Language · Concerned For vs About</strong>What is different between "concerned for you" and "concerned about you"?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">32</span>
+    <div class="journey-q"><strong>Letter to Daughter</strong>How does this letter sound? Daughter refusing to take calls. Feedback and multiple revisions — finding the right voice, removing guilt, adding self-respect.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">33</span>
+    <div class="journey-q"><strong>Needs Help But Refuses It</strong>She said she needs help but then refuses to take it. What does this mean?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">34</span>
+    <div class="journey-q"><strong>Where Am I Failing Her</strong>She wants me to understand her — where am I failing?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">35</span>
+    <div class="journey-q"><strong>Rs 1000 SMS</strong>No reply to the email but an SMS for Rs 1000 — what should I do?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">36</span>
+    <div class="journey-q"><strong>Type 4 — Deep Dive</strong>Give more details of a Type 4. How they think, feel, relate, their shadow, their gift.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">37</span>
+    <div class="journey-q"><strong>ADHD/Anxiety + Type 4 Child</strong>How does it affect them when they want a mother available but due to her ADHD/anxiety she cannot be fully there?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">38</span>
+    <div class="journey-q"><strong>Work vs Daughter · London 2027</strong>Given burnout and bad corporate hours — what kind of job or no-job would give time and attention to daughter given she plans to leave for London in September 2027?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">39</span>
+    <div class="journey-q"><strong>Self-Parented Whole Life</strong>What does the Type 4 expect from their mother when they say they parented themselves their whole life?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">40</span>
+    <div class="journey-q"><strong>Present Without Losing Boundaries</strong>How to be present for her now without the parent's boundaries getting severed — especially after she has also profusely abused me?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">41</span>
+    <div class="journey-q"><strong>My Enneagram Type</strong>What is my type? (Mother, DOB 19th November 1976)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">42</span>
+    <div class="journey-q"><strong>Father's Enneagram Type</strong>What is her father's type? DOB 29th November 1977.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">43</span>
+    <div class="journey-q"><strong>Ideal Partner Types for Daughter</strong>Which Enneagram type is good for her as partner/friend? Why does she not make good ones who challenge and help her grow?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">44</span>
+    <div class="journey-q"><strong>Pre-London Engagements</strong>Suggest what kind of engagements my daughter can have before she leaves for London in September 2027.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">45</span>
+    <div class="journey-q"><strong>Soul Blueprint HTML</strong>Create an HTML page for all the conversation — every person, DOB, astrology, Enneagram type, relationship dynamics. Add Son (male, DOB 16th Feb 2009).</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">46</span>
+    <div class="journey-q"><strong>Famous Type 9s</strong>Who are famous Enneagram Type 9s? (Context: exploring chosen brother's profile)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">47</span>
+    <div class="journey-q"><strong>New Person — DOB 16 March 1991</strong>What can a person born on 16th March 1991 be? (Exploring Enneagram type for chosen brother)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">48</span>
+    <div class="journey-q"><strong>Type 9w1 Deep Dive</strong>Give more details of Type 9w1 — how they think, feel, relate, what their shadow is, what their gift is.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">49</span>
+    <div class="journey-q"><strong>Uncle–Niece Healing Year</strong>If this person is the mother's brother, which year will their relationship heal with the daughter?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">50</span>
+    <div class="journey-q"><strong>Uncle–Mother Relationship Year by Year</strong>How is the uncle's relationship with the mother and how does it go through the years based on their personality and numerology?</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">51</span>
+    <div class="journey-q"><strong>Chosen Brother Revelation</strong>What if this is a brother from another mother — met only in 2017, felt like a brother by 2021? (Reframing from biological sibling to chosen sibling — rewrites the entire dynamic)</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">52</span>
+    <div class="journey-q"><strong>2021 — The Year Everything Changed</strong>2021: separation from husband, daughter diagnosed with OCD/ADHD/Bipolar, startup failure, chosen brother bond solidified — all in the same year. Update the soul-blueprint with all of these details.</div>
+  </div>
+
+  <div class="journey-item">
+    <span class="journey-num">53</span>
+    <div class="journey-q"><strong>Karmic Marriage + Soulmate Timing</strong>Was the marriage a karmic connection? Legal divorce was 11 Sept 2024 (not 2023 — physical separation was 2021). Will it ever repair? When will each find their ideal soulmate? Answer: karmic 19/1 contract confirmed. Date 11/9/2024 → 1 (new beginning). Mother PY11 (Master awakening), Father PY3 (expression). Soulmate windows: Father 2027 (PY6), Mother 2028 (PY6).</div>
+  </div>
+
+
+</div><!-- /journey-grid -->
+</div><!-- /journey -->
+
+<div class="site-footer" style="margin-top:40px">
+  <p>Generated December 2026 · Numerology · Western Astrology · Chinese Zodiac · Enneagram · 5 Souls</p>
+  <p style="margin-top:6px">* Son Enneagram is chart-inferred — confirmation requires self-assessment &nbsp;·&nbsp; Chosen Brother Enneagram aligned to 9w1 based on DOB and profile match</p>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

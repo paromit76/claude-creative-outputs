@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Twin — Pre-Build Validation Review</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f4f5f7;
+    color: #1a1a2e;
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 32px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e8f4f0;
+    color: #1a6b4a;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .caveat {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 3px solid #f59e0b;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #92400e;
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+  .caveat strong { font-weight: 600; }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .card-number {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background: #1a6b4a;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-number.optional { background: #9ca3af; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    line-height: 1.3;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .required-tag {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .optional-tag {
+    display: inline-block;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Upload area */
+  .upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    background: #fafafa;
+  }
+  .upload-area:hover, .upload-area.dragover {
+    border-color: #1a6b4a;
+    background: #f0faf5;
+  }
+  .upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .upload-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .upload-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 4px;
+  }
+  .upload-hint {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+  .upload-preview {
+    display: none;
+    margin-top: 12px;
+  }
+  .upload-preview img {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    object-fit: contain;
+  }
+  .upload-preview .file-name {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+  .remove-btn {
+    font-size: 11px;
+    color: #b91c1c;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+    text-decoration: underline;
+  }
+
+  /* Or divider */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: #9ca3af;
+    font-size: 12px;
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+  }
+
+  /* Form fields */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a1a2e;
+    background: #fff;
+    transition: border-color 0.15s;
+    resize: vertical;
+  }
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: #1a6b4a;
+    box-shadow: 0 0 0 3px rgba(26, 107, 74, 0.08);
+  }
+  textarea::placeholder, input[type="text"]::placeholder {
+    color: #9ca3af;
+  }
+
+  /* Radio & checkbox */
+  .option-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .option-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .option-item {
+    position: relative;
+  }
+  .option-item input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .option-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafafa;
+    margin: 0;
+    min-height: 52px;
+  }
+  .option-item input:checked + label {
+    border-color: #1a6b4a;
+    background: #f0faf5;
+  }
+  .option-item label:hover {
+    border-color: #9ca3af;
+    background: #f9fafb;
+  }
+  .option-dot {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    margin-top: 1px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .option-item input:checked + label .option-dot {
+    border-color: #1a6b4a;
+    background: #1a6b4a;
+  }
+  .option-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .option-item input:checked + label .option-dot::after { opacity: 1; }
+
+  /* Checkbox style */
+  .option-item.checkbox label .option-dot {
+    border-radius: 4px;
+  }
+  .option-item.checkbox input:checked + label .option-dot::after {
+    content: '✓';
+    font-size: 9px;
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .option-text { flex: 1; }
+  .option-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a2e;
+    line-height: 1.3;
+  }
+  .option-desc {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Persona section */
+  .persona-group {
+    margin-bottom: 16px;
+  }
+  .persona-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    margin-bottom: 8px;
+  }
+
+  /* Markets */
+  .market-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .market-chip {
+    position: relative;
+  }
+  .market-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .market-chip label {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin: 0;
+    background: #fafafa;
+    color: #374151;
+  }
+  .market-chip input:checked + label {
+    border-color: #1a6b4a;
+    background: #f0faf5;
+    color: #1a6b4a;
+  }
+  .market-chip label:hover { border-color: #9ca3af; }
+
+  /* Submit */
+  .submit-section {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .submit-btn {
+    background: #1a6b4a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 40px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: #155c3f; }
+  .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .submit-hint {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 8px;
+  }
+
+  /* Error states */
+  .field-error {
+    font-size: 12px;
+    color: #b91c1c;
+    margin-top: 5px;
+    display: none;
+  }
+  .field-error.visible { display: block; }
+  input.error, textarea.error {
+    border-color: #b91c1c;
+  }
+
+  /* Output panel */
+  #output-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  #output-panel h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+  }
+  .output-field {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .output-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 3px;
+  }
+  .output-value {
+    color: #1a1a2e;
+    line-height: 1.5;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 10px;
+    white-space: pre-wrap;
+  }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 12px;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: #e5e7eb; }
+  .copy-btn.copied { background: #f0faf5; color: #1a6b4a; border-color: #1a6b4a; }
+
+  .reset-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 12px;
+    font-family: inherit;
+  }
+
+  @media (max-width: 500px) {
+    .option-grid.cols-2, .option-grid.cols-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-badge">⬡ SmartRecruiters</div>
+    <h1>Digital Twin Review</h1>
+    <p>Pre-build validation — simulates how six synthetic stakeholders respond to your prototype before engineering begins.</p>
+  </div>
+
+  <div class="caveat">
+    <strong>Important:</strong> Synthetic users augment — they do not replace — real customer validation. The strongest evidence will always come from real users and customers. <em>(Nielsen Norman Group)</em>
+  </div>
+
+  <form id="dtForm" novalidate>
+
+    <!-- 1. Prototype -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">1</div>
+        <div>
+          <div class="card-title">Prototype <span class="required-tag">Required</span></div>
+          <div class="card-subtitle">Screenshot, image, or written description of the feature/screen</div>
+        </div>
+      </div>
+
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="protoFile" accept="image/*" aria-label="Upload prototype image">
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-label">Drop an image here or click to upload</div>
+        <div class="upload-hint">PNG, JPG, GIF, WebP</div>
+      </div>
+      <div class="upload-preview" id="uploadPreview">
+        <img id="previewImg" src="" alt="Prototype preview">
+        <div class="file-name" id="fileName"></div>
+        <button type="button" class="remove-btn" id="removeFile">Remove image</button>
+      </div>
+
+      <div class="or-divider">or describe it in writing</div>
+
+      <label for="protoText">Written description</label>
+      <textarea id="protoText" rows="4" placeholder="Describe the feature or screen: what it shows, what a user can do, any key UI elements..."></textarea>
+      <div class="field-error" id="protoError">Please upload an image or provide a written description.</div>
+    </div>
+
+    <!-- 2. Intent (optional) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number optional">2</div>
+        <div>
+          <div class="card-title">Intent <span class="optional-tag">Optional</span></div>
+          <div class="card-subtitle">What is this screen/feature designed to do? Gaps between intent and execution are findings.</div>
+        </div>
+      </div>
+      <textarea id="intent" rows="2" placeholder="e.g. Allow recruiters to act on AI-prioritised candidates in one click without re-opening the candidate profile"></textarea>
+    </div>
+
+    <!-- 3. Primary end user -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">3</div>
+        <div>
+          <div class="card-title">Primary end user <span class="required-tag">Required</span></div>
+          <div class="card-subtitle">Anchors the user scorecard. Be specific about the operational model.</div>
+        </div>
+      </div>
+
+      <div class="persona-group">
+        <div class="persona-group-label">Recruiter</div>
+        <div class="option-grid cols-3">
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-rec-central" value="Centralized Recruiter">
+            <label for="pu-rec-central">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Centralized</div>
+                <div class="option-desc">Corporate TA, high volume, ATS power user</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-rec-decentral" value="Decentralized Recruiter">
+            <label for="pu-rec-decentral">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Decentralized</div>
+                <div class="option-desc">Multi-site support, walk-ins, compliance</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-rec-hybrid" value="Hybrid Recruiter">
+            <label for="pu-rec-hybrid">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Hybrid</div>
+                <div class="option-desc">Regional oversight, multi-site coordination</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-group">
+        <div class="persona-group-label">Hiring Manager</div>
+        <div class="option-grid cols-3">
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-hm-central" value="Centralized Hiring Manager">
+            <label for="pu-hm-central">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Centralized</div>
+                <div class="option-desc">HQ/institutional, interviews & offer decisions</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-hm-decentral" value="Decentralized Hiring Manager">
+            <label for="pu-hm-decentral">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Decentralized</div>
+                <div class="option-desc">Site manager, owns hiring end-to-end</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-hm-hybrid" value="Hybrid Hiring Manager">
+            <label for="pu-hm-hybrid">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Hybrid</div>
+                <div class="option-desc">Regional/district, oversees 10–20 sites</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-group">
+        <div class="persona-group-label">Administrator</div>
+        <div class="option-grid cols-3">
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-admin-central" value="Centralized Administrator">
+            <label for="pu-admin-central">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Centralized</div>
+                <div class="option-desc">Platform owner, global config & governance</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-admin-decentral" value="Decentralized Administrator">
+            <label for="pu-admin-decentral">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Decentralized</div>
+                <div class="option-desc">Delegated admin, local BU or market</div>
+              </div>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="primaryUser" id="pu-admin-hybrid" value="Hybrid Administrator">
+            <label for="pu-admin-hybrid">
+              <div class="option-dot"></div>
+              <div class="option-text">
+                <div class="option-name">Hybrid</div>
+                <div class="option-desc">Central + regional admin model</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="field-error" id="primaryUserError">Please select a primary end user.</div>
+    </div>
+
+    <!-- 4. Strategic personas -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">4</div>
+        <div>
+          <div class="card-title">Strategic personas <span class="required-tag">Required</span></div>
+          <div class="card-subtitle">Select 2–3. These anchor the strategic scorecard (commercial, governance, adoption risk).</div>
+        </div>
+      </div>
+      <div class="option-grid cols-2">
+        <div class="option-item checkbox">
+          <input type="checkbox" name="strategic" id="sp-hm" value="Customer Hiring Manager">
+          <label for="sp-hm">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Hiring Manager</div>
+              <div class="option-desc">Adoption risk, effort vs recruiter support</div>
+            </div>
+          </label>
+        </div>
+        <div class="option-item checkbox">
+          <input type="checkbox" name="strategic" id="sp-admin" value="Customer Administrator">
+          <label for="sp-admin">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Administrator</div>
+              <div class="option-desc">Governance, AI transparency, config impact</div>
+            </div>
+          </label>
+        </div>
+        <div class="option-item checkbox">
+          <input type="checkbox" name="strategic" id="sp-cpo" value="SmartRecruiters CPO">
+          <label for="sp-cpo">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">CPO</div>
+              <div class="option-desc">Strategic differentiation, competitive moat</div>
+            </div>
+          </label>
+        </div>
+        <div class="option-item checkbox">
+          <input type="checkbox" name="strategic" id="sp-sales" value="Sales Team">
+          <label for="sp-sales">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Sales Team</div>
+              <div class="option-desc">Demo narrative, objection handling</div>
+            </div>
+          </label>
+        </div>
+        <div class="option-item checkbox">
+          <input type="checkbox" name="strategic" id="sp-cs" value="Customer Success">
+          <label for="sp-cs">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Customer Success</div>
+              <div class="option-desc">Adoption at 90 days, QBR outcomes</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="field-error" id="strategicError">Please select 2–3 strategic personas.</div>
+    </div>
+
+    <!-- 5. Success metric -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">5</div>
+        <div>
+          <div class="card-title">Success metric <span class="required-tag">Required</span></div>
+          <div class="card-subtitle">Every persona and both scorecards evaluate against this. Be specific and observable.</div>
+        </div>
+      </div>
+      <label for="successMetric">What does "this worked" look like?</label>
+      <input type="text" id="successMetric" placeholder="e.g. Recruiter acts on at least one AI suggestion per shortlist without manually re-screening the candidate">
+      <div class="field-error" id="metricError">Please enter a success metric.</div>
+    </div>
+
+    <!-- 6. Design stage -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">6</div>
+        <div>
+          <div class="card-title">Design stage <span class="required-tag">Required</span></div>
+          <div class="card-subtitle">Determines grading strictness</div>
+        </div>
+      </div>
+      <div class="option-grid cols-2">
+        <div class="option-item">
+          <input type="radio" name="designStage" id="ds-early" value="Early-stage concept">
+          <label for="ds-early">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Early-stage concept</div>
+              <div class="option-desc">Grade the idea. Execution polish forgiven. Concept-level flaws graded in full.</div>
+            </div>
+          </label>
+        </div>
+        <div class="option-item">
+          <input type="radio" name="designStage" id="ds-devready" value="Dev-ready">
+          <label for="ds-devready">
+            <div class="option-dot"></div>
+            <div class="option-text">
+              <div class="option-name">Dev-ready</div>
+              <div class="option-desc">Grade everything — polish, states, edge cases, interaction detail all count.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="field-error" id="stageError">Please select a design stage.</div>
+    </div>
+
+    <!-- 7. Target markets (optional) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number optional">7</div>
+        <div>
+          <div class="card-title">Target markets <span class="optional-tag">Optional</span></div>
+          <div class="card-subtitle">EU/UK selection activates the data-privacy lens and escalates governance findings to P1.</div>
+        </div>
+      </div>
+      <div class="market-grid">
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-eu" value="EU">
+          <label for="m-eu">🇪🇺 European Union</label>
+        </div>
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-uk" value="UK">
+          <label for="m-uk">🇬🇧 United Kingdom</label>
+        </div>
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-us" value="US">
+          <label for="m-us">🇺🇸 United States</label>
+        </div>
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-apac" value="APAC">
+          <label for="m-apac">🌏 APAC</label>
+        </div>
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-latam" value="LATAM">
+          <label for="m-latam">🌎 LATAM</label>
+        </div>
+        <div class="market-chip">
+          <input type="checkbox" name="market" id="m-global" value="Global">
+          <label for="m-global">🌐 Global</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button type="submit" class="submit-btn" id="submitBtn">Run Digital Twin Review →</button>
+      <div class="submit-hint">Generates a structured intake summary ready to paste into Claude</div>
+    </div>
+
+  </form>
+
+  <!-- Output panel -->
+  <div id="output-panel">
+    <h2>✅ Review inputs captured</h2>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px;">Copy the summary below and paste it into your Claude conversation alongside your prototype image (if uploaded separately).</p>
+
+    <div class="output-field">
+      <div class="output-label">Prototype</div>
+      <div class="output-value" id="out-proto"></div>
+    </div>
+    <div class="output-field" id="out-intent-wrap">
+      <div class="output-label">Intent</div>
+      <div class="output-value" id="out-intent"></div>
+    </div>
+    <div class="output-field">
+      <div class="output-label">Primary end user</div>
+      <div class="output-value" id="out-primary"></div>
+    </div>
+    <div class="output-field">
+      <div class="output-label">Strategic personas</div>
+      <div class="output-value" id="out-strategic"></div>
+    </div>
+    <div class="output-field">
+      <div class="output-label">Success metric</div>
+      <div class="output-value" id="out-metric"></div>
+    </div>
+    <div class="output-field">
+      <div class="output-label">Design stage</div>
+      <div class="output-value" id="out-stage"></div>
+    </div>
+    <div class="output-field" id="out-markets-wrap">
+      <div class="output-label">Target markets</div>
+      <div class="output-value" id="out-markets"></div>
+    </div>
+
+    <div>
+      <button class="copy-btn" id="copyBtn">📋 Copy full summary</button>
+      <button class="reset-btn" id="resetBtn">Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Image upload
+  const uploadArea = document.getElementById('uploadArea');
+  const protoFile = document.getElementById('protoFile');
+  const uploadPreview = document.getElementById('uploadPreview');
+  const previewImg = document.getElementById('previewImg');
+  const fileNameEl = document.getElementById('fileName');
+  const removeFileBtn = document.getElementById('removeFile');
+  let uploadedFileName = '';
+  let uploadedDataUrl = '';
+
+  protoFile.addEventListener('change', function() {
+    if (this.files && this.files[0]) handleFile(this.files[0]);
+  });
+
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+  uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) return;
+    uploadedFileName = file.name;
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploadedDataUrl = e.target.result;
+      previewImg.src = uploadedDataUrl;
+      fileNameEl.textContent = file.name;
+      uploadPreview.style.display = 'block';
+      uploadArea.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeFileBtn.addEventListener('click', () => {
+    uploadedFileName = '';
+    uploadedDataUrl = '';
+    protoFile.value = '';
+    uploadPreview.style.display = 'none';
+    uploadArea.style.display = 'block';
+  });
+
+  // Checkbox limit for strategic personas (max 3)
+  document.querySelectorAll('input[name="strategic"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = document.querySelectorAll('input[name="strategic"]:checked');
+      if (checked.length > 3) { cb.checked = false; }
+    });
+  });
+
+  // Form submit
+  document.getElementById('dtForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    // Validate prototype
+    const protoText = document.getElementById('protoText').value.trim();
+    const protoErr = document.getElementById('protoError');
+    if (!uploadedFileName && !protoText) {
+      protoErr.classList.add('visible');
+      valid = false;
+    } else { protoErr.classList.remove('visible'); }
+
+    // Validate primary user
+    const primaryUser = document.querySelector('input[name="primaryUser"]:checked');
+    const puErr = document.getElementById('primaryUserError');
+    if (!primaryUser) { puErr.classList.add('visible'); valid = false; }
+    else { puErr.classList.remove('visible'); }
+
+    // Validate strategic (2-3)
+    const strategic = Array.from(document.querySelectorAll('input[name="strategic"]:checked')).map(i => i.value);
+    const spErr = document.getElementById('strategicError');
+    if (strategic.length < 2) { spErr.classList.add('visible'); valid = false; }
+    else { spErr.classList.remove('visible'); }
+
+    // Validate success metric
+    const metric = document.getElementById('successMetric').value.trim();
+    const metricErr = document.getElementById('metricError');
+    if (!metric) { metricErr.classList.add('visible'); valid = false; }
+    else { metricErr.classList.remove('visible'); }
+
+    // Validate design stage
+    const stage = document.querySelector('input[name="designStage"]:checked');
+    const stageErr = document.getElementById('stageError');
+    if (!stage) { stageErr.classList.add('visible'); valid = false; }
+    else { stageErr.classList.remove('visible'); }
+
+    if (!valid) {
+      document.querySelector('.field-error.visible')?.closest('.card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Build output
+    const intent = document.getElementById('intent').value.trim();
+    const markets = Array.from(document.querySelectorAll('input[name="market"]:checked')).map(i => i.value);
+
+    document.getElementById('out-proto').textContent = uploadedFileName
+      ? `[Image uploaded: ${uploadedFileName}]`
+      : protoText;
+
+    const intentWrap = document.getElementById('out-intent-wrap');
+    if (intent) {
+      document.getElementById('out-intent').textContent = intent;
+      intentWrap.style.display = 'block';
+    } else {
+      intentWrap.style.display = 'none';
+    }
+
+    document.getElementById('out-primary').textContent = primaryUser.value;
+    document.getElementById('out-strategic').textContent = strategic.join(', ');
+    document.getElementById('out-metric').textContent = metric;
+    document.getElementById('out-stage').textContent = stage.value;
+
+    const marketsWrap = document.getElementById('out-markets-wrap');
+    if (markets.length) {
+      document.getElementById('out-markets').textContent = markets.join(', ');
+      marketsWrap.style.display = 'block';
+    } else {
+      marketsWrap.style.display = 'none';
+    }
+
+    document.getElementById('output-panel').style.display = 'block';
+    document.getElementById('output-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Copy summary
+  document.getElementById('copyBtn').addEventListener('click', function() {
+    const fields = [
+      ['Prototype', document.getElementById('out-proto').textContent],
+      ['Intent', document.getElementById('out-intent-wrap').style.display !== 'none' ? document.getElementById('out-intent').textContent : null],
+      ['Primary end user', document.getElementById('out-primary').textContent],
+      ['Strategic personas', document.getElementById('out-strategic').textContent],
+      ['Success metric', document.getElementById('out-metric').textContent],
+      ['Design stage', document.getElementById('out-stage').textContent],
+      ['Target markets', document.getElementById('out-markets-wrap').style.display !== 'none' ? document.getElementById('out-markets').textContent : null],
+    ];
+    const text = fields
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n');
+
+    navigator.clipboard.writeText(text).then(() => {
+      this.textContent = '✅ Copied!';
+      this.classList.add('copied');
+      setTimeout(() => { this.textContent = '📋 Copy full summary'; this.classList.remove('copied'); }, 2000);
+    });
+  });
+
+  // Reset
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.getElementById('dtForm').reset();
+    document.getElementById('output-panel').style.display = 'none';
+    removeFileBtn.click();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20% Ticket Reduction Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --sap-blue:#0070F2; --sap-green:#107E3E; --sap-amber:#E9730C; --sap-red:#BB0000;
+      --sap-shell:#354A5E; --bg:#F5F6F7; --card:#fff; --border:#D9D9D9;
+      --text:#32363A; --muted:#6A6D70; --radius:8px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'72','SAP 72',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
+
+    /* ── Shell ── */
+    .shell{background:var(--sap-shell);color:#fff;padding:0 24px;height:44px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;}
+    .shell .title{font-size:16px;font-weight:600;}
+    .shell .subtitle{font-size:13px;opacity:.7;}
+    .shell .back-btn{display:none;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:none;color:#fff;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:13px;}
+    .shell .back-btn:hover{background:rgba(255,255,255,.25);}
+    .shell .back-btn svg{width:14px;height:14px;}
+
+    /* ── Source bar ── */
+    .source-bar{background:var(--card);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .source-bar label{font-weight:600;color:var(--sap-shell);white-space:nowrap;}
+    .source-bar input[type="text"]{flex:1;min-width:280px;border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:13px;}
+    .source-bar input[type="text"]:focus{outline:2px solid var(--sap-blue);border-color:var(--sap-blue);}
+    .source-bar .sep{color:var(--muted);}
+    .btn{background:var(--sap-blue);color:#fff;border:none;border-radius:4px;padding:7px 16px;font-size:13px;cursor:pointer;white-space:nowrap;}
+    .btn:hover{background:#0057c2;}
+    .btn.secondary{background:var(--card);color:var(--sap-blue);border:1px solid var(--sap-blue);}
+    .btn.secondary:hover{background:#EBF3FF;}
+
+    /* ── Status bar ── */
+    #status-bar{padding:6px 24px;font-size:12px;color:var(--muted);background:#FAFAFA;border-bottom:1px solid var(--border);min-height:28px;}
+    #status-bar.error{color:var(--sap-red);}
+    #status-bar.ok{color:var(--sap-green);}
+
+    /* ── Views ── */
+    .view{display:none;}
+    .view.active{display:block;}
+    .main{padding:20px 24px;max-width:1400px;margin:0 auto;}
+
+    /* ── KPI tiles ── */
+    .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px;}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;transition:box-shadow .15s,transform .1s;}
+    .kpi.clickable{cursor:pointer;}
+    .kpi.clickable:hover{box-shadow:0 4px 12px rgba(0,0,0,.1);transform:translateY(-2px);}
+    .kpi .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;}
+    .kpi .kpi-value{font-size:28px;font-weight:700;line-height:1;}
+    .kpi .kpi-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+    .kpi .kpi-hint{font-size:10px;color:var(--sap-blue);margin-top:6px;opacity:0;}
+    .kpi.clickable:hover .kpi-hint{opacity:1;}
+    .kpi.goal .kpi-value{color:var(--sap-blue);}
+    .kpi.green .kpi-value{color:var(--sap-green);}
+    .kpi.amber .kpi-value{color:var(--sap-amber);}
+    .kpi.red .kpi-value{color:var(--sap-red);}
+
+    /* ── Progress ── */
+    .progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;}
+    .progress-wrap .prog-label{font-size:13px;font-weight:600;margin-bottom:8px;}
+    .progress-track{background:#E8E8E8;border-radius:20px;height:20px;overflow:hidden;position:relative;}
+    .progress-fill{height:100%;border-radius:20px;transition:width .8s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;font-weight:700;color:#fff;min-width:32px;}
+    .progress-goal-marker{position:absolute;top:0;height:100%;width:2px;background:var(--sap-shell);opacity:.4;}
+    .progress-goal-marker::after{content:'20%';position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;}
+
+    /* ── Charts ── */
+    .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+    @media(max-width:900px){.charts-grid{grid-template-columns:1fr;}}
+    .chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
+    .chart-card h3{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--sap-shell);}
+    .chart-card .chart-hint{font-size:11px;color:var(--sap-blue);margin-bottom:10px;}
+    .chart-card canvas{max-height:240px;cursor:pointer;}
+
+    /* ── Summary table ── */
+    .table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;overflow-x:auto;}
+    .table-card h3{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--sap-shell);}
+    .table-card .chart-hint{font-size:11px;color:var(--sap-blue);margin-bottom:10px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th{text-align:left;padding:8px 12px;background:#F5F6F7;border-bottom:2px solid var(--border);font-weight:600;color:var(--sap-shell);white-space:nowrap;}
+    td{padding:7px 12px;border-bottom:1px solid var(--border);}
+    tr:last-child td{border-bottom:none;}
+    tbody tr.clickable-row{cursor:pointer;}
+    tbody tr.clickable-row:hover{background:#F0F7FF;}
+    .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;}
+    .badge.up{background:#EEFFEE;color:var(--sap-green);}
+    .badge.down{background:#FFF0F0;color:var(--sap-red);}
+    .badge.neutral{background:#F0F0F0;color:var(--muted);}
+
+    /* ── Detail view ── */
+    .detail-header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .detail-header h2{font-size:16px;font-weight:600;color:var(--sap-shell);}
+    .detail-header .detail-meta{font-size:13px;color:var(--muted);}
+    .detail-search{margin-left:auto;display:flex;gap:8px;align-items:center;}
+    .detail-search input{border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:13px;width:220px;}
+    .detail-search input:focus{outline:2px solid var(--sap-blue);}
+    .detail-main{padding:20px 24px;}
+    .detail-count{font-size:13px;color:var(--muted);margin-bottom:10px;}
+    #detail-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto;}
+    #detail-table-wrap table{font-size:12px;}
+    #detail-table-wrap th{font-size:11px;}
+    #detail-table-wrap td{white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis;}
+
+    /* ── Empty state ── */
+    .empty{text-align:center;padding:60px 20px;color:var(--muted);}
+    .empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.4;}
+    .empty p{font-size:14px;}
+    .empty .hint{font-size:12px;margin-top:6px;}
+  </style>
+</head>
+<body>
+
+<!-- Shell bar -->
+<div class="shell">
+  <button class="back-btn" id="back-btn" onclick="showDashboard()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Dashboard
+  </button>
+  <span class="title" id="shell-title">LOD-SF-OBX</span>
+  <span class="sep" style="opacity:.4">|</span>
+  <span class="subtitle" id="shell-sub">20% Ticket Reduction Dashboard</span>
+</div>
+
+<!-- Source bar (dashboard only) -->
+<div id="source-bar-wrap">
+  <div class="source-bar">
+    <label>Data Source:</label>
+    <input type="text" id="url-input"
+      value="https://sap-my.sharepoint.com/:x:/r/personal/olga_jankowska-wronska_sap_com/Documents/Customer%20Incident%20Reduction%20Program/INC-Analysis-2026-05-25.xlsx?d=w06adc10b55994e84adc228e86bcbf708&csf=1&web=1&e=yAcW3b"
+      placeholder="SharePoint Excel URL" />
+    <button class="btn" onclick="loadFromUrl()">Load URL</button>
+    <span class="sep">or</span>
+    <input type="file" id="file-input" accept=".xlsx,.xls" onchange="loadFromFile(event)" style="display:none" />
+    <button class="btn secondary" onclick="document.getElementById('file-input').click()">Browse local file</button>
+  </div>
+  <div id="status-bar">No data loaded — paste a SharePoint URL or browse a local Excel file above.</div>
+</div>
+
+<!-- ════════════════════ DASHBOARD VIEW ════════════════════ -->
+<div id="view-dashboard" class="view active">
+  <div class="main">
+    <div class="empty" id="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>
+        <line x1="9" y1="21" x2="9" y2="9"/></svg>
+      <p>Load an Excel file to see the dashboard</p>
+      <p class="hint">The default SharePoint URL is pre-filled — click <strong>Load URL</strong>, or browse a local .xlsx file.</p>
+    </div>
+
+    <div id="dashboard" style="display:none">
+      <!-- KPI row -->
+      <div class="kpi-row">
+        <div class="kpi goal">
+          <div class="kpi-label">Target</div>
+          <div class="kpi-value">20%</div>
+          <div class="kpi-sub">Reduction goal</div>
+        </div>
+        <div class="kpi" id="kpi-reduction">
+          <div class="kpi-label">Current Reduction</div>
+          <div class="kpi-value" id="kpi-reduction-val">—</div>
+          <div class="kpi-sub" id="kpi-reduction-sub"></div>
+        </div>
+        <div class="kpi clickable" id="kpi-baseline" onclick="drillDown('baseline')">
+          <div class="kpi-label">Baseline Tickets</div>
+          <div class="kpi-value" id="kpi-baseline-val">—</div>
+          <div class="kpi-sub" id="kpi-baseline-sub"></div>
+          <div class="kpi-hint">Click to view tickets →</div>
+        </div>
+        <div class="kpi clickable" id="kpi-current" onclick="drillDown('current')">
+          <div class="kpi-label">Current Tickets</div>
+          <div class="kpi-value" id="kpi-current-val">—</div>
+          <div class="kpi-sub" id="kpi-current-sub"></div>
+          <div class="kpi-hint">Click to view tickets →</div>
+        </div>
+        <div class="kpi clickable" id="kpi-delta" onclick="drillDown('all')">
+          <div class="kpi-label">Delta</div>
+          <div class="kpi-value" id="kpi-delta-val">—</div>
+          <div class="kpi-sub">vs baseline</div>
+          <div class="kpi-hint">Click to view all tickets →</div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <div class="prog-label">Progress toward 20% reduction</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%;background:var(--sap-blue)">0%</div>
+          <div class="progress-goal-marker" style="left:20%"></div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Tickets by Category — Baseline vs Current</h3>
+          <div class="chart-hint">Click a bar to see those tickets</div>
+          <canvas id="cat-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Monthly Ticket Trend</h3>
+          <div class="chart-hint">Click a point to see that month's tickets</div>
+          <canvas id="trend-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Priority Breakdown (Current Period)</h3>
+          <div class="chart-hint">Click a segment to see those tickets</div>
+          <canvas id="prio-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Tickets by Component</h3>
+          <div class="chart-hint">Click a bar to see those tickets</div>
+          <canvas id="comp-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top issues summary table -->
+      <div class="table-card">
+        <h3>Top Recurring Issues</h3>
+        <div class="chart-hint">Click a row to see matching tickets</div>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Issue / Short Description</th><th>Baseline</th><th>Current</th><th>Change</th></tr>
+          </thead>
+          <tbody id="issues-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ DETAIL VIEW ════════════════════ -->
+<div id="view-detail" class="view">
+  <div class="detail-header">
+    <div>
+      <h2 id="detail-title">Ticket List</h2>
+      <div class="detail-meta" id="detail-meta"></div>
+    </div>
+    <div class="detail-search">
+      <input type="text" id="detail-search" placeholder="Search tickets…" oninput="filterDetailTable()" />
+    </div>
+  </div>
+  <div class="detail-main">
+    <div class="detail-count" id="detail-count"></div>
+    <div id="detail-table-wrap"></div>
+  </div>
+</div>
+
+<script>
+// ── Global state ──────────────────────────────────────────────────────────
+let allRows = [], currentRows = [], baselineRows = [];
+let dateColKey, catKey, prioKey, compKey, descKey;
+let byMonth = {}, months = [], currentMonth = '', baselineMonths = [];
+let charts = {};
+let detailRows = [];
+
+const COLORS = ['#0070F2','#107E3E','#E9730C','#BB0000','#5D36FF','#0A6ED1','#1A9898','#D04A02','#678DC2','#A352CC'];
+const hexRgba = (hex, a) => { const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return `rgba(${r},${g},${b},${a})`; };
+
+// ── Status ────────────────────────────────────────────────────────────────
+function setStatus(msg, type='') {
+  const el = document.getElementById('status-bar');
+  el.textContent = msg; el.className = type;
+}
+
+// ── Load from URL ─────────────────────────────────────────────────────────
+async function loadFromUrl() {
+  const url = document.getElementById('url-input').value.trim();
+  if (!url) { setStatus('Please enter a SharePoint URL.', 'error'); return; }
+  setStatus('Fetching file… (needs SharePoint auth in this browser session)');
+  try {
+    const resp = await fetch(url, { credentials: 'include' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} — open the URL in a tab first to log in, then retry.`);
+    parseWorkbook(await resp.arrayBuffer(), url.split('/').pop().split('?')[0]);
+  } catch(e) {
+    setStatus('Fetch failed: ' + e.message + '  →  Try browsing a local copy instead.', 'error');
+  }
+}
+
+// ── Load from file ────────────────────────────────────────────────────────
+function loadFromFile(e) {
+  const file = e.target.files[0]; if (!file) return;
+  setStatus(`Reading ${file.name}…`);
+  const r = new FileReader();
+  r.onload = ev => parseWorkbook(ev.target.result, file.name);
+  r.readAsArrayBuffer(file);
+}
+
+// ── Parse workbook ────────────────────────────────────────────────────────
+function parseWorkbook(buf, filename) {
+  try {
+    const wb = XLSX.read(buf, { type:'array', cellDates:true });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { defval:'' });
+    if (!rows.length) { setStatus('File appears empty.', 'error'); return; }
+    setStatus(`Loaded ${rows.length} rows from "${filename}"`, 'ok');
+    renderDashboard(rows);
+  } catch(e) { setStatus('Parse error: ' + e.message, 'error'); }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+function dateVal(v) {
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  const d = new Date(v); return isNaN(d) ? null : d;
+}
+function monthKey(d) {
+  return d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` : null;
+}
+function groupBy(arr, key) {
+  const m = {};
+  arr.forEach(r => { const v = r[key]||'Unknown'; m[v] = (m[v]||[]); m[v].push(r); });
+  return m;
+}
+function countBy(arr, key) {
+  const m = {};
+  arr.forEach(r => { const v = r[key]||'Unknown'; m[v] = (m[v]||0)+1; });
+  return m;
+}
+function findCol(row, terms) {
+  return Object.keys(row).find(k => terms.some(t => k.toLowerCase().includes(t)));
+}
+
+// ── Render Dashboard ──────────────────────────────────────────────────────
+function renderDashboard(rows) {
+  allRows = rows;
+  const sample = rows[0];
+
+  dateColKey = findCol(sample, ['open','date','created']);
+  catKey     = findCol(sample, ['categ','type']);
+  prioKey    = findCol(sample, ['prior']);
+  compKey    = findCol(sample, ['component','subcateg','group']);
+  descKey    = findCol(sample, ['short','desc','summary','title']);
+
+  // Group by month
+  byMonth = {};
+  rows.forEach(r => {
+    const mk = monthKey(dateVal(r[dateColKey]));
+    if (!mk) return;
+    if (!byMonth[mk]) byMonth[mk] = [];
+    byMonth[mk].push(r);
+  });
+  months = Object.keys(byMonth).sort();
+
+  currentMonth   = months[months.length-1] || '';
+  baselineMonths = months.length >= 2 ? months.slice(0, months.length-1) : months.slice(0,1);
+
+  currentRows  = byMonth[currentMonth] || rows;
+  baselineRows = baselineMonths.flatMap(m => byMonth[m]||[]);
+
+  const bCount = baselineRows.length || rows.length;
+  const cCount = currentRows.length;
+  const redPct = bCount > 0 ? ((bCount - cCount) / bCount * 100) : 0;
+  const delta  = cCount - bCount;
+
+  // KPI tiles
+  const color = redPct >= 20 ? 'green' : redPct >= 10 ? 'amber' : 'red';
+  document.getElementById('kpi-reduction').className = `kpi ${color}`;
+  document.getElementById('kpi-reduction-val').textContent = redPct.toFixed(1) + '%';
+  document.getElementById('kpi-reduction-sub').textContent = redPct >= 20 ? '✓ Goal reached' : `${(20-redPct).toFixed(1)}% to go`;
+
+  document.getElementById('kpi-baseline-val').textContent = bCount.toLocaleString();
+  document.getElementById('kpi-baseline-sub').textContent = baselineMonths.length > 1
+    ? `${baselineMonths[0]} – ${baselineMonths[baselineMonths.length-1]}` : baselineMonths[0]||'all data';
+
+  document.getElementById('kpi-current-val').textContent = cCount.toLocaleString();
+  document.getElementById('kpi-current-sub').textContent = currentMonth || 'latest';
+
+  document.getElementById('kpi-delta').className = `kpi clickable ${delta<=0?'green':'red'}`;
+  document.getElementById('kpi-delta-val').textContent = (delta<=0?'':'+') + delta.toLocaleString();
+
+  // Progress bar
+  const pct = Math.min(100, Math.max(0, redPct));
+  const fill = document.getElementById('progress-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = redPct>=20 ? 'var(--sap-green)' : pct>=10 ? 'var(--sap-amber)' : 'var(--sap-red)';
+  fill.textContent = pct.toFixed(1) + '%';
+
+  // ── Category chart ────────────────────────────────────────────────────
+  if (catKey) {
+    const byCat_base = countBy(baselineRows, catKey);
+    const byCat_cur  = countBy(currentRows,  catKey);
+    const allCats = [...new Set([...Object.keys(byCat_base),...Object.keys(byCat_cur)])].sort();
+    destroyChart('cat-chart');
+    charts['cat-chart'] = new Chart(document.getElementById('cat-chart'), {
+      type: 'bar',
+      data: {
+        labels: allCats,
+        datasets: [
+          { label:'Baseline', data: allCats.map(c=>byCat_base[c]||0), backgroundColor: hexRgba(COLORS[0],.7), borderColor:COLORS[0], borderWidth:1 },
+          { label:'Current',  data: allCats.map(c=>byCat_cur[c]||0),  backgroundColor: hexRgba(COLORS[1],.7), borderColor:COLORS[1], borderWidth:1 },
+        ]
+      },
+      options: {
+        responsive:true, plugins:{ legend:{position:'top'} }, scales:{y:{beginAtZero:true}},
+        onClick: (evt, els) => {
+          if (!els.length) return;
+          const cat = allCats[els[0].index];
+          const period = els[0].datasetIndex === 0 ? 'baseline' : 'current';
+          const pool = period === 'baseline' ? baselineRows : currentRows;
+          drillDownRows(pool.filter(r => (r[catKey]||'Unknown') === cat),
+            `Category: ${cat}`, `${period} · ${pool.filter(r=>(r[catKey]||'Unknown')===cat).length} tickets`);
+        }
+      }
+    });
+  }
+
+  // ── Monthly trend chart ───────────────────────────────────────────────
+  if (months.length > 1) {
+    destroyChart('trend-chart');
+    charts['trend-chart'] = new Chart(document.getElementById('trend-chart'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{ label:'Tickets', data: months.map(m=>byMonth[m].length),
+          borderColor:COLORS[0], backgroundColor:hexRgba(COLORS[0],.1),
+          fill:true, tension:.3, pointRadius:5, pointHoverRadius:7 }]
+      },
+      options: {
+        responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}},
+        onClick: (evt, els) => {
+          if (!els.length) return;
+          const m = months[els[0].index];
+          drillDownRows(byMonth[m]||[], `Month: ${m}`, `${(byMonth[m]||[]).length} tickets`);
+        }
+      }
+    });
+  }
+
+  // ── Priority donut ────────────────────────────────────────────────────
+  if (prioKey) {
+    const byPrio = countBy(currentRows, prioKey);
+    const prioLabels = Object.keys(byPrio).sort();
+    destroyChart('prio-chart');
+    charts['prio-chart'] = new Chart(document.getElementById('prio-chart'), {
+      type: 'doughnut',
+      data: { labels:prioLabels, datasets:[{ data:prioLabels.map(p=>byPrio[p]), backgroundColor:COLORS.slice(0,prioLabels.length) }] },
+      options: {
+        responsive:true, plugins:{ legend:{position:'right'} },
+        onClick: (evt, els) => {
+          if (!els.length) return;
+          const prio = prioLabels[els[0].index];
+          const filtered = currentRows.filter(r=>(r[prioKey]||'Unknown')===prio);
+          drillDownRows(filtered, `Priority: ${prio}`, `Current period · ${filtered.length} tickets`);
+        }
+      }
+    });
+  }
+
+  // ── Component bar chart ───────────────────────────────────────────────
+  if (compKey) {
+    const byComp = countBy(currentRows, compKey);
+    const top10 = Object.entries(byComp).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    destroyChart('comp-chart');
+    charts['comp-chart'] = new Chart(document.getElementById('comp-chart'), {
+      type: 'bar',
+      data: {
+        labels: top10.map(e=>e[0]),
+        datasets: [{ label:'Tickets', data:top10.map(e=>e[1]), backgroundColor:COLORS[2], borderRadius:3 }]
+      },
+      options: {
+        indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true}},
+        onClick: (evt, els) => {
+          if (!els.length) return;
+          const comp = top10[els[0].index][0];
+          const filtered = currentRows.filter(r=>(r[compKey]||'Unknown')===comp);
+          drillDownRows(filtered, `Component: ${comp}`, `Current period · ${filtered.length} tickets`);
+        }
+      }
+    });
+  }
+
+  // ── Top issues table ──────────────────────────────────────────────────
+  if (descKey) {
+    const bDesc = countBy(baselineRows, descKey);
+    const cDesc = countBy(currentRows,  descKey);
+    const all   = [...new Set([...Object.keys(bDesc),...Object.keys(cDesc)])];
+    const ranked = all.map(d=>({desc:d, base:bDesc[d]||0, cur:cDesc[d]||0}))
+      .sort((a,b)=>(b.base+b.cur)-(a.base+a.cur)).slice(0,15);
+
+    const tbody = document.getElementById('issues-tbody');
+    tbody.innerHTML = '';
+    ranked.forEach((item, i) => {
+      const change = item.cur - item.base;
+      const redP = item.base > 0 ? ((item.base-item.cur)/item.base*100).toFixed(0) : '—';
+      const badge = change<0 ? `<span class="badge up">▼ ${Math.abs(change)}</span>`
+                  : change>0 ? `<span class="badge down">▲ ${change}</span>`
+                  : `<span class="badge neutral">—</span>`;
+      const tr = document.createElement('tr');
+      tr.className = 'clickable-row';
+      tr.innerHTML = `<td>${i+1}</td>
+        <td style="max-width:380px;overflow:hidden;text-overflow:ellipsis" title="${item.desc}">${item.desc}</td>
+        <td>${item.base}</td><td>${item.cur}</td>
+        <td>${badge}${redP!=='—'?` <span style="color:var(--muted);font-size:11px">(${redP}%)</span>`:''}</td>`;
+      tr.onclick = () => {
+        const filtered = allRows.filter(r=>(r[descKey]||'')===item.desc);
+        drillDownRows(filtered, `Issue: ${item.desc}`, `${filtered.length} tickets across all periods`);
+      };
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('dashboard').style.display = '';
+}
+
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+// ── Navigation ────────────────────────────────────────────────────────────
+function drillDown(period) {
+  const labelMap = { baseline:'Baseline Tickets', current:'Current Tickets', all:'All Tickets' };
+  const rowMap   = { baseline:baselineRows, current:currentRows, all:allRows };
+  const subMap   = {
+    baseline: baselineMonths.length>1 ? `${baselineMonths[0]} – ${baselineMonths[baselineMonths.length-1]}` : baselineMonths[0]||'',
+    current:  currentMonth,
+    all:      'All periods'
+  };
+  drillDownRows(rowMap[period], labelMap[period], `${rowMap[period].length} tickets · ${subMap[period]}`);
+}
+
+function drillDownRows(rows, title, meta) {
+  detailRows = rows;
+  document.getElementById('detail-title').textContent = title;
+  document.getElementById('detail-meta').textContent  = meta;
+  document.getElementById('detail-search').value = '';
+  renderDetailTable(rows);
+
+  document.getElementById('view-dashboard').classList.remove('active');
+  document.getElementById('view-detail').classList.add('active');
+  document.getElementById('source-bar-wrap').style.display = 'none';
+  document.getElementById('back-btn').style.display = 'flex';
+  document.getElementById('shell-sub').textContent = title;
+  window.scrollTo(0,0);
+}
+
+function showDashboard() {
+  document.getElementById('view-detail').classList.remove('active');
+  document.getElementById('view-dashboard').classList.add('active');
+  document.getElementById('source-bar-wrap').style.display = '';
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('shell-sub').textContent = '20% Ticket Reduction Dashboard';
+  window.scrollTo(0,0);
+}
+
+// ── Detail table ──────────────────────────────────────────────────────────
+function renderDetailTable(rows) {
+  document.getElementById('detail-count').textContent = `Showing ${rows.length} ticket${rows.length!==1?'s':''}`;
+  if (!rows.length) {
+    document.getElementById('detail-table-wrap').innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted)">No tickets match this filter.</div>';
+    return;
+  }
+  const cols = Object.keys(rows[0]);
+  let html = '<table><thead><tr>' + cols.map(c=>`<th title="${c}">${c}</th>`).join('') + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    html += '<tr>' + cols.map(c => {
+      let v = r[c];
+      if (v instanceof Date) v = v.toLocaleDateString();
+      const s = String(v||'');
+      return `<td title="${s.replace(/"/g,'&quot;')}">${s}</td>`;
+    }).join('') + '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('detail-table-wrap').innerHTML = html;
+}
+
+function filterDetailTable() {
+  const q = document.getElementById('detail-search').value.toLowerCase();
+  if (!q) { renderDetailTable(detailRows); return; }
+  const filtered = detailRows.filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+  document.getElementById('detail-count').textContent = `Showing ${filtered.length} of ${detailRows.length} tickets`;
+  if (!filtered.length) {
+    document.getElementById('detail-table-wrap').innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted)">No tickets match your search.</div>';
+    return;
+  }
+  const cols = Object.keys(detailRows[0]);
+  let html = '<table><thead><tr>' + cols.map(c=>`<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+  filtered.forEach(r => {
+    html += '<tr>' + cols.map(c => {
+      let v = r[c]; if (v instanceof Date) v = v.toLocaleDateString();
+      const s = String(v||''); return `<td title="${s.replace(/"/g,'&quot;')}">${s}</td>`;
+    }).join('') + '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('detail-table-wrap').innerHTML = html;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>2027 Life Design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;font-size:13px;min-height:100vh}
+.app-header{text-align:center;padding:20px 16px 0}
+.app-header h1{font-size:22px;font-weight:700;color:#f8fafc;letter-spacing:-0.5px}
+.app-header p{font-size:12px;color:#64748b;margin-top:4px}
+.tabs{display:flex;justify-content:center;gap:0;margin:16px auto 0;border-radius:10px;overflow:hidden;width:fit-content;border:1px solid #334155}
+.tab-btn{padding:9px 24px;background:#1e293b;color:#94a3b8;font-size:13px;font-weight:500;border:none;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:#3b82f6;color:#fff;font-weight:600}
+.tab-btn:hover:not(.active){background:#334155;color:#e2e8f0}
+.nav-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px 10px}
+.nav-btn{background:#1e293b;border:1px solid #334155;color:#94a3b8;font-size:16px;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.nav-btn:hover{background:#334155;color:#e2e8f0}
+.nav-label{font-size:15px;font-weight:600;color:#e2e8f0;min-width:200px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 16px 10px}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:#94a3b8}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+/* WEEK GRID */
+.grid-wrap{overflow-x:auto;padding:0 8px 32px}
+table{border-collapse:separate;border-spacing:1px;min-width:800px;width:100%}
+th{background:#1e293b;color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 4px;text-align:center;position:sticky;top:0;z-index:10;white-space:nowrap}
+th.time-col{width:50px;min-width:50px}
+th.day-col{min-width:108px}
+td.time-cell{color:#475569;font-size:9px;font-weight:600;text-align:right;padding:0 4px 0 0;vertical-align:top;white-space:nowrap;width:50px;height:18px}
+td.day-cell{vertical-align:top;padding:1px}
+.block{border-radius:4px;padding:3px 6px;line-height:1.3;cursor:pointer;transition:opacity .15s;height:100%;display:flex;flex-direction:column;justify-content:center}
+.block:hover{opacity:.8}
+.blk-label{font-size:11px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk-sub{font-size:9px;opacity:.75;display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Block colors */
+.sleep    {background:#1e293b;color:#475569;border:1px solid #334155}
+.meditate {background:#4c1d95;color:#ddd6fe}
+.exercise {background:#064e3b;color:#6ee7b7}
+.walk     {background:#0c4a6e;color:#7dd3fc}
+.bath     {background:#164e63;color:#67e8f9}
+.sap      {background:#7c2d12;color:#fdba74}
+.income   {background:#1e1b4b;color:#a5b4fc;border-left:2px solid #4f46e5}
+.cook     {background:#78350f;color:#fcd34d}
+.daughter {background:#831843;color:#fbcfe8}
+.cats     {background:#134e4a;color:#99f6e4}
+.journal  {background:#312e81;color:#c7d2fe}
+.reading  {background:#1e1b4b;color:#c4b5fd;border-left:2px solid #7c3aed}
+.entertain{background:#1f2937;color:#9ca3af}
+.plan     {background:#1c1917;color:#a8a29e}
+.buffer   {background:#0f172a;color:#1e293b;cursor:default}
+.weekend  {background:#172554;color:#93c5fd}
+.conflict {background:#450a0a;color:#fca5a5;border:2px solid #ef4444}
+.reminder {background:#1a1333;color:#a78bfa;border-left:3px solid #7c3aed}
+/* MONTH VIEW */
+.month-grid{max-width:720px;margin:0 auto;padding:0 16px 32px}
+.month-table{width:100%;border-collapse:separate;border-spacing:4px}
+.month-th{font-size:11px;font-weight:700;color:#64748b;text-align:center;padding:6px 0;letter-spacing:.05em}
+.month-td{background:#1e293b;border-radius:8px;padding:7px;text-align:center;cursor:pointer;transition:all .2s;min-height:56px;vertical-align:top}
+.month-td:hover{background:#334155}
+.month-td.empty{background:transparent;cursor:default;pointer-events:none}
+.month-td.today{background:#1d4ed8;border:2px solid #3b82f6}
+.month-td.cur-week{border:2px solid #374151}
+.month-day-num{font-size:14px;font-weight:600;color:#e2e8f0}
+.month-td.today .month-day-num{color:#fff}
+.month-habit-dots{display:flex;justify-content:center;gap:2px;margin-top:5px;flex-wrap:wrap}
+.h-dot{width:5px;height:5px;border-radius:50%}
+.month-mod{font-size:9px;color:#f59e0b;margin-top:2px}
+.month-conflict{font-size:10px;margin-top:2px}
+/* HABIT TRACKER */
+.habit-wrap{overflow-x:auto;padding:0 8px 32px}
+.habit-table{width:100%;border-collapse:separate;border-spacing:3px;min-width:580px}
+.habit-row-label{font-size:12px;color:#94a3b8;text-align:left;padding:5px 10px;white-space:nowrap}
+.habit-day-cell{text-align:center;padding:3px}
+.habit-check{width:28px;height:28px;border-radius:6px;border:1.5px solid #334155;background:#1e293b;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;margin:0 auto;transition:all .2s;user-select:none}
+.habit-check.done{background:#059669;border-color:#059669;color:#fff}
+.habit-streak{font-size:13px;font-weight:700;color:#f59e0b;text-align:right;padding:5px 10px}
+.habit-th{font-size:10px;color:#64748b;font-weight:700;text-align:center;padding:5px 3px;letter-spacing:.05em}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#1e293b;border-radius:12px;padding:24px;width:100%;max-width:420px;border:1px solid #334155}
+.modal h3{font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:3px}
+.modal-date{font-size:12px;color:#64748b;margin-bottom:16px}
+.modal-field{margin-bottom:11px}
+.modal-field label{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:600;letter-spacing:.05em}
+.modal-field input,.modal-field select{width:100%;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:6px;padding:7px 10px;font-size:13px}
+.modal-field input:focus,.modal-field select:focus{outline:none;border-color:#3b82f6}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-save{background:#3b82f6;color:#fff}.btn-save:hover{background:#2563eb}
+.btn-delete{background:#7f1d1d;color:#fca5a5;border:1px solid #991b1b}.btn-delete:hover{background:#991b1b}
+.btn-reset{background:#78350f;color:#fcd34d;border:1px solid #92400e}.btn-reset:hover{background:#92400e}
+.btn-cancel{background:#1e293b;color:#94a3b8;border:1px solid #334155;margin-left:auto}.btn-cancel:hover{background:#334155}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <h1>2027 Life Design</h1>
+  <p>SAP max 7h &middot; No work after 9 PM &middot; 7h sleep &middot; IST &middot; Click any block to edit</p>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" data-tab="week">&#128197; Week View</button>
+  <button class="tab-btn" data-tab="month">&#128467; Month Overview</button>
+  <button class="tab-btn" data-tab="habits">&#9989; Habit Tracker</button>
+</div>
+
+<!-- WEEK VIEW -->
+<div id="tab-week">
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-week">&#8592;</button>
+    <span class="nav-label" id="week-label"></span>
+    <button class="nav-btn" id="next-week">&#8594;</button>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#4c1d95"></div>Meditation</div>
+    <div class="leg"><div class="leg-dot" style="background:#064e3b"></div>Exercise</div>
+    <div class="leg"><div class="leg-dot" style="background:#0c4a6e"></div>Walk</div>
+    <div class="leg"><div class="leg-dot" style="background:#164e63"></div>Bath</div>
+    <div class="leg"><div class="leg-dot" style="background:#7c2d12"></div>SAP</div>
+    <div class="leg"><div class="leg-dot" style="background:#1e1b4b;border-left:2px solid #4f46e5"></div>Income</div>
+    <div class="leg"><div class="leg-dot" style="background:#78350f"></div>Cook</div>
+    <div class="leg"><div class="leg-dot" style="background:#831843"></div>Daughter</div>
+    <div class="leg"><div class="leg-dot" style="background:#134e4a"></div>Cats</div>
+    <div class="leg"><div class="leg-dot" style="background:#312e81"></div>Journal</div>
+    <div class="leg"><div class="leg-dot" style="background:#1f2937"></div>Entertain</div>
+    <div class="leg"><div class="leg-dot" style="background:#172554"></div>Weekend</div>
+    <div class="leg"><div class="leg-dot" style="background:#450a0a;border:1px solid #ef4444"></div>&#9888; Conflict</div>
+  </div>
+  <div class="grid-wrap"><table id="week-table"></table></div>
+</div>
+
+<!-- MONTH VIEW -->
+<div id="tab-month" style="display:none">
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-month">&#8592;</button>
+    <span class="nav-label" id="month-label"></span>
+    <button class="nav-btn" id="next-month">&#8594;</button>
+  </div>
+  <div class="month-grid"><table class="month-table" id="month-table"></table></div>
+</div>
+
+<!-- HABIT TRACKER -->
+<div id="tab-habits" style="display:none">
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-habit-week">&#8592;</button>
+    <span class="nav-label" id="habit-week-label"></span>
+    <button class="nav-btn" id="next-habit-week">&#8594;</button>
+  </div>
+  <div class="habit-wrap"><table class="habit-table" id="habit-table"></table></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" style="display:none">
+  <div class="modal">
+    <h3 id="modal-title">Edit Block</h3>
+    <div class="modal-date" id="modal-date"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="modal-field"><label>START</label><input type="text" id="m-start" placeholder="HH:MM"/></div>
+      <div class="modal-field"><label>END</label><input type="text" id="m-end" placeholder="HH:MM"/></div>
+    </div>
+    <div class="modal-field"><label>LABEL</label><input type="text" id="m-label"/></div>
+    <div class="modal-field"><label>NOTES</label><input type="text" id="m-sub"/></div>
+    <div class="modal-field"><label>TYPE</label>
+      <select id="m-cls">
+        <option value="meditate">Meditation</option>
+        <option value="exercise">Exercise</option>
+        <option value="walk">Walk</option>
+        <option value="bath">Bath / Shower</option>
+        <option value="sap">SAP Work</option>
+        <option value="income">Income Work</option>
+        <option value="cook">Cooking</option>
+        <option value="daughter">Daughter</option>
+        <option value="cats">Cats</option>
+        <option value="journal">Journal</option>
+        <option value="reading">Reading</option>
+        <option value="entertain">Entertainment</option>
+        <option value="plan">Meal Plan</option>
+        <option value="weekend">Weekend/Free</option>
+        <option value="conflict">⚠️ Conflict</option>
+        <option value="reminder">🔔 Reminder</option>
+        <option value="sleep">Sleep</option>
+        <option value="buffer">Buffer/Empty</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-save" id="m-save">&#10003; Save</button>
+      <button class="btn btn-delete" id="m-delete">&#128465; Delete</button>
+      <button class="btn btn-reset" id="m-reset">&#8635; Reset Day</button>
+      <button class="btn btn-cancel" id="m-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const SLOT_START = 300;  // 05:00 AM
+const SLOT_END   = 1350; // 22:30
+const SLOT_MIN   = 15;
+const NUM_SLOTS  = (SLOT_END - SLOT_START) / SLOT_MIN; // 70
+
+const MONTH_NAMES = ['January','February','March','April','May','June',
+  'July','August','September','October','November','December'];
+
+// ============================================================
+// CALENDAR EVENTS  — populate with your actual meetings
+// Format: {date:'YYYY-MM-DD', s:'HH:MM', e:'HH:MM', l:'Title', sub:'Optional notes'}
+// Events overlapping personal blocks (exercise, daughter, etc.) auto-get ⚠️ conflict class
+// ============================================================
+const CALENDAR_EVENTS = [
+  // Personal reminders — appear in early morning buffer (05:00–05:15)
+  {date:'2027-01-01',s:'05:00',e:'05:15',l:'💰 Pay LIC India',          sub:'Q1 premium due',   cls:'reminder'},
+  {date:'2027-01-05',s:'05:00',e:'05:15',l:'💡 Pay Electric Bill',       sub:'Monthly due',      cls:'reminder'},
+  {date:'2027-01-07',s:'05:00',e:'05:15',l:'💕 Shil Anniversary',        sub:'Celebrate!',       cls:'reminder'},
+  {date:'2027-01-09',s:'05:00',e:'05:15',l:'🎂 Nitoo Birthday',          sub:'Celebrate!',       cls:'reminder'},
+  {date:'2027-04-01',s:'05:00',e:'05:15',l:'💰 Pay LIC India',          sub:'Q2 premium due',   cls:'reminder'},
+  {date:'2027-04-05',s:'05:00',e:'05:15',l:'💡 Pay Electric Bill',       sub:'Monthly due',      cls:'reminder'},
+  {date:'2027-04-12',s:'05:00',e:'05:15',l:'📋 Submit Reimbursements',   sub:'Q1 expense claim', cls:'reminder'},
+  {date:'2027-07-01',s:'05:00',e:'05:15',l:'💰 Pay LIC India',          sub:'Q3 premium due',   cls:'reminder'},
+  {date:'2027-07-05',s:'05:00',e:'05:15',l:'💡 Pay Electric Bill',       sub:'Monthly due',      cls:'reminder'},
+  {date:'2027-07-12',s:'05:00',e:'05:15',l:'📋 Submit Reimbursements',   sub:'Q2 expense claim', cls:'reminder'},
+  {date:'2027-10-01',s:'05:00',e:'05:15',l:'💰 Pay LIC India',          sub:'Q4 premium due',   cls:'reminder'},
+  {date:'2027-10-05',s:'05:00',e:'05:15',l:'💡 Pay Electric Bill',       sub:'Monthly due',      cls:'reminder'},
+  {date:'2027-10-12',s:'05:00',e:'05:15',l:'📋 Submit Reimbursements',   sub:'Q3 expense claim', cls:'reminder'},
+];
+
+// Recurring SAP meetings by day-of-week (IST). cf:true = conflicts personal time boundary
+const RECURRING = [
+  // Monday
+  {dow:1,s:'11:30',e:'11:55',l:'ONB Agents Review',    sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:1,s:'13:00',e:'13:30',l:'Paramita / Nitzan',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'14:00',e:'14:30',l:'Paramita / Olga',      sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'14:30',e:'15:00',l:'Paramita / Mihaela',   sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'15:00',e:'15:30',l:'Paramita / Haseeb',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'17:00',e:'17:45',l:'Converge Group Leads', sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:1,s:'20:30',e:'21:00',l:'Product Leads Weekly', sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
+  // Tuesday
+  {dow:2,s:'08:30',e:'09:00',l:'Paramita / Vishwa',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:2,s:'10:00',e:'10:30',l:'Tech Support Eng Sync',sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'14:00',e:'14:45',l:'Migrate+Converge PM',  sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'15:00',e:'15:30',l:'Viveka-Paramita Sync', sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'15:30',e:'16:00',l:'Migrate Group Leads',  sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'17:00',e:'17:55',l:'SR / Joveo Weekly',    sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'20:30',e:'21:30',l:'R&D LT Weekly',        sub:'⚠️ Conflicts reading time', cls:'conflict',cf:true},
+  {dow:2,s:'21:00',e:'21:45',l:'ONB Weekly Team Call', sub:'⚠️ Post 9pm boundary',      cls:'conflict',cf:true},
+  // Wednesday
+  {dow:3,s:'10:00',e:'10:30',l:'1:1 Jay',              sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:3,s:'13:00',e:'13:30',l:'Paramita / Shylaja',   sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:3,s:'20:30',e:'20:55',l:'Onboarding Steerco',   sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
+  // Thursday
+  {dow:4,s:'10:30',e:'11:00',l:'Paramita / Priya',     sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'13:30',e:'13:55',l:'Monthly Alignment',    sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'14:00',e:'14:30',l:'LWTAIW Power-Trio',    sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'19:30',e:'20:30',l:'Demo Day',             sub:'⚠️ Bi-weekly conflict',     cls:'conflict',cf:true},
+  {dow:4,s:'21:00',e:'22:00',l:'SAP Productized Conn.',sub:'⚠️ Post 9pm boundary',      cls:'conflict',cf:true},
+  // Friday
+  {dow:5,s:'13:30',e:'14:00',l:'CleanCard Friday',     sub:'AHA card updates',         cls:'sap',     cf:false},
+];
+
+// Classes considered "personal" — meetings overlapping these are flagged as conflicts
+const PERSONAL_CLS = new Set(['meditate','exercise','walk','bath','daughter','cats',
+  'journal','reading','plan','entertain','weekend']);
+
+// ============================================================
+// HABITS
+// ============================================================
+const HABITS = [
+  {key:'med',  icon:'🧘', label:'Meditation'},
+  {key:'ex',   icon:'💪', label:'Exercise'},
+  {key:'walk', icon:'🚶', label:'Walk'},
+  {key:'cats', icon:'🐱', label:'Cats 3×'},
+  {key:'dau',  icon:'💕', label:'Daughter'},
+  {key:'cook', icon:'🍳', label:'Cooking'},
+  {key:'jnl',  icon:'📓', label:'Journal'},
+  {key:'read', icon:'📚', label:'Reading'},
+  {key:'plan', icon:'🥗', label:'Meal Plan'},
+  {key:'sap',  icon:'⏱', label:'SAP ≤7h'},
+  {key:'inc',  icon:'💼', label:'Income Work'},
+];
+const HABIT_COLORS = {
+  med:'#7c3aed',ex:'#059669',walk:'#0284c7',cats:'#0f766e',
+  dau:'#9d174d',cook:'#b45309',jnl:'#4338ca',read:'#5b21b6',
+  plan:'#44403c',sap:'#c2410c',inc:'#1d4ed8'
+};
+
+// ============================================================
+// BASE SCHEDULES  (DOW: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat)
+// Bath timing: WFH+Sat 07:30–08:00 (30 min) | Office 07:30–07:45 (15 min)
+// ============================================================
+const BASE = {
+// Sunday — Free Day
+0:[
+  {s:'05:00',e:'09:00',cls:'sleep',   l:'Sleep In',           sub:'Lazy Sunday morning'},
+  {s:'09:00',e:'22:00',cls:'weekend', l:'🌴 Free Day',        sub:'No plans — do what you want'},
+  {s:'22:00',e:'22:30',cls:'reading', l:'Wind Down',          sub:''},
+],
+// Monday — WFH · Strength · 9 AM hard block
+1:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Breath + body scan'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min outdoors'},
+  {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
+  {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
+  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:'Cook + eat'},
+  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Prep + desk ready'},
+  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
+  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Deep work – WFH'},
+  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:'Break + rest'},
+  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:15',e:'14:15',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
+  {s:'14:15',e:'16:15',cls:'sap',     l:'SAP Work',           sub:'Async + docs [5h total]'},
+  {s:'16:15',e:'17:00',cls:'daughter',l:'💕 Daughter',        sub:'After school'},
+  {s:'17:00',e:'17:45',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'17:45',e:'18:15',cls:'daughter',l:'💕 Daughter',        sub:'Evening play'},
+  {s:'18:15',e:'19:00',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn + async'},
+  {s:'19:00',e:'19:30',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
+  {s:'19:30',e:'20:00',cls:'journal', l:'📓 Journal',         sub:'Reflect + gratitude'},
+  {s:'20:00',e:'20:30',cls:'plan',    l:'📋 Meal Plan',       sub:"Tomorrow's prep"},
+  {s:'20:30',e:'21:00',cls:'entertain',l:'🎬 OTT',            sub:'Episode / music'},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed + cuddle'},
+  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'1h book + wind down'},
+],
+// Tuesday — WFH · Stretching · 9 AM hard block
+2:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Visualisation + breath'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'🤸 Stretching',      sub:'Full body stretch'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min outdoors'},
+  {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
+  {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
+  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:'Cook + eat'},
+  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Quick prep + desk ready'},
+  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
+  {s:'10:00',e:'12:30',cls:'sap',     l:'SAP Work',           sub:'Deep work – WFH'},
+  {s:'12:30',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:15',e:'14:15',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
+  {s:'14:15',e:'16:15',cls:'sap',     l:'SAP Work',           sub:'Async + docs'},
+  {s:'16:15',e:'17:00',cls:'daughter',l:'💕 Daughter',        sub:'School pickup + chat'},
+  {s:'17:00',e:'17:45',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'17:45',e:'18:15',cls:'daughter',l:'💕 Daughter',        sub:'Evening walk together'},
+  {s:'18:15',e:'19:00',cls:'income',  l:'💼 Income Work',     sub:'Coaching prep / Maven'},
+  {s:'19:00',e:'19:30',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
+  {s:'19:30',e:'20:00',cls:'journal', l:'📓 Journal',         sub:''},
+  {s:'20:00',e:'21:00',cls:'entertain',l:'🎵 Entertainment',  sub:'Series / music / game'},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
+  {s:'21:15',e:'22:00',cls:'income',  l:'💼 Income Work',     sub:'Async reading / content'},
+  {s:'22:00',e:'22:30',cls:'reading', l:'📚 Read',            sub:'Wind down'},
+],
+// Wednesday — Office · Strength · Bath 15 min (commute 08:30)
+3:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Mid-week reset'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body (Wed)'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min — no phone'},
+  {s:'07:30',e:'07:45',cls:'bath',    l:'🚿 Bath',            sub:'Quick — office day'},
+  {s:'07:45',e:'08:00',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:''},
+  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'PM podcast'},
+  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Deep work @ office'},
+  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'Steerco / reviews'},
+  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Audiobook'},
+  {s:'16:30',e:'16:45',cls:'cats',    l:'🐱 Cats',            sub:'Feed session 2'},
+  {s:'16:45',e:'17:45',cls:'daughter',l:'💕 Daughter',        sub:'Activity / homework'},
+  {s:'17:45',e:'18:30',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:30',e:'19:00',cls:'journal', l:'📓 Journal',         sub:'Midweek check-in'},
+  {s:'19:00',e:'20:00',cls:'income',  l:'💼 Income Work',     sub:'Client docs / proposal'},
+  {s:'20:00',e:'21:00',cls:'entertain',l:'🎬 OTT',            sub:'Midweek treat'},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
+  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Wind down'},
+],
+// Thursday — WFH · Strength (moderate) · 9 AM hard block
+4:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Loving-kindness'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Moderate (Thu)'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min + breathwork'},
+  {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
+  {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
+  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:''},
+  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Weekly review + desk ready'},
+  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
+  {s:'10:00',e:'12:30',cls:'sap',     l:'SAP Work',           sub:'Calls + sync – WFH'},
+  {s:'12:30',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:15',e:'14:30',cls:'income',  l:'💼 Income Work',     sub:'1:1 coaching session'},
+  {s:'14:30',e:'16:30',cls:'sap',     l:'SAP Work',           sub:'Reviews + docs'},
+  {s:'16:30',e:'17:30',cls:'daughter',l:'💕 Daughter',        sub:'1h quality time'},
+  {s:'17:30',e:'18:15',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:15',e:'19:15',cls:'income',  l:'💼 Income Work',     sub:'Client advisory work'},
+  {s:'19:15',e:'19:45',cls:'journal', l:'📓 Journal',         sub:''},
+  {s:'19:45',e:'20:30',cls:'entertain',l:'🎮 Fun',            sub:'Board game / podcast'},
+  {s:'20:30',e:'21:00',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
+  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Wind down'},
+],
+// Friday — Office · Stretching · Bath 15 min (commute 08:30)
+5:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Gratitude practice'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'🤸 Stretching',      sub:'Restorative (Fri)'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min — longer route'},
+  {s:'07:30',e:'07:45',cls:'bath',    l:'🚿 Bath',            sub:'Quick — office day'},
+  {s:'07:45',e:'08:00',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Special Friday cook'},
+  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'Weekend intention-setting'},
+  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'CleanCard / AHA updates'},
+  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'Connectivity call + wrap'},
+  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Week review audio'},
+  {s:'16:30',e:'16:45',cls:'cats',    l:'🐱 Cats',            sub:'Feed session 2'},
+  {s:'16:45',e:'17:45',cls:'daughter',l:'💕 Daughter',        sub:'TGIF time — her choice!'},
+  {s:'17:45',e:'18:30',cls:'cook',    l:'Cook Dinner',        sub:'Special Friday meal'},
+  {s:'18:30',e:'20:30',cls:'entertain',l:'🎬 Movie Night',    sub:'Family movie — daughter picks!'},
+  {s:'20:30',e:'21:00',cls:'journal', l:'📓 Week Journal',    sub:'Weekly review + wins'},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
+  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Light reading or rest'},
+],
+// Saturday — Flex · Yoga · Bath 30 min
+6:[
+  {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Long sit — 30 min'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'🧘 Yoga',            sub:'Outdoor yoga / park'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'Slow mindful walk'},
+  {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
+  {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Morning feed'},
+  {s:'08:15',e:'08:45',cls:'cook',    l:'Special Breakfast',  sub:'Full cook — no rush'},
+  {s:'08:45',e:'09:00',cls:'journal', l:'📓 Week Review',     sub:'Wins + lessons + plan'},
+  {s:'09:00',e:'11:00',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn content + Maven'},
+  {s:'11:00',e:'12:00',cls:'daughter',l:'💕 Daughter',        sub:'Activity her choice'},
+  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:15',e:'15:15',cls:'income',  l:'💼 Income Work',     sub:'Deep: CXM / strategy'},
+  {s:'15:15',e:'16:30',cls:'weekend', l:'Personal Time',      sub:'Errands / social / nap'},
+  {s:'16:30',e:'17:30',cls:'daughter',l:'💕 Daughter',        sub:'Walk + outdoor play'},
+  {s:'17:30',e:'18:15',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:15',e:'19:00',cls:'entertain',l:'🎵 Music',          sub:'Saturday evening vibe'},
+  {s:'19:00',e:'20:30',cls:'entertain',l:'🎬 Entertainment',  sub:'Movie / series / friends'},
+  {s:'20:30',e:'21:00',cls:'reading', l:'📚 Reading',         sub:''},
+  {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed + cuddle'},
+  {s:'21:15',e:'22:00',cls:'plan',    l:'📋 Weekly Plan',     sub:'Next week preview + meals'},
+  {s:'22:00',e:'22:30',cls:'reading', l:'Wind Down',          sub:''},
+],
+};
+
+// ============================================================
+// UTILITY
+// ============================================================
+function timeToMin(t){const[h,m]=t.split(':').map(Number);return h*60+m}
+function minToSlot(m){return Math.floor((m-SLOT_START)/SLOT_MIN)}
+function slotSpan(s,e){
+  const ss=minToSlot(timeToMin(s));
+  if(e==='22:30') return NUM_SLOTS-ss;
+  return Math.max(1,minToSlot(timeToMin(e))-ss);
+}
+function dateKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function getMonday(d){
+  const day=d.getDay();const diff=day===0?-6:1-day;
+  const r=new Date(d);r.setDate(d.getDate()+diff);r.setHours(0,0,0,0);return r;
+}
+function addDays(d,n){const r=new Date(d);r.setDate(d.getDate()+n);return r}
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+function getDaySchedule(date){
+  const v=localStorage.getItem('s_'+dateKey(date));
+  if(v) return JSON.parse(v);
+  return BASE[date.getDay()]||[];
+}
+function hasOverride(date){return localStorage.getItem('s_'+dateKey(date))!==null}
+
+// Check if a calendar event conflicts with personal blocks in a schedule
+function isConflict(evt,sched){
+  const em1=timeToMin(evt.s);
+  const em2=evt.e==='22:30'?SLOT_END:timeToMin(evt.e);
+  return sched.some(b=>{
+    if(!PERSONAL_CLS.has(b.cls)) return false;
+    const bm1=timeToMin(b.s);
+    const bm2=b.e==='22:30'?SLOT_END:timeToMin(b.e);
+    return em1<bm2&&bm1<em2;
+  });
+}
+
+// Get schedule merged with calendar events + recurring meetings, conflicts flagged
+function getEffectiveDaySchedule(date){
+  const base=getDaySchedule(date);
+  const dk=dateKey(date);
+  const dow=date.getDay();
+  const events=[
+    ...CALENDAR_EVENTS.filter(e=>e.date===dk),
+    ...RECURRING.filter(r=>r.dow===dow)
+  ];
+  if(!events.length) return base;
+  events.sort((a,b2)=>timeToMin(a.s)-timeToMin(b2.s));
+  const fmtMin=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  let result=[...base];
+  events.forEach(evt=>{
+    const em1=timeToMin(evt.s);
+    const em2=evt.e==='22:30'?SLOT_END:timeToMin(evt.e);
+    const conflict=evt.cf===true||isConflict(evt,base);
+    const displayCls=conflict?'conflict':(evt.cls||'sap');
+    const displayL=conflict&&!evt.l.startsWith('⚠️')?'⚠️ '+evt.l:evt.l;
+    const evtBlock={...evt,cls:displayCls,l:displayL};
+    // Find first block that truly overlaps: ends after em1 AND starts before em2
+    const oStart=result.findIndex(b=>{
+      const bm2=b.e==='22:30'?SLOT_END:timeToMin(b.e);
+      return bm2>em1&&timeToMin(b.s)<em2;
+    });
+    if(oStart<0){result.push(evtBlock);return;}
+    let oEnd=oStart+1;
+    while(oEnd<result.length&&timeToMin(result[oEnd].s)<em2) oEnd++;
+    const over=result.slice(oStart,oEnd);
+    const newBlocks=[];
+    const fBm1=timeToMin(over[0].s);
+    if(fBm1<em1) newBlocks.push({...over[0],e:fmtMin(em1)});
+    newBlocks.push(evtBlock);
+    const lBm2=over[over.length-1].e==='22:30'?SLOT_END:timeToMin(over[over.length-1].e);
+    if(lBm2>em2) newBlocks.push({...over[over.length-1],s:fmtMin(em2)});
+    result.splice(oStart,over.length,...newBlocks);
+  });
+  return result.sort((a,b2)=>timeToMin(a.s)-timeToMin(b2.s));
+}
+
+// Check if a date has any calendar conflicts
+function dayHasConflict(date){
+  const base=getDaySchedule(date);
+  const dk=dateKey(date);
+  const dow=date.getDay();
+  return [
+    ...CALENDAR_EVENTS.filter(e=>e.date===dk),
+    ...RECURRING.filter(r=>r.dow===dow)
+  ].some(evt=>evt.cf===true||isConflict(evt,base));
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const today=new Date();today.setHours(0,0,0,0);
+let weekStart=today.getFullYear()<2027?new Date(2027,0,4):getMonday(today);
+let currentMonth=new Date(weekStart.getFullYear(),weekStart.getMonth(),1);
+let habitWeekStart=new Date(weekStart);
+
+// ============================================================
+// WEEK VIEW
+// ============================================================
+function renderWeek(){
+  const table=document.getElementById('week-table');
+  table.innerHTML='';
+  const dates=[];
+  for(let i=0;i<7;i++) dates.push(addDays(weekStart,i));
+
+  const fmt=d=>d.toLocaleDateString('en-IN',{month:'short',day:'numeric'});
+  document.getElementById('week-label').textContent=
+    fmt(dates[0])+' – '+fmt(dates[6])+', '+dates[0].getFullYear();
+
+  const thead=document.createElement('thead');
+  const hrow=document.createElement('tr');
+  const th0=document.createElement('th');th0.className='time-col';th0.textContent='TIME';
+  hrow.appendChild(th0);
+  const DAY_SHORT=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const DAY_SUB  =['WFH','WFH','Office','WFH','Office','Flex','Free'];
+  dates.forEach((d,i)=>{
+    const th=document.createElement('th');th.className='day-col';
+    const isToday=sameDay(d,today);
+    const ovr=hasOverride(d);
+    const conf=dayHasConflict(d);
+    const dateStr=d.getDate()+' '+d.toLocaleDateString('en-IN',{month:'short'});
+    th.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+      <span style="font-size:12px;font-weight:700;color:${isToday?'#60a5fa':'#94a3b8'}">${DAY_SHORT[i]}</span>
+      <span style="font-size:10px;color:${isToday?'#93c5fd':'#64748b'}">${dateStr}</span>
+      <span style="font-size:9px;color:#475569">${DAY_SUB[i]}${ovr?' ✎':''}${conf?' ⚠️':''}</span>
+    </div>`;
+    hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);table.appendChild(thead);
+
+  // Pre-compute blocks
+  const dayBlocks=[];const consumed=[];
+  for(let di=0;di<7;di++){
+    dayBlocks.push({});consumed.push({});
+    getEffectiveDaySchedule(dates[di]).forEach(b=>{
+      const ss=minToSlot(timeToMin(b.s));
+      if(ss<0||ss>=NUM_SLOTS) return;
+      const span=slotSpan(b.s,b.e);
+      // Don't overwrite existing block at same slot (calendar event might overlap)
+      if(!dayBlocks[di][ss]) dayBlocks[di][ss]={...b,span,_date:dates[di]};
+      for(let k=1;k<span&&ss+k<NUM_SLOTS;k++) consumed[di][ss+k]=true;
+    });
+  }
+
+  const tbody=document.createElement('tbody');
+  for(let si=0;si<NUM_SLOTS;si++){
+    const tr=document.createElement('tr');
+    const tdT=document.createElement('td');tdT.className='time-cell';
+    const slotMin2=SLOT_START+si*SLOT_MIN;
+    if(slotMin2%30===0){
+      const h=Math.floor(slotMin2/60),m=slotMin2%60;
+      tdT.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+    }
+    tr.appendChild(tdT);
+
+    for(let di=0;di<7;di++){
+      if(consumed[di][si]) continue;
+      const td=document.createElement('td');td.className='day-cell';
+      const blk=dayBlocks[di][si];
+      if(blk){
+        const span=Math.min(blk.span,NUM_SLOTS-si);
+        td.rowSpan=span;td.style.padding='1px';
+        const div=document.createElement('div');
+        div.className='block '+blk.cls;
+        div.style.minHeight=Math.max(16,span*18-3)+'px';
+        div.innerHTML=`<span class="blk-label">${blk.l}</span>`+
+          (blk.sub?`<span class="blk-sub">${blk.sub}</span>`:'');
+        div.addEventListener('click',()=>openModal(blk._date,blk));
+        td.appendChild(div);
+      }else{
+        const div=document.createElement('div');
+        div.className='block buffer';div.style.height='16px';
+        div.addEventListener('click',()=>openAddModal(dates[di],si));
+        td.appendChild(div);
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+}
+
+// ============================================================
+// MONTH VIEW
+// ============================================================
+function renderMonth(){
+  const table=document.getElementById('month-table');
+  table.innerHTML='';
+  document.getElementById('month-label').textContent=
+    MONTH_NAMES[currentMonth.getMonth()]+' '+currentMonth.getFullYear();
+
+  const thead=document.createElement('thead');
+  const hrow=document.createElement('tr');
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(dn=>{
+    const th=document.createElement('th');th.className='month-th';th.textContent=dn;
+    hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);table.appendChild(thead);
+
+  const tbody=document.createElement('tbody');
+  const firstDay=new Date(currentMonth.getFullYear(),currentMonth.getMonth(),1);
+  const lastDay=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,0);
+  const offset=(firstDay.getDay()+6)%7;
+  const totalDays=lastDay.getDate();
+  const totalCells=Math.ceil((offset+totalDays)/7)*7;
+
+  let tr=document.createElement('tr');
+  for(let i=0;i<totalCells;i++){
+    const dayNum=i-offset+1;
+    const td=document.createElement('td');
+    if(dayNum<1||dayNum>totalDays){
+      td.className='month-td empty';td.innerHTML='&nbsp;';
+    }else{
+      td.className='month-td';
+      const d=new Date(currentMonth.getFullYear(),currentMonth.getMonth(),dayNum);
+      if(sameDay(d,today)) td.classList.add('today');
+      else if(d>=weekStart&&d<addDays(weekStart,7)) td.classList.add('cur-week');
+
+      const hData=JSON.parse(localStorage.getItem('h_'+dateKey(d))||'{}');
+      const isSun=d.getDay()===0;
+      const dots=isSun?'<div style="font-size:9px;color:#334155;margin-top:4px">free</div>':
+        HABITS.filter(h=>hData[h.key]).map(h=>
+          `<div class="h-dot" style="background:${HABIT_COLORS[h.key]}"></div>`
+        ).join('');
+      const conflict=dayHasConflict(d);
+
+      td.innerHTML=`<div class="month-day-num">${dayNum}</div>`+
+        (hasOverride(d)?'<div class="month-mod">✎</div>':'')+
+        (conflict?'<div class="month-conflict">⚠️</div>':'')+
+        `<div class="month-habit-dots">${dots}</div>`;
+
+      td.addEventListener('click',()=>{weekStart=getMonday(d);renderWeek();setTab('week');});
+    }
+    tr.appendChild(td);
+    if((i+1)%7===0){tbody.appendChild(tr);tr=document.createElement('tr');}
+  }
+  table.appendChild(tbody);
+}
+
+// ============================================================
+// HABIT TRACKER
+// ============================================================
+function renderHabits(){
+  const table=document.getElementById('habit-table');
+  table.innerHTML='';
+  const dates=[];
+  for(let i=0;i<7;i++) dates.push(addDays(habitWeekStart,i));
+
+  document.getElementById('habit-week-label').textContent=
+    'Week of '+dates[0].toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+dates[0].getFullYear();
+
+  const thead=document.createElement('thead');
+  const hrow=document.createElement('tr');
+  const th0=document.createElement('th');
+  th0.className='habit-row-label';th0.style.textAlign='left';
+  th0.innerHTML='<span style="font-size:10px;color:#475569;font-weight:700;letter-spacing:.08em">HABIT</span>';
+  hrow.appendChild(th0);
+  const DAY_SHORT2=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  dates.forEach((d,i)=>{
+    const th=document.createElement('th');th.className='habit-th';
+    const isT=sameDay(d,today);
+    th.innerHTML=`<span style="color:${isT?'#60a5fa':'#64748b'}">${DAY_SHORT2[i]}</span><br/>`+
+      `<span style="font-size:9px;color:${isT?'#93c5fd':'#475569'}">${d.getDate()}</span>`;
+    hrow.appendChild(th);
+  });
+  const thS=document.createElement('th');thS.className='habit-th';thS.textContent='🔥';
+  hrow.appendChild(thS);
+  thead.appendChild(hrow);table.appendChild(thead);
+
+  const tbody=document.createElement('tbody');
+  HABITS.forEach(h=>{
+    const tr=document.createElement('tr');
+    const tdL=document.createElement('td');tdL.className='habit-row-label';
+    tdL.innerHTML=`${h.icon} <span style="color:#cbd5e1">${h.label}</span>`;
+    tr.appendChild(tdL);
+
+    dates.forEach(d=>{
+      const td=document.createElement('td');td.className='habit-day-cell';
+      if(d.getDay()===0){
+        td.innerHTML='<div style="text-align:center;font-size:16px;color:#334155">—</div>';
+      }else{
+        const hKey='h_'+dateKey(d);
+        const hData=JSON.parse(localStorage.getItem(hKey)||'{}');
+        const done=!!hData[h.key];
+        const isFuture=d>today;
+        const btn=document.createElement('div');
+        btn.className='habit-check'+(done?' done':'');
+        if(isFuture) btn.style.opacity='.35';
+        btn.textContent=done?'✓':'';
+        if(!isFuture){
+          btn.addEventListener('click',()=>{
+            const data=JSON.parse(localStorage.getItem(hKey)||'{}');
+            if(data[h.key]) delete data[h.key]; else data[h.key]=true;
+            localStorage.setItem(hKey,JSON.stringify(data));
+            renderHabits();
+          });
+        }
+        td.appendChild(btn);
+      }
+      tr.appendChild(td);
+    });
+
+    const tdStr=document.createElement('td');tdStr.className='habit-streak';
+    const st=getStreak(h.key);
+    tdStr.textContent=st>0?st+'d':'—';
+    tr.appendChild(tdStr);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function getStreak(hKey){
+  let streak=0;
+  const d=new Date(today);
+  while(streak<400){
+    if(d.getDay()===0){d.setDate(d.getDate()-1);continue;}
+    if(d>today){d.setDate(d.getDate()-1);continue;}
+    const data=JSON.parse(localStorage.getItem('h_'+dateKey(d))||'{}');
+    if(!data[hKey]) break;
+    streak++;d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+// ============================================================
+// EDIT MODAL
+// ============================================================
+let editDate=null,editBlock=null;
+
+function openModal(date,block){
+  editDate=date;editBlock={...block};
+  document.getElementById('modal-date').textContent=
+    date.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+
+    (hasOverride(date)?' · modified':'');
+  document.getElementById('m-start').value=block.s;
+  document.getElementById('m-end').value=block.e;
+  document.getElementById('m-label').value=block.l;
+  document.getElementById('m-sub').value=block.sub||'';
+  document.getElementById('m-cls').value=block.cls;
+  document.getElementById('modal-overlay').style.display='flex';
+}
+
+function openAddModal(date,si){
+  const m1=SLOT_START+si*SLOT_MIN;
+  const m2=Math.min(SLOT_END,m1+30);
+  const fmt2=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+  openModal(date,{s:fmt2(m1),e:fmt2(m2),l:'New Block',sub:'',cls:'buffer'});
+}
+
+function saveModal(){
+  const nb={s:document.getElementById('m-start').value,e:document.getElementById('m-end').value,
+    l:document.getElementById('m-label').value,sub:document.getElementById('m-sub').value,
+    cls:document.getElementById('m-cls').value};
+  const key='s_'+dateKey(editDate);
+  const sched=getDaySchedule(editDate).map(b=>({...b}));
+  const idx=sched.findIndex(b=>b.s===editBlock.s&&b.l===editBlock.l);
+  if(idx>=0) sched[idx]=nb;
+  else{sched.push(nb);sched.sort((a,b2)=>timeToMin(a.s)-timeToMin(b2.s));}
+  localStorage.setItem(key,JSON.stringify(sched));
+  closeModal();renderWeek();
+}
+
+function deleteBlock(){
+  const key='s_'+dateKey(editDate);
+  const sched=getDaySchedule(editDate).map(b=>({...b}));
+  const idx=sched.findIndex(b=>b.s===editBlock.s&&b.l===editBlock.l);
+  if(idx>=0) sched.splice(idx,1);
+  localStorage.setItem(key,JSON.stringify(sched));
+  closeModal();renderWeek();
+}
+
+function resetDay(){
+  if(confirm('Reset '+editDate.toDateString()+' to base schedule? All overrides will be removed.')){
+    localStorage.removeItem('s_'+dateKey(editDate));
+    closeModal();renderWeek();
+  }
+}
+
+function closeModal(){
+  document.getElementById('modal-overlay').style.display='none';
+  editDate=null;editBlock=null;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function setTab(name){
+  ['week','month','habits'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+    document.querySelector(`[data-tab="${t}"]`).classList.toggle('active',t===name);
+  });
+  if(name==='month') renderMonth();
+  if(name==='habits') renderHabits();
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+document.getElementById('prev-week').addEventListener('click',()=>{weekStart=addDays(weekStart,-7);renderWeek();});
+document.getElementById('next-week').addEventListener('click',()=>{weekStart=addDays(weekStart,7);renderWeek();});
+document.getElementById('prev-month').addEventListener('click',()=>{
+  currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()-1,1);renderMonth();});
+document.getElementById('next-month').addEventListener('click',()=>{
+  currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);renderMonth();});
+document.getElementById('prev-habit-week').addEventListener('click',()=>{habitWeekStart=addDays(habitWeekStart,-7);renderHabits();});
+document.getElementById('next-habit-week').addEventListener('click',()=>{habitWeekStart=addDays(habitWeekStart,7);renderHabits();});
+document.getElementById('m-save').addEventListener('click',saveModal);
+document.getElementById('m-delete').addEventListener('click',deleteBlock);
+document.getElementById('m-reset').addEventListener('click',resetDay);
+document.getElementById('m-cancel').addEventListener('click',closeModal);
+document.getElementById('modal-overlay').addEventListener('click',e=>{
+  if(e.target.id==='modal-overlay') closeModal();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderWeek();
+</script>
+</body>
+</html>

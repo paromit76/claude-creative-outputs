@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAP Employee Journey Cloud — Stage Deep Dives</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #06080f;
+    color: #e8eaf6;
+    padding: 40px;
+    min-width: 1700px;
+  }
+
+  /* ── MASTER HEADER ── */
+  .master-hdr {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .master-hdr h1 { font-size: 24px; font-weight:700; color:#fff; }
+  .master-hdr .sub { font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:#8892b0; margin-top:6px; }
+
+  /* ── SLIDE ── */
+  .slide {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,.07);
+    min-height: 340px;
+  }
+
+  /* LEFT — stage identity */
+  .slide-id {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .slide-id .icon { font-size: 52px; }
+  .slide-id .num {
+    font-size: 9px; text-transform:uppercase; letter-spacing:2px;
+    color: rgba(255,255,255,.4); font-weight:700;
+  }
+  .slide-id h2 { font-size:18px; font-weight:700; color:#fff; text-align:center; line-height:1.3; }
+  .slide-id .timespan {
+    font-size:11px; color:rgba(255,255,255,.5); text-align:center;
+    background: rgba(255,255,255,.06); border-radius:20px;
+    padding: 3px 12px;
+  }
+  .slide-id .agents-on {
+    display:flex; flex-direction:column; gap:4px; width:100%; margin-top:8px;
+  }
+  .slide-id .agent-pill {
+    font-size:9px; border-radius:6px; padding:4px 8px; text-align:center;
+    background:rgba(255,255,255,.07); color:rgba(255,255,255,.7);
+    border: 1px solid rgba(255,255,255,.1);
+    line-height:1.3;
+  }
+
+  /* TOP BAR — column headers */
+  .col-hdr {
+    padding: 10px 16px;
+    font-size: 9px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;
+    color: rgba(255,255,255,.4);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: rgba(255,255,255,.03);
+  }
+
+  /* CONTENT CELLS */
+  .cell {
+    padding: 18px 18px 20px;
+    border-left: 1px solid rgba(255,255,255,.05);
+    vertical-align: top;
+  }
+  .cell:first-of-type { border-left: none; }
+
+  /* Pain points */
+  .pain-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .pain-icon { font-size:13px; flex-shrink:0; margin-top:1px; }
+  .pain-text { font-size:11px; color:#e57373; line-height:1.45; }
+
+  /* Agent actions */
+  .action-block { margin-bottom:12px; }
+  .action-agent {
+    font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.8px;
+    margin-bottom:4px; display:flex; align-items:center; gap:5px;
+  }
+  .action-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .action-text { font-size:11px; color:#b0bec5; line-height:1.45; }
+
+  /* API calls */
+  .api-tag {
+    display:inline-block; font-size:9px; font-weight:700;
+    padding:3px 8px; border-radius:5px; margin:3px 3px 0 0;
+    background:rgba(100,181,246,.1); color:#64b5f6;
+    border:1px solid rgba(100,181,246,.25);
+    font-family: monospace;
+  }
+  .api-tag.event { background:rgba(156,39,176,.12); color:#ce93d8; border-color:rgba(156,39,176,.3); }
+  .api-tag.ext   { background:rgba(38,166,154,.1);  color:#4db6ac; border-color:rgba(38,166,154,.3); }
+  .api-tag.build { background:rgba(255,152,0,.1);   color:#ffb74d; border-color:rgba(255,152,0,.3); }
+
+  /* Metrics */
+  .metric { display:flex; align-items:flex-start; gap:8px; margin-bottom:10px; }
+  .metric-num { font-size:20px; font-weight:700; line-height:1; flex-shrink:0; }
+  .metric-label { font-size:10px; color:#8892b0; line-height:1.35; margin-top:2px; }
+
+  /* What good looks like */
+  .wgl {
+    font-size:13px; font-style:italic; color:#e8eaf6;
+    line-height:1.55;
+    padding: 14px 16px;
+    background: rgba(255,255,255,.04);
+    border-radius: 8px;
+    border-left: 3px solid;
+    margin-bottom: 10px;
+  }
+  .wgl-sub { font-size:10px; color:#8892b0; margin-top:8px; line-height:1.4; }
+
+  /* Colour themes per stage */
+  .t1 .slide-id { background: linear-gradient(160deg,#0d2137,#0d1a2d); border-right:3px solid #1e88e5; }
+  .t2 .slide-id { background: linear-gradient(160deg,#1a0a2e,#160d28); border-right:3px solid #8e24aa; }
+  .t3 .slide-id { background: linear-gradient(160deg,#0a1e1b,#0a1915); border-right:3px solid #00897b; }
+  .t4 .slide-id { background: linear-gradient(160deg,#1e0e00,#1a0c00); border-right:3px solid #f4511e; }
+  .t5 .slide-id { background: linear-gradient(160deg,#0d1030,#0b0e28); border-right:3px solid #3949ab; }
+  .t6 .slide-id { background: linear-gradient(160deg,#111d05,#0e1804); border-right:3px solid #7cb342; }
+  .t7 .slide-id { background: linear-gradient(160deg,#130c2a,#100926); border-right:3px solid #5e35b1; }
+  .t8 .slide-id { background: linear-gradient(160deg,#200816,#1a0610); border-right:3px solid #e91e63; }
+  .t9 .slide-id { background: linear-gradient(160deg,#0d1214,#0b1012); border-right:3px solid #546e7a; }
+  .t10 .slide-id{ background: linear-gradient(160deg,#071520,#061219); border-right:3px solid #0288d1; }
+
+  .t1 .col-hdr, .t1 .slide  { background:#080e17; }
+  .t2 .col-hdr, .t2 .slide  { background:#0d0814; }
+  .t3 .col-hdr, .t3 .slide  { background:#070f0e; }
+  .t4 .col-hdr, .t4 .slide  { background:#120800; }
+  .t5 .col-hdr, .t5 .slide  { background:#080a18; }
+  .t6 .col-hdr, .t6 .slide  { background:#090e04; }
+  .t7 .col-hdr, .t7 .slide  { background:#0a0713; }
+  .t8 .col-hdr, .t8 .slide  { background:#100408; }
+  .t9 .col-hdr, .t9 .slide  { background:#060a0b; }
+  .t10 .col-hdr,.t10 .slide  { background:#040c12; }
+
+  .t1  .wgl { border-color:#1e88e5; }
+  .t2  .wgl { border-color:#8e24aa; }
+  .t3  .wgl { border-color:#00897b; }
+  .t4  .wgl { border-color:#f4511e; }
+  .t5  .wgl { border-color:#3949ab; }
+  .t6  .wgl { border-color:#7cb342; }
+  .t7  .wgl { border-color:#5e35b1; }
+  .t8  .wgl { border-color:#e91e63; }
+  .t9  .wgl { border-color:#546e7a; }
+  .t10 .wgl { border-color:#0288d1; }
+
+  .t1  .metric-num { color:#42a5f5; }
+  .t2  .metric-num { color:#ce93d8; }
+  .t3  .metric-num { color:#4db6ac; }
+  .t4  .metric-num { color:#ff8a65; }
+  .t5  .metric-num { color:#7986cb; }
+  .t6  .metric-num { color:#aed581; }
+  .t7  .metric-num { color:#9575cd; }
+  .t8  .metric-num { color:#f48fb1; }
+  .t9  .metric-num { color:#90a4ae; }
+  .t10 .metric-num { color:#4fc3f7; }
+
+  .footer { text-align:center; font-size:9px; color:#3a4060; margin-top:16px; letter-spacing:.5px; }
+</style>
+</head>
+<body>
+
+<div class="master-hdr">
+  <h1>SAP Employee Journey Cloud — Stage-by-Stage Deep Dive</h1>
+  <div class="sub">10 lifecycle stages &nbsp;·&nbsp; Pain points &nbsp;·&nbsp; Agent actions &nbsp;·&nbsp; API surface &nbsp;·&nbsp; Success metrics &nbsp;·&nbsp; What good looks like</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 1: CANDIDATE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t1">
+  <div class="slide-id">
+    <div class="num">Stage 01</div>
+    <div class="icon">🎯</div>
+    <h2>Candidate</h2>
+    <div class="timespan">Offer accepted</div>
+    <div class="agents-on">
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+      <div class="agent-pill">👋 Orientation Companion</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">3–5 day lag between offer accept and first HR contact</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Candidate has no visibility into what happens next</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Ghosting risk: 20% of accepted offers fall through pre-Day 1</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Recruiter manually creates EC record, duplication errors common</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">Listens for <code>candidate.hired</code> event from SmartRecruiters. Initialises Journey State row in HANA. Triggers parallel pre-boarding workflows within minutes.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#64b5f6"></div><span style="color:#64b5f6">Orientation Companion</span></div>
+      <div class="action-text">Sends personalised welcome message via Teams/email with a journey timeline and "what to expect" summary tailored to role and location.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ce93d8"></div><span style="color:#ce93d8">Provisioning Agent</span></div>
+      <div class="action-text">Opens IT provisioning queue in ServiceNow (laptop lead-time starts now, not Day −1).</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag event">SR: candidate.hired event</div>
+    <div class="api-tag">EC: PerPerson POST</div>
+    <div class="api-tag">EC: EmpEmployment POST</div>
+    <div class="api-tag event">ISC: HireEvent publish</div>
+    <div class="api-tag event">AEM: journey.init event</div>
+    <div class="api-tag ext">ServiceNow: incident.create</div>
+    <div class="api-tag">OB2: Onboardee POST</div>
+    <br><br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">SmartRecruiters → Integration Suite → EC is an existing certified iFlow. Journey State write is new BTP logic.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">&lt;5<span style="font-size:12px">min</span></div><div class="metric-label">Time from offer accept to first candidate touchpoint</div></div>
+    <div class="metric"><div class="metric-num">&lt;2<span style="font-size:12px">%</span></div><div class="metric-label">Pre-Day 1 offer withdrawal rate (target)</div></div>
+    <div class="metric"><div class="metric-num">100<span style="font-size:12px">%</span></div><div class="metric-label">EC records auto-created without manual HR entry</div></div>
+    <div class="metric"><div class="metric-num">NPS</div><div class="metric-label">Candidate experience score measured at offer stage</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"Within 5 minutes of clicking Accept, the candidate receives a personalised welcome from Winston, a timeline of what the next 30 days look like, and their IT request is already in queue."
+      <div class="wgl-sub">No HR manual action required. Journey State is live. The employee relationship has already begun.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 2: PRE-BOARDING -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t2">
+  <div class="slide-id">
+    <div class="num">Stage 02</div>
+    <div class="icon">📋</div>
+    <h2>Pre-boarding</h2>
+    <div class="timespan">Day −30 to Day −1</div>
+    <div class="agents-on">
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+      <div class="agent-pill">📜 Compliance Agent</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+      <div class="agent-pill">🎯 Manager Coach</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">HR emails 12+ attachments; new hire overwhelmed</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Compliance forms country-specific — HR manually selects; errors are common</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Manager not prepared — no plan, no introductions scheduled</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">IT ticket raised too late — laptop arrives Day 2 or Day 3</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">No SLA visibility — HR doesn't know what's blocked</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">Runs daily SLA checks. If any task (IT, compliance, payroll) is behind, auto-escalates via Teams adaptive card to owning HR/IT. Dashboard shows Day 1 readiness score.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#4db6ac"></div><span style="color:#4db6ac">Compliance Agent</span></div>
+      <div class="action-text">Reads EC country/role data, auto-assigns correct country compliance form package. Sends forms via Onboarding 2.0 with contextual explanations — not raw PDFs.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ff8a65"></div><span style="color:#ff8a65">Manager Coach</span></div>
+      <div class="action-text">Drafts welcome email template, pre-books Day 1 intro meeting in Outlook, suggests 3 internal introductions based on EC org chart.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">OB2: FormPackage assign</div>
+    <div class="api-tag">OB2: Task list GET/PATCH</div>
+    <div class="api-tag">OB2: Notification POST</div>
+    <div class="api-tag">EC: EmpJob GET (country)</div>
+    <div class="api-tag event">AEM: sla.breach event</div>
+    <div class="api-tag ext">M365: Calendar.create</div>
+    <div class="api-tag ext">ServiceNow: ticket SLA GET</div>
+    <div class="api-tag">EC: OrgChart GET</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">Compliance form auto-selection uses EC country + role; reasoning corpus is custom-built on BTP vector store.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">100<span style="font-size:12px">%</span></div><div class="metric-label">Day 1 readiness score by Day −3</div></div>
+    <div class="metric"><div class="metric-num">0</div><div class="metric-label">Compliance form errors from wrong country package</div></div>
+    <div class="metric"><div class="metric-num">&gt;90<span style="font-size:12px">%</span></div><div class="metric-label">Forms completed before Day 1</div></div>
+    <div class="metric"><div class="metric-num">D−5</div><div class="metric-label">Laptop confirmed delivered by this checkpoint</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"By Day −3, the Coordinator shows a green Day 1 Readiness dashboard: forms signed, laptop en route, manager briefed, first week calendar populated. HR has not sent a single email."
+      <div class="wgl-sub">The new hire has one channel — Winston — and gets bite-sized tasks rather than a document dump.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 3: DAY 1 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t3">
+  <div class="slide-id">
+    <div class="num">Stage 03</div>
+    <div class="icon">🚀</div>
+    <h2>Day 1</h2>
+    <div class="timespan">Arrival & first access</div>
+    <div class="agents-on">
+      <div class="agent-pill">👋 Orientation Companion</div>
+      <div class="agent-pill">🎯 Manager Coach</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">No laptop, no badge, no system access on arrival</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Manager forgot to book welcome meeting</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">New hire has no-one to ask questions; HR unreachable</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Generic orientation deck, not role-specific</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#64b5f6"></div><span style="color:#64b5f6">Orientation Companion</span></div>
+      <div class="action-text">Live from 8am on Day 1. Greets the employee in Teams, surfaces day's agenda, answers any question in natural language (RAG over company policy + org chart).</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ff8a65"></div><span style="color:#ff8a65">Manager Coach</span></div>
+      <div class="action-text">Sends manager a Morning Brief: employee is starting today, here's a 3-point agenda for your welcome meeting, here are their prior skills from EC profile.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ce93d8"></div><span style="color:#ce93d8">Provisioning Agent</span></div>
+      <div class="action-text">Confirms all access provisioned. If any system is still blocked, auto-raises priority ticket and notifies manager with a loaner workaround plan.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">OB2: Task completion GET</div>
+    <div class="api-tag">EC: PerPerson GET</div>
+    <div class="api-tag ext">M365: TeamsMessage POST</div>
+    <div class="api-tag ext">Entra ID: user.status GET</div>
+    <div class="api-tag ext">ServiceNow: ticket.status GET</div>
+    <div class="api-tag">OB2: Orientation content GET</div>
+    <div class="api-tag ext">Outlook: CalendarEvent GET</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">Orientation Companion uses Document Grounding on BTP over HR policy corpus + org chart for RAG responses.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">8<span style="font-size:12px">am</span></div><div class="metric-label">Employee has active access and a live AI companion from first login</div></div>
+    <div class="metric"><div class="metric-num">100<span style="font-size:12px">%</span></div><div class="metric-label">Managers receive Morning Brief before employee arrives</div></div>
+    <div class="metric"><div class="metric-num">&lt;2<span style="font-size:12px">hr</span></div><div class="metric-label">Mean time to resolve any Day 1 access issue</div></div>
+    <div class="metric"><div class="metric-num">eNPS</div><div class="metric-label">Day 1 sentiment score collected via Winston at end of day</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"The employee opens Teams at 8am and Winston says: Good morning, here's your Day 1 agenda, your manager has a welcome meeting at 10am, and I'm here for any question. The manager already knows who they're meeting."
+      <div class="wgl-sub">Every access gap is auto-escalated. No one waits for HR to answer an email.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 4: RAMP-UP -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t4">
+  <div class="slide-id">
+    <div class="num">Stage 04</div>
+    <div class="icon">📈</div>
+    <h2>Ramp-up</h2>
+    <div class="timespan">30 / 60 / 90 days</div>
+    <div class="agents-on">
+      <div class="agent-pill">👋 Orientation Companion</div>
+      <div class="agent-pill">🎯 Manager Coach</div>
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Generic LMS playlist with no role-specific relevance</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">No formal 30/60/90 plan — manager improvises</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Skill gaps not identified until performance review (too late)</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Productivity milestone invisible to HR and leadership</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Early attrition risk not detected until resignation</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ff8a65"></div><span style="color:#ff8a65">Manager Coach</span></div>
+      <div class="action-text">Generates a role-specific 30/60/90 plan using EC job profile, team structure, and prior successful patterns. Posts as a Word doc in Teams for manager to review and edit — never auto-commits.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#64b5f6"></div><span style="color:#64b5f6">Orientation Companion</span></div>
+      <div class="action-text">Assigns curriculum from LMS based on role + skills gap. Sends 30-day check-in pulse survey via Winston. Surfaces answers to Coordinator.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">Monitors milestone completion (Day 30/60/90). If pulse signals disengagement, nudges manager. Feeds SAC workforce analytics dashboard.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">LMS: learningplan POST</div>
+    <div class="api-tag">LMS: course.catalog GET</div>
+    <div class="api-tag">EC: EmpJob GET (skills)</div>
+    <div class="api-tag">EC: PerPerson GET</div>
+    <div class="api-tag event">AEM: milestone.check event</div>
+    <div class="api-tag ext">M365: Doc template POST</div>
+    <div class="api-tag ext">SAC: KPI write</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">30/60/90 plan generation is LLM-driven (Joule) grounded on EC role profile + company goal corpus. Manager always approves before delivery.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">−15<span style="font-size:12px">%</span></div><div class="metric-label">Reduction in time-to-full-productivity vs. baseline</div></div>
+    <div class="metric"><div class="metric-num">100<span style="font-size:12px">%</span></div><div class="metric-label">Employees with a named 30/60/90 plan by Day 5</div></div>
+    <div class="metric"><div class="metric-num">&gt;80<span style="font-size:12px">%</span></div><div class="metric-label">Learning assignment completion by Day 90</div></div>
+    <div class="metric"><div class="metric-num">↓30<span style="font-size:12px">%</span></div><div class="metric-label">Early attrition (0–90 day) vs. prior cohort</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"On Day 5, the manager receives a drafted 30/60/90 plan. On Day 30, the Coordinator sends a milestone summary to HR. On Day 60, a skill gap alert prompts a learning assignment. On Day 90, productivity is measured — not guessed."
+      <div class="wgl-sub">HR sees a cohort dashboard. Attrition risk is flagged before someone hands in their notice.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 5: PRODUCTIVE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t5">
+  <div class="slide-id">
+    <div class="num">Stage 05</div>
+    <div class="icon">⚡</div>
+    <h2>Productive</h2>
+    <div class="timespan">Fully contributing</div>
+    <div class="agents-on">
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+      <div class="agent-pill">🎯 Manager Coach</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">HR disengages completely after 90 days — "journey over"</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Attrition risk builds silently; first signal is resignation</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Manager effectiveness invisible to HR without formal 1:1 data</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Internal mobility opportunities never surfaced to employee</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">Runs passive sentiment signals: learning activity, performance cycle participation, Viva Insights (with consent). Flags to manager if engagement score drops. Suggests a 1:1 agenda via Manager Coach.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ff8a65"></div><span style="color:#ff8a65">Manager Coach</span></div>
+      <div class="action-text">Quarterly "re-engagement nudge" with conversation starters tailored to the employee's tenure and skills. Surfaces internal mobility opportunities from EC position data.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">EC: EmpJob GET (tenure)</div>
+    <div class="api-tag">LMS: completion.history GET</div>
+    <div class="api-tag">EC: Performance signals GET</div>
+    <div class="api-tag ext">Viva Insights API (consent)</div>
+    <div class="api-tag event">AEM: attrition.risk event</div>
+    <div class="api-tag ext">SAC: engagement KPI write</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">Passive signal aggregation requires PII consent framework and works-council approval in EU. Do not default to on.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">↓25<span style="font-size:12px">%</span></div><div class="metric-label">Voluntary attrition in first 18 months vs. prior cohort</div></div>
+    <div class="metric"><div class="metric-num">&gt;75<span style="font-size:12px">%</span></div><div class="metric-label">Managers receiving at least 1 quarterly coaching nudge</div></div>
+    <div class="metric"><div class="metric-num">NPS</div><div class="metric-label">Manager effectiveness score (employee-reported, quarterly)</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"The journey doesn't end at Day 90. The Coordinator stays on — quietly monitoring, nudging managers before problems surface, and surfacing growth opportunities before employees go looking externally."
+      <div class="wgl-sub">⚠ Important: passive signals require explicit consent. Position as opt-in employee benefit, not surveillance.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 6: INTERNAL MOVE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t6">
+  <div class="slide-id">
+    <div class="num">Stage 06</div>
+    <div class="icon">🔄</div>
+    <h2>Internal Move</h2>
+    <div class="timespan">Role or location change</div>
+    <div class="agents-on">
+      <div class="agent-pill">🔄 Mobility Agent</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+      <div class="agent-pill">👋 Orientation Companion</div>
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Internal hire treated identically to external — full re-onboarding overhead</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Old system access lingers for weeks (security risk)</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">No learning re-assignment for new role</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">New manager not briefed; transition is informal and inconsistent</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#aed581"></div><span style="color:#aed581">Mobility Agent</span></div>
+      <div class="action-text">Detects Job Change ISC event. Computes delta between old and new role (EC position data). Builds tailored internal transition checklist — skips completed items from prior onboarding.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ce93d8"></div><span style="color:#ce93d8">Provisioning Agent</span></div>
+      <div class="action-text">Removes old role access, provisions new role permissions via Entra ID/SAP GRC within 24 hours. Notifies CISO dashboard.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#64b5f6"></div><span style="color:#64b5f6">Orientation Companion</span></div>
+      <div class="action-text">Re-activates as new-team buddy. Introduces new team members, surfaces new team norms from SharePoint/internal wiki.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag event">ISC: JobChange event</div>
+    <div class="api-tag">EC: EmpJob GET (old+new)</div>
+    <div class="api-tag">EC: Position GET</div>
+    <div class="api-tag ext">Entra ID: role.update</div>
+    <div class="api-tag">LMS: plan.reassign POST</div>
+    <div class="api-tag ext">SAP GRC: access delta</div>
+    <div class="api-tag">OB2: checklist.create POST</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">Delta provisioning (old→new role) is a key differentiator over full re-provision. Requires SAP GRC role model to be current.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">&lt;24<span style="font-size:12px">hr</span></div><div class="metric-label">Time to complete access delta (remove old, add new)</div></div>
+    <div class="metric"><div class="metric-num">−60<span style="font-size:12px">%</span></div><div class="metric-label">Internal mobility admin effort vs. treating as external hire</div></div>
+    <div class="metric"><div class="metric-num">&gt;85<span style="font-size:12px">%</span></div><div class="metric-label">Internal movers rating transition as "smooth" (pulse)</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"A promotion triggers a journey, not a ticket. The Mobility Agent skips the orientation steps the employee already completed, provisions the new access that day, and the new manager receives the same Morning Brief as any other onboarding."
+      <div class="wgl-sub">Internal mobility becomes a first-class journey — not an afterthought bolted onto the external hire flow.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 7: GLOBAL MOBILITY -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t7">
+  <div class="slide-id">
+    <div class="num">Stage 07</div>
+    <div class="icon">🌍</div>
+    <h2>Global Mobility</h2>
+    <div class="timespan">Cross-border assignment</div>
+    <div class="agents-on">
+      <div class="agent-pill">📜 Compliance Agent</div>
+      <div class="agent-pill">🔄 Mobility Agent</div>
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Visa type manually identified — takes 2–3 weeks and specialist resource</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Tax implications missed — shadow payroll errors, employee penalties</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Policy acknowledgements for host country forgotten</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Global mobility team operates on spreadsheets, no system of record</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#4db6ac"></div><span style="color:#4db6ac">Compliance Agent</span></div>
+      <div class="action-text">Reads host/home country from EC Global Assignment API. Queries compliance corpus: identifies visa category, tax residency implications, required policy acks for host country. Drafts a pre-filled dossier for Global Mobility counsel — does not decide, routes to human.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#aed581"></div><span style="color:#aed581">Mobility Agent</span></div>
+      <div class="action-text">Creates host-country onboarding checklist. Triggers Provisioning Agent for host country IT/access. Assigns host-country policy acknowledgements via OB2.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">EC: GlobalAssignment GET</div>
+    <div class="api-tag">EC: EmpJob GET (host+home)</div>
+    <div class="api-tag">OB2: FormPackage assign</div>
+    <div class="api-tag build">BTP: Compliance corpus RAG</div>
+    <div class="api-tag ext">Tax vendor API (optional)</div>
+    <div class="api-tag event">ISC: GlobalAssignment event</div>
+    <br>
+    <div style="font-size:9px;color:#ffb74d;margin-top:6px;">⚠ Compliance corpus (visa rules, tax thresholds per country pair) must be built and maintained. This is the highest-liability component — always routes to human counsel.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">−70<span style="font-size:12px">%</span></div><div class="metric-label">Time to produce initial compliance dossier for new assignment</div></div>
+    <div class="metric"><div class="metric-num">0</div><div class="metric-label">Missed shadow payroll filings due to late identification</div></div>
+    <div class="metric"><div class="metric-num">100<span style="font-size:12px">%</span></div><div class="metric-label">Host-country policy acks completed before assignment start</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"Within hours of a Germany→US assignment being created in EC, the Compliance Agent has identified the visa category, flagged tax residency implications, and produced a dossier for the Global Mobility team — who review and approve, never start from scratch."
+      <div class="wgl-sub">⚠ Compliance Agent drafts and routes. It never decides. Legal review is always the final step.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 8: OFFBOARDING -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t8">
+  <div class="slide-id">
+    <div class="num">Stage 08</div>
+    <div class="icon">🚪</div>
+    <h2>Offboarding</h2>
+    <div class="timespan">Voluntary exit / LOA</div>
+    <div class="agents-on">
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+      <div class="agent-pill">🎓 Alumni Agent (handoff)</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Termination event triggers nothing automatic — HR must manually initiate</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">IT access stays active days (sometimes weeks) after last day — security risk</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Institutional knowledge walks out the door — no capture process</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Exit interview is ad-hoc; data never analysed at cohort level</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">Detects Termination ISC event. Same-day triggers de-provisioning checklist, knowledge capture workflow, exit survey via Winston. Manages SLAs for final payroll, benefits close, equipment return.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#ce93d8"></div><span style="color:#ce93d8">Provisioning Agent</span></div>
+      <div class="action-text">Initiates Entra ID account suspension (not delete — legal hold compliance). Archives email, revokes SAP role assignments, notifies facilities for badge deactivation.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#90a4ae"></div><span style="color:#90a4ae">Alumni Agent (handoff)</span></div>
+      <div class="action-text">Sends exit survey, captures knowledge (top projects, key contacts), and with employee consent initiates the alumni relationship — not a cold cut-off.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag event">ISC: Termination event</div>
+    <div class="api-tag">EC: EmpEmployment PATCH</div>
+    <div class="api-tag">OB2: Offboard checklist POST</div>
+    <div class="api-tag ext">Entra ID: account.suspend</div>
+    <div class="api-tag ext">SAP GRC: roles.revoke</div>
+    <div class="api-tag ext">Facilities: badge.deactivate</div>
+    <div class="api-tag event">AEM: alumni.init event</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">Legal hold: Entra ID suspension vs. deletion timing is jurisdiction-specific. Compliance Agent should flag GDPR/retention policy before deletion.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">&lt;4<span style="font-size:12px">hr</span></div><div class="metric-label">Time from termination event to full system access revocation</div></div>
+    <div class="metric"><div class="metric-num">&gt;90<span style="font-size:12px">%</span></div><div class="metric-label">Exit survey completion rate (via Winston, conversational)</div></div>
+    <div class="metric"><div class="metric-num">0</div><div class="metric-label">Equipment return or final pay errors due to missed offboarding tasks</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"Within hours of a resignation being accepted in EC, all system access is suspended, the final pay checklist is running, and the employee receives a graceful farewell message with a knowledge-capture request — not silence."
+      <div class="wgl-sub">Offboarding is the last impression. Get it right and you get a brand ambassador + a future boomerang hire.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 9: ALUMNI -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t9">
+  <div class="slide-id">
+    <div class="num">Stage 09</div>
+    <div class="icon">🎓</div>
+    <h2>Alumni</h2>
+    <div class="timespan">Post-employment · Year 3</div>
+    <div class="agents-on">
+      <div class="agent-pill">🎓 Alumni Agent</div>
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Zero contact post-exit — relationship fully severed</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Boomerang hires re-enter as strangers — prior tenure, skills ignored</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Referral pipeline goes cold immediately</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">No productised SAP alumni data model — this is genuine whitespace</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#90a4ae"></div><span style="color:#90a4ae">Alumni Agent</span></div>
+      <div class="action-text">Maintains a lightweight consent-based relationship: periodic role-relevant opportunities, alumni events, referral programme nudges. Monitors LinkedIn signals (with consent) for re-engagement timing.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">When an alumni profile matches an open SmartRecruiters requisition, flags to recruiter as "boomerang candidate" with full tenure + skills context from EC archive.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag build">New: Alumni data model (BTP)</div>
+    <div class="api-tag build">New: Alumni portal (BTP)</div>
+    <div class="api-tag">EC: EmpEmployment archive GET</div>
+    <div class="api-tag">SR: candidate.create (boomerang)</div>
+    <div class="api-tag ext">LinkedIn API (consent)</div>
+    <div class="api-tag event">AEM: alumni.match event</div>
+    <br>
+    <div style="font-size:9px;color:#ffb74d;margin-top:6px;">⚠ No productised SAP alumni entity exists. This requires a new BTP data model + portal. Year 3 scope. Do not promise in Year 1.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">%</div><div class="metric-label">Boomerang hire rate from alumni pool vs. cold outbound</div></div>
+    <div class="metric"><div class="metric-num">NPS</div><div class="metric-label">Alumni brand score (ex-employee advocacy)</div></div>
+    <div class="metric"><div class="metric-num">↑</div><div class="metric-label">Referral hires attributable to alumni programme</div></div>
+    <div class="metric"><div class="metric-num">⚠</div><div class="metric-label">Consent rate — must be &gt;70% for programme to be meaningful</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"SAP knows more about this person's career than anyone — verified tenure, skills, performance, compensation history. The Alumni Agent uses that as a relationship asset, not a closed file."
+      <div class="wgl-sub">⚠ This stage requires a new product. Announce as vision. Build in Year 3 once EC rehire + Talent Central are stable foundations.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STAGE 10: REHIRE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide t10">
+  <div class="slide-id">
+    <div class="num">Stage 10</div>
+    <div class="icon">♻️</div>
+    <h2>Rehire</h2>
+    <div class="timespan">Boomerang hire</div>
+    <div class="agents-on">
+      <div class="agent-pill">🧠 Journey Coordinator</div>
+      <div class="agent-pill">👋 Orientation Companion</div>
+      <div class="agent-pill">💻 Provisioning Agent</div>
+      <div class="agent-pill">📜 Compliance Agent</div>
+    </div>
+  </div>
+
+  <div class="col-hdr">⚠ Pain points today</div>
+  <div class="col-hdr">⚡ Agent actions</div>
+  <div class="col-hdr">🔌 API calls fired</div>
+  <div class="col-hdr">📊 Success metrics</div>
+  <div class="col-hdr">✦ What good looks like</div>
+
+  <div class="cell">
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Boomerang hire goes through full recruiting + onboarding cycle — prior service ignored</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">EC record conflict — duplicate person ID management is error-prone</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Prior learning completions not recognised — employee redoes mandatory training</div></div>
+    <div class="pain-item"><div class="pain-icon">❌</div><div class="pain-text">Time-to-productivity no better than first hire despite known cultural fit</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#f39c12"></div><span style="color:#f39c12">Journey Coordinator</span></div>
+      <div class="action-text">SmartRecruiters flags "boomerang" on hire. Coordinator retrieves archived EC record, computes which prior onboarding steps are still valid. Builds a compressed journey — skipping what's already done.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#64b5f6"></div><span style="color:#64b5f6">Orientation Companion</span></div>
+      <div class="action-text">"Welcome back" experience — acknowledges gap, highlights what has changed since they left (new policies, org changes, product updates). Not a from-scratch orientation.</div>
+    </div>
+    <div class="action-block">
+      <div class="action-agent"><div class="action-dot" style="background:#4db6ac"></div><span style="color:#4db6ac">Compliance Agent</span></div>
+      <div class="action-text">Identifies only the compliance items that have changed or expired since previous employment. No duplicate form-filling.</div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="api-tag">EC: Rehire API POST</div>
+    <div class="api-tag">EC: PerPerson (archive) GET</div>
+    <div class="api-tag">SR: rehire.flag GET</div>
+    <div class="api-tag">LMS: completion.history GET</div>
+    <div class="api-tag">OB2: delta-checklist POST</div>
+    <div class="api-tag ext">Entra ID: account.reactivate</div>
+    <div class="api-tag event">ISC: RehireEvent publish</div>
+    <br>
+    <div style="font-size:9px;color:#8892b0;margin-top:6px;">EC rehire API is documented. Delta-checklist logic (skip completed steps) is custom Coordinator reasoning built on top of archived EC + LMS data.</div>
+  </div>
+
+  <div class="cell">
+    <div class="metric"><div class="metric-num">−50<span style="font-size:12px">%</span></div><div class="metric-label">Time-to-productivity for rehires vs. first-time hires</div></div>
+    <div class="metric"><div class="metric-num">−40<span style="font-size:12px">%</span></div><div class="metric-label">Onboarding admin effort for boomerang vs. net-new hire</div></div>
+    <div class="metric"><div class="metric-num">0</div><div class="metric-label">Duplicate EC person records created by rehire process</div></div>
+    <div class="metric"><div class="metric-num">&gt;90<span style="font-size:12px">%</span></div><div class="metric-label">Prior mandatory training completions recognised — no re-do</div></div>
+  </div>
+
+  <div class="cell">
+    <div class="wgl">"A returning employee gets a compressed, respectful re-onboarding that says: we know you, here's what changed, here's your access. Not: start from scratch like a stranger."
+      <div class="wgl-sub">This is where SAP's data advantage is most tangible. No competitor has verified tenure + skills + payroll history as a rehire foundation.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="footer">
+  SAP Employee Journey Cloud &nbsp;·&nbsp; Stage Deep Dives &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Confidential — Internal Use Only
+</div>
+
+</body>
+</html>

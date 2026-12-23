@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CXM Strategy 2027 — Consulting Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --subtle: #f1f5f9;
+    --border: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-light: #eff6ff;
+    --accent-mid: #bfdbfe;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --amber: #d97706;
+    --amber-light: #fffbeb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 72px;
+    background: var(--ink);
+    color: #fff;
+    page-break-after: always;
+  }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+  .consultant-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .cover-date {
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: right;
+  }
+
+  .cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 80px 0 40px; }
+
+  .cover-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 span { color: #60a5fa; }
+
+  .cover-desc {
+    font-size: 18px;
+    color: #94a3b8;
+    max-width: 540px;
+    line-height: 1.6;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 48px;
+    border-top: 1px solid #1e293b;
+  }
+
+  .cover-prepared {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .cover-prepared strong { color: #94a3b8; display: block; font-size: 14px; margin-top: 4px; }
+
+  .cover-confidential {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #334155;
+    background: #1e293b;
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 72px 72px;
+  }
+
+  @media print {
+    .page { padding: 48px; }
+    .cover { padding: 48px; }
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .section { margin-bottom: 64px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .section h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .section p {
+    color: #334155;
+    margin-bottom: 14px;
+    max-width: 720px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+  }
+
+  .callout p { margin: 0; color: #1e3a8a; font-size: 15px; }
+
+  /* ── PROBLEM CARDS ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .problem-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .problem-card .icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .problem-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .problem-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ── PHASE BLOCKS ── */
+  .phases { margin-top: 32px; }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 24px;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .phase:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -16px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .phase-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-body {
+    padding-bottom: 40px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  .phase-header h3 { margin: 0; }
+
+  .phase-duration {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--subtle);
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .phase-body p { max-width: none; }
+
+  .deliverables {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .deliverable-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent-mid);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── TIMELINE TABLE ── */
+  .timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .timeline-table th {
+    text-align: left;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .timeline-table th:first-child { border-radius: 8px 0 0 0; }
+  .timeline-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .timeline-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #334155;
+    vertical-align: top;
+  }
+
+  .timeline-table tr:last-child td { border-bottom: none; }
+  .timeline-table tr:nth-child(even) td { background: var(--subtle); }
+
+  .timeline-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  .milestone {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .milestone.green { background: var(--green-light); color: var(--green); }
+  .milestone.amber { background: var(--amber-light); color: var(--amber); }
+  .milestone.blue { background: var(--accent-light); color: var(--accent); }
+
+  /* ── INVESTMENT ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .pricing-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .pricing-card.recommended {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .pricing-card .recommended-badge {
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  .pricing-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .pricing-card .price {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pricing-card .price-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pricing-card ul li {
+    font-size: 13px;
+    color: #334155;
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pricing-card ul li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .payment-schedule {
+    margin-top: 24px;
+    background: var(--subtle);
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+
+  .payment-schedule h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .tranches {
+    display: flex;
+    gap: 0;
+  }
+
+  .tranche {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    position: relative;
+  }
+
+  .tranche:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .tranche .pct {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .tranche .amount {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin: 2px 0;
+  }
+
+  .tranche .when {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── ABOUT ── */
+  .credentials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .credential-card {
+    background: var(--subtle);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .credential-card .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .credential-card .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .credential-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+
+  .credential-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #334155;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .credential-list li:last-child { border-bottom: none; }
+
+  .credential-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── NEXT STEPS ── */
+  .next-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    background: var(--subtle);
+    border-radius: 8px;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-body h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* ── FOOTER ── */
+  .proposal-footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .proposal-footer .footer-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .proposal-footer .footer-contact {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .proposal-footer .footer-right {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── TERMS ── */
+  .terms {
+    background: var(--subtle);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .terms h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .terms ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+
+  .terms ul li {
+    font-size: 12px;
+    color: #475569;
+    display: flex;
+    gap: 6px;
+  }
+
+  .terms ul li::before { content: '·'; color: var(--muted); }
+
+  @media print {
+    .cover { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 13px; }
+    .page { padding: 32px 48px; }
+    .section { margin-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="consultant-name">[Your Name]</div>
+    <div class="cover-date">December 2026<br/>Proposal v1.0</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-label">Consulting Proposal</div>
+    <h1>Building a CXM<br/>Strategy for <span>2027</span></h1>
+    <p class="cover-desc">
+      A structured engagement to design, align, and roadmap your Customer Experience Management function — from ad-hoc initiatives to a coherent, measurable CX strategy ready for execution in 2027.
+    </p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-prepared">
+      Prepared for
+      <strong>[Client Company Name]</strong>
+    </div>
+    <div class="cover-prepared" style="text-align:center">
+      Prepared by
+      <strong>[Your Name], Director-level PM &amp; CXM Advisor</strong>
+    </div>
+    <div class="cover-confidential">Confidential</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     BODY
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-label">Executive Summary</div>
+    <h2>What this engagement delivers</h2>
+    <p>
+      [Client Company] is at an inflection point: CX initiatives exist across the organization, but they operate independently, lack shared metrics, and are not tied to a coherent 2027 strategy. The result is inconsistent customer experiences, duplicated effort, and no clear owner.
+    </p>
+    <p>
+      This engagement delivers a complete, board-ready CXM strategy and 2027 roadmap — grounded in your customers' real journeys, aligned to your business goals, and structured so your team can execute it without external dependency.
+    </p>
+
+    <div class="callout">
+      <p>By the end of this engagement, [Client Company] will have a documented CXM strategy, a prioritized 2027 initiative roadmap, an ownership matrix, and a measurement framework — all built collaboratively with your internal team.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- PROBLEM -->
+  <div class="section">
+    <div class="section-label">The Challenge</div>
+    <h2>What "ad-hoc CX" costs you</h2>
+    <p>
+      Companies at [Client Company]'s stage typically face four compounding CX problems. Left unaddressed through 2027, they erode retention, increase support costs, and slow growth.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">🗺️</div>
+        <h4>No shared customer journey map</h4>
+        <p>Different teams have different mental models of the customer. No single source of truth.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📊</div>
+        <h4>No CX metrics that matter</h4>
+        <p>CSAT, NPS, or CES may exist in silos. No unified KPI framework tied to business outcomes.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🏗️</div>
+        <h4>Unclear ownership</h4>
+        <p>CX lives in customer success, support, marketing, and product — with no one accountable for the whole.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📅</div>
+        <h4>No 2027 roadmap</h4>
+        <p>Initiatives are reactive and budgeted ad-hoc. No prioritized plan to bring to the leadership team.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- APPROACH -->
+  <div class="section">
+    <div class="section-label">Proposed Approach</div>
+    <h2>Four phases, 14 weeks</h2>
+    <p>
+      The engagement is structured in four sequential phases, each building on the last. Every phase ends with a concrete deliverable reviewed and signed off with your leadership team before we move forward.
+    </p>
+
+    <div class="phases">
+
+      <div class="phase">
+        <div class="phase-number">1</div>
+        <div class="phase-body">
+          <div class="phase-header">
+            <h3>Discovery & Current State Audit</h3>
+            <span class="phase-duration">Weeks 1–3</span>
+          </div>
+          <p>
+            Structured interviews with 8–12 stakeholders across customer-facing teams (CS, support, sales, product, marketing). Inventory of all existing CX initiatives, tools, and touchpoints. Synthesis of patterns, gaps, and quick wins.
+          </p>
+          <div class="deliverables">
+            <span class="deliverable-tag">Stakeholder Interview Findings</span>
+            <span class="deliverable-tag">CX Touchpoint Map</span>
+            <span class="deliverable-tag">Current State Report</span>
+            <span class="deliverable-tag">Top 5 CX Gaps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-number">2</div>
+        <div class="phase-body">
+          <div class="phase-header">
+            <h3>CXM Strategy Design</h3>
+            <span class="phase-duration">Weeks 4–7</span>
+          </div>
+          <p>
+            Definition of customer segments and personas relevant to 2027 growth priorities. End-to-end journey mapping for 2–3 priority segments. CXM principles, vision statement, and a KPI framework with leading and lagging indicators.
+          </p>
+          <div class="deliverables">
+            <span class="deliverable-tag">Customer Segments & Personas</span>
+            <span class="deliverable-tag">Journey Maps (2–3 segments)</span>
+            <span class="deliverable-tag">CXM Principles & Vision</span>
+            <span class="deliverable-tag">KPI Framework</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-number">3</div>
+        <div class="phase-body">
+          <div class="phase-header">
+            <h3>2027 Roadmap Build</h3>
+            <span class="phase-duration">Weeks 8–11</span>
+          </div>
+          <p>
+            Facilitated prioritization workshops to identify and score CX initiatives against business impact and feasibility. Output is a quarterly roadmap for 2027 with named owners, success metrics, and estimated budget buckets for each initiative.
+          </p>
+          <div class="deliverables">
+            <span class="deliverable-tag">Prioritized Initiative Backlog</span>
+            <span class="deliverable-tag">Q1–Q4 2027 Roadmap</span>
+            <span class="deliverable-tag">Ownership Matrix (RACI)</span>
+            <span class="deliverable-tag">Budget Guidance per Initiative</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-number">4</div>
+        <div class="phase-body">
+          <div class="phase-header">
+            <h3>Handoff & Enablement</h3>
+            <span class="phase-duration">Weeks 12–14</span>
+          </div>
+          <p>
+            Board/leadership-ready presentation of the full strategy and roadmap. Working sessions with the team that will own CXM execution. Documentation packaged for internal use — no black-box deliverables that only I can interpret.
+          </p>
+          <div class="deliverables">
+            <span class="deliverable-tag">Executive Presentation Deck</span>
+            <span class="deliverable-tag">CXM Playbook (internal)</span>
+            <span class="deliverable-tag">Team Briefing Sessions ×2</span>
+            <span class="deliverable-tag">30-day Post-Handoff Check-in</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="section-label">Timeline</div>
+    <h2>Week-by-week at a glance</h2>
+
+    <table class="timeline-table">
+      <thead>
+        <tr>
+          <th>Weeks</th>
+          <th>Phase</th>
+          <th>Key Activities</th>
+          <th>Milestone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1–3</td>
+          <td>Discovery & Audit</td>
+          <td>Stakeholder interviews, touchpoint inventory, gap synthesis</td>
+          <td><span class="milestone blue">Current State Report</span></td>
+        </tr>
+        <tr>
+          <td>4–7</td>
+          <td>CXM Strategy Design</td>
+          <td>Persona workshops, journey mapping, KPI framework design</td>
+          <td><span class="milestone blue">Strategy Sign-off</span></td>
+        </tr>
+        <tr>
+          <td>8–11</td>
+          <td>Roadmap Build</td>
+          <td>Prioritization workshops, initiative scoring, quarterly planning</td>
+          <td><span class="milestone amber">Roadmap Review</span></td>
+        </tr>
+        <tr>
+          <td>12–14</td>
+          <td>Handoff & Enablement</td>
+          <td>Exec presentation, team briefings, playbook packaging</td>
+          <td><span class="milestone green">Final Delivery</span></td>
+        </tr>
+        <tr>
+          <td>Week 16</td>
+          <td>Post-Handoff Check-in</td>
+          <td>30-day review call to address any implementation questions</td>
+          <td><span class="milestone green">Engagement Close</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:16px; font-size:13px; color: var(--muted);">
+      Assumes a start date in January 2027. Engagement can begin earlier for a December 2026 kick-off at no additional cost.
+    </p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- INVESTMENT -->
+  <div class="section">
+    <div class="section-label">Investment</div>
+    <h2>Engagement options</h2>
+    <p>
+      Two engagement structures are available depending on [Client Company]'s preference for how the relationship is structured.
+    </p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card recommended">
+        <div class="recommended-badge">Recommended</div>
+        <h3>Project-Based</h3>
+        <div class="price">₹5,50,000</div>
+        <div class="price-sub">Fixed fee for the full 14-week engagement</div>
+        <ul>
+          <li>All 4 phases + all deliverables listed above</li>
+          <li>Unlimited async communication throughout</li>
+          <li>Up to 3 live workshops / working sessions</li>
+          <li>Executive presentation ready for board/leadership</li>
+          <li>30-day post-handoff check-in included</li>
+          <li>No scope creep risk — fixed price, fixed output</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Monthly Retainer</h3>
+        <div class="price">₹1,75,000</div>
+        <div class="price-sub">Per month · Minimum 4 months</div>
+        <ul>
+          <li>All 4 phases delivered over the retainer term</li>
+          <li>Flexible scope — can extend into 2027 execution</li>
+          <li>Weekly check-in call included each month</li>
+          <li>Option to continue as ongoing CXM advisor post-delivery</li>
+          <li>Preferred for teams wanting ongoing strategic guidance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="payment-schedule">
+      <h4>Payment Schedule (Project-Based)</h4>
+      <div class="tranches">
+        <div class="tranche">
+          <span class="pct">40%</span>
+          <span class="amount">₹2,20,000</span>
+          <span class="when">On contract signing</span>
+        </div>
+        <div class="tranche">
+          <span class="pct">30%</span>
+          <span class="amount">₹1,65,000</span>
+          <span class="when">Phase 2 sign-off<br/>(Week 7)</span>
+        </div>
+        <div class="tranche">
+          <span class="pct">30%</span>
+          <span class="amount">₹1,65,000</span>
+          <span class="when">Final delivery<br/>(Week 14)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-label">About the Consultant</div>
+    <h2>Why this engagement works</h2>
+    <p>
+      I bring 15+ years of Director-level Product Management experience across Enterprise B2B SaaS and AI/Data products — the exact context in which mid-market CXM strategies succeed or fail.
+    </p>
+
+    <div class="credentials-grid">
+      <div class="credential-card">
+        <span class="num">15+</span>
+        <span class="label">Years in Product &amp; CX leadership</span>
+      </div>
+      <div class="credential-card">
+        <span class="num">B2B</span>
+        <span class="label">SaaS &amp; Enterprise domain depth</span>
+      </div>
+      <div class="credential-card">
+        <span class="num">AI</span>
+        <span class="label">Data product &amp; AI strategy experience</span>
+      </div>
+    </div>
+
+    <ul class="credential-list">
+      <li>Director-level PM who has owned product strategy, PM org structure, and cross-functional roadmaps — the same skills that drive CXM strategy</li>
+      <li>Expertise in people & process: I build systems your team can own and run, not deliverables that require me to stay on retainer</li>
+      <li>Enterprise B2B SaaS background means I understand the multi-stakeholder complexity of your customer relationships</li>
+      <li>AI/Data product fluency to advise on CXM tooling and automation opportunities relevant to 2027</li>
+      <li>[Add: 1–2 specific past outcomes — e.g., "Led CX overhaul that reduced churn by X%" or "Built PM function at [Company] from 2 to 12 PMs"]</li>
+    </ul>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- NEXT STEPS -->
+  <div class="section">
+    <div class="section-label">Next Steps</div>
+    <h2>How we begin</h2>
+
+    <div class="next-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Proposal review call (30 min)</h4>
+          <p>Walk through this proposal together, answer any questions, and align on scope and structure. No commitment required.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Agree on engagement model</h4>
+          <p>Choose project-based or retainer. If adjustments to scope or phasing are needed, we finalize them here.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Sign contract + kickoff</h4>
+          <p>Simple 2-page consulting agreement. First payment on signing. Kickoff call scheduled within the same week.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Begin stakeholder interviews (Week 1)</h4>
+          <p>I'll send a short pre-work doc for your team to complete before the first round of interviews — no heavy lift required from your side.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="terms">
+    <h4>Key Terms</h4>
+    <ul>
+      <li>Proposal valid for 30 days from date above</li>
+      <li>Invoices due within 14 days of issuance</li>
+      <li>Work performed remotely; travel not included</li>
+      <li>Client owns all deliverables on final payment</li>
+      <li>Either party may exit with 2 weeks written notice</li>
+      <li>Completed phases are non-refundable</li>
+      <li>Confidentiality governed by mutual NDA on signing</li>
+      <li>Governed by laws of India; jurisdiction: [Your City]</li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="proposal-footer">
+    <div>
+      <div class="footer-name">[Your Name]</div>
+      <div class="footer-contact">[your@email.com] · [+91 XXXXX XXXXX] · [linkedin.com/in/yourprofile]</div>
+    </div>
+    <div class="footer-right">
+      CXM Strategy 2027 — Consulting Proposal<br/>
+      Prepared December 2026 · Confidential
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

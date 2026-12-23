@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wholistic Menopause Wellness Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --rose: #C9748A;
+    --blush: #F5E6EC;
+    --sage: #7A9E7E;
+    --sage-light: #E8F2E9;
+    --gold: #C9A84C;
+    --gold-light: #FDF5E0;
+    --lavender: #8B7BAB;
+    --lavender-light: #EDE9F5;
+    --teal: #5B9EA0;
+    --teal-light: #E5F3F4;
+    --charcoal: #3A3A3A;
+    --warm-white: #FEFAF8;
+    --border: #E8DDD5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #C9748A 0%, #8B7BAB 50%, #5B9EA0 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 30px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='2' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero .subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero .badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 0.82em;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 40px 0 30px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7em;
+    margin-bottom: 6px;
+  }
+  .section-lead {
+    color: #777;
+    font-size: 0.95em;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+  .card {
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .card-rose    { background: var(--blush);       border-color: #E8C0CC; }
+  .card-sage    { background: var(--sage-light);   border-color: #B8D9BB; }
+  .card-gold    { background: var(--gold-light);   border-color: #E8D09A; }
+  .card-lavender{ background: var(--lavender-light);border-color: #C9C0E0; }
+  .card-teal    { background: var(--teal-light);   border-color: #A0CDD0; }
+
+  .card-icon { font-size: 1.8em; margin-bottom: 8px; }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+  }
+  .card p, .card li { font-size: 0.92em; }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* ── TAG CHIPS ── */
+  .tag {
+    display: inline-block;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+  .tag-why    { background: #FFF3CD; color: #856404; }
+  .tag-do     { background: #D4EDDA; color: #155724; }
+  .tag-dont   { background: #F8D7DA; color: #721C24; }
+  .tag-alt    { background: #D1ECF1; color: #0C5460; }
+  .tag-ayur   { background: #E8D5F5; color: #5A1E8C; }
+
+  /* ── MEAL PLAN TABLE ── */
+  .meal-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .meal-table th {
+    background: var(--rose);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .meal-table td { padding: 10px 14px; border-bottom: 1px solid #EEE; vertical-align: top; }
+  .meal-table tr:nth-child(even) td { background: #FAFAFA; }
+  .meal-table tr:hover td { background: var(--blush); }
+
+  .meal-time {
+    font-weight: 700;
+    color: var(--rose);
+    white-space: nowrap;
+    font-size: 0.88em;
+  }
+  .meal-name { font-weight: 600; }
+  .meal-why  { font-size: 0.82em; color: #888; margin-top: 3px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), var(--lavender), var(--teal));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-dot {
+    position: absolute;
+    left: -32px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--rose);
+  }
+  .timeline-time {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--rose);
+    letter-spacing: 0.5px;
+  }
+  .timeline-title { font-weight: 700; margin-bottom: 4px; }
+  .timeline-desc  { font-size: 0.9em; color: #666; }
+
+  /* ── DO / DON'T ── */
+  .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dos   { border-left: 4px solid var(--sage); padding-left: 16px; }
+  .donts { border-left: 4px solid var(--rose); padding-left: 16px; }
+  .dos h3   { color: var(--sage); font-family: 'Playfair Display', serif; margin-bottom: 12px; }
+  .donts h3 { color: var(--rose); font-family: 'Playfair Display', serif; margin-bottom: 12px; }
+  .dos ul, .donts ul { padding-left: 18px; }
+  .dos ul li, .donts ul li { margin-bottom: 8px; font-size: 0.92em; }
+  .dos ul li strong, .donts ul li strong { display: block; font-size: 0.88em; color: #888; font-weight: 400; }
+
+  /* ── FOOD TABLE ── */
+  .food-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .food-table th {
+    background: var(--sage);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .food-table td { padding: 10px 14px; border-bottom: 1px solid #EEE; vertical-align: top; }
+  .food-table tr:nth-child(even) td { background: #F9FCF9; }
+  .food-table tr:hover td { background: var(--sage-light); }
+
+  /* ── EXERCISE CARDS ── */
+  .exercise-card {
+    display: flex; gap: 16px;
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .exercise-icon {
+    font-size: 2.2em;
+    min-width: 48px;
+    text-align: center;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .exercise-body h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 4px;
+  }
+  .exercise-body p { font-size: 0.9em; color: #666; margin-bottom: 6px; }
+  .exercise-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .exercise-pill {
+    background: var(--lavender-light);
+    color: var(--lavender);
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 0.78em;
+    font-weight: 700;
+  }
+
+  /* ── AYURVEDA ── */
+  .ayur-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .ayur-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border-top: 4px solid var(--lavender);
+    box-shadow: 0 2px 10px rgba(139,123,171,0.1);
+  }
+  .ayur-card h4 { font-family: 'Playfair Display', serif; color: var(--lavender); margin-bottom: 6px; }
+  .ayur-card p { font-size: 0.88em; color: #666; }
+
+  /* ── TRACKER ── */
+  .tracker-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+  .tracker-table th {
+    background: var(--lavender);
+    color: white;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .tracker-table th:first-child { text-align: left; }
+  .tracker-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #EEE;
+    text-align: center;
+  }
+  .tracker-table td:first-child { text-align: left; font-size: 0.85em; }
+  .check-box {
+    display: inline-block;
+    width: 22px; height: 22px;
+    border: 2px solid #CCC;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* ── AFFIRMATION ── */
+  .affirmation-box {
+    background: linear-gradient(135deg, var(--blush), var(--lavender-light));
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #E0D0E8;
+    margin: 30px 0;
+  }
+  .affirmation-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3em;
+    font-style: italic;
+    color: var(--lavender);
+    line-height: 1.6;
+  }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.92em;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-info    { background: var(--teal-light);    border-left: 4px solid var(--teal); }
+  .alert-warning { background: var(--gold-light);    border-left: 4px solid var(--gold); }
+  .alert-spirit  { background: var(--lavender-light);border-left: 4px solid var(--lavender); }
+
+  /* ── WEEK MENU ── */
+  .week-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .week-tab {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-size: 0.88em;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .week-tab.active, .week-tab:hover {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.88em;
+  }
+  .footer strong { color: var(--rose); }
+
+  /* ── NAV ── */
+  .nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+  }
+  .nav a {
+    text-decoration: none;
+    color: #777;
+    padding: 14px 14px;
+    font-size: 0.82em;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--rose); border-bottom-color: var(--rose); }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav { display: none; }
+    .hero { background: #C9748A !important; -webkit-print-color-adjust: exact; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8em; }
+    .dos-donts { grid-template-columns: 1fr; }
+    .meal-table { font-size: 0.82em; }
+  }
+
+  .highlight-pill {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.78em;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .seed-cycle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .seed-phase { background: white; border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+  .seed-phase h4 { font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+  .seed-phase.phase1 { border-top: 4px solid var(--rose); }
+  .seed-phase.phase2 { border-top: 4px solid var(--gold); }
+
+  h2.color-rose     { color: var(--rose); }
+  h2.color-sage     { color: var(--sage); }
+  h2.color-gold     { color: var(--gold); }
+  h2.color-lavender { color: var(--lavender); }
+  h2.color-teal     { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<div class="hero">
+  <h1>🌸 Wholistic Menopause Wellness Plan</h1>
+  <p class="subtitle">A Complete Lifestyle Guide for the Radiant 50-Year-Old Woman</p>
+  <div class="badges">
+    <span class="badge">🌿 Ayurveda</span>
+    <span class="badge">🌱 Naturopathy</span>
+    <span class="badge">🧘 Yoga &amp; Movement</span>
+    <span class="badge">🌊 Tai Chi</span>
+    <span class="badge">✋ EFT Tapping</span>
+    <span class="badge">🧠 Mind-Body</span>
+    <span class="badge">💜 Spirituality</span>
+  </div>
+</div>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#daily">Daily Rhythm</a>
+    <a href="#nutrition">Nutrition</a>
+    <a href="#weekly-menu">Weekly Menu</a>
+    <a href="#movement">Movement</a>
+    <a href="#ayurveda">Ayurveda</a>
+    <a href="#mental">Mind &amp; Spirit</a>
+    <a href="#dos-donts">Do's &amp; Don'ts</a>
+    <a href="#supplements">Supplements</a>
+    <a href="#tracker">Tracker</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════ PHILOSOPHY ══════════════════════ -->
+<section class="section" id="philosophy">
+  <h2 class="section-title color-rose">🌸 The Philosophy — You Are Not "Breaking Down"</h2>
+  <p class="section-lead">Menopause is not an illness. It is an initiation.</p>
+  <div class="card-grid cols-3">
+    <div class="card card-rose">
+      <div class="card-icon">🌺</div>
+      <h3>What Is Happening</h3>
+      <p>Estrogen &amp; progesterone decline triggers a cascade: hot flushes, mood shifts, weight changes, sleep disruption, joint pain, brain fog. These are <em>signals</em>, not failures — your body is reorganising itself.</p>
+    </div>
+    <div class="card card-lavender">
+      <div class="card-icon">🔮</div>
+      <h3>The Ayurvedic View</h3>
+      <p>In Ayurveda, menopause is a shift from <em>Pitta</em> to <em>Vata</em> phase of life. The focus is on calming Vata (warmth, oiliness, grounding) and clearing Pitta heat (cooling foods, breath, calm environments).</p>
+    </div>
+    <div class="card card-sage">
+      <div class="card-icon">🌱</div>
+      <h3>The Holistic Promise</h3>
+      <p>When you nourish the nervous system, balance hormones naturally, move with intention, and cultivate inner stillness, symptoms reduce by up to <strong>50–70%</strong> — documented in naturopathic &amp; integrative research.</p>
+    </div>
+  </div>
+
+  <div class="affirmation-box" style="margin-top:24px;">
+    <p>"My body is wise. Every change is a doorway. I move through this season with grace, strength, and deep self-love."</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ DAILY RHYTHM ══════════════════════ -->
+<section class="section" id="daily">
+  <h2 class="section-title color-gold">☀️ The Sacred Daily Rhythm</h2>
+  <p class="section-lead">Structure is medicine. A consistent daily rhythm regulates cortisol, improves sleep, and reduces hot flushes.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px; color:var(--gold);">🌅 Morning Flow</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--gold); box-shadow: 0 0 0 2px var(--gold);"></div>
+          <div class="timeline-time">5:30 – 6:00 AM</div>
+          <div class="timeline-title">Brahma Muhurta Rise (optional)</div>
+          <div class="timeline-desc">Wake before sunrise — the vata-soothing golden hour. Sit in silence 2–5 min before reaching for your phone.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--rose); box-shadow: 0 0 0 2px var(--rose);"></div>
+          <div class="timeline-time">6:00 – 6:15 AM</div>
+          <div class="timeline-title">Morning Ritual</div>
+          <div class="timeline-desc">🪥 Oil pulling (coconut oil, 5 min) → tongue scraping → warm water with lemon + pinch of pink Himalayan salt. Rehydrates, stimulates digestion, alkalises.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--lavender); box-shadow: 0 0 0 2px var(--lavender);"></div>
+          <div class="timeline-time">6:15 – 6:45 AM</div>
+          <div class="timeline-title">Breathwork + EFT Tapping</div>
+          <div class="timeline-desc">5 min 4-7-8 breathing → 10 min EFT morning rounds (see Movement section) → 3 min gratitude journaling.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--teal); box-shadow: 0 0 0 2px var(--teal);"></div>
+          <div class="timeline-time">6:45 – 7:30 AM</div>
+          <div class="timeline-title">Yoga / Movement</div>
+          <div class="timeline-desc">45 min gentle yoga (with teacher) OR Tai Chi flow. Focus: hip openers, spinal extension, weight-bearing poses for bones.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sage); box-shadow: 0 0 0 2px var(--sage);"></div>
+          <div class="timeline-time">7:30 – 8:00 AM</div>
+          <div class="timeline-title">Abhyanga (Self-Massage)</div>
+          <div class="timeline-desc">Warm sesame oil self-massage 5–10 min before shower. Grounds Vata, reduces anxiety, nourishes skin, boosts lymph flow.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--gold); box-shadow: 0 0 0 2px var(--gold);"></div>
+          <div class="timeline-time">8:00 – 8:30 AM</div>
+          <div class="timeline-title">Breakfast</div>
+          <div class="timeline-desc">Warm, nourishing, protein-rich. See Nutrition section for ideas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px; color:var(--lavender);">🌙 Afternoon & Evening Flow</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--rose); box-shadow: 0 0 0 2px var(--rose);"></div>
+          <div class="timeline-time">12:30 – 1:00 PM</div>
+          <div class="timeline-title">Largest Meal of the Day</div>
+          <div class="timeline-desc">Ayurvedic wisdom: digestive fire (Agni) is strongest at noon. Eat your biggest, most nutrient-dense meal now — cooked warm foods, good fats, protein, complex carbs.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--teal); box-shadow: 0 0 0 2px var(--teal);"></div>
+          <div class="timeline-time">3:00 – 3:30 PM</div>
+          <div class="timeline-title">Afternoon Walk + Sun</div>
+          <div class="timeline-desc">20–30 min brisk walk (bare feet on grass if possible). Vitamin D synthesis, cortisol regulation, bone health.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sage); box-shadow: 0 0 0 2px var(--sage);"></div>
+          <div class="timeline-time">4:00 PM</div>
+          <div class="timeline-title">Adaptogen Tea Break</div>
+          <div class="timeline-desc">Ashwagandha latte OR Shatavari golden milk. Supports adrenals, balances hormones.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--lavender); box-shadow: 0 0 0 2px var(--lavender);"></div>
+          <div class="timeline-time">6:30 – 7:00 PM</div>
+          <div class="timeline-title">Light Dinner</div>
+          <div class="timeline-desc">Small, easy-to-digest. Finish eating by 7 PM. Intermittent fasting window (12–16 hrs) supports metabolic health &amp; weight management.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--gold); box-shadow: 0 0 0 2px var(--gold);"></div>
+          <div class="timeline-time">8:00 – 9:00 PM</div>
+          <div class="timeline-title">Wind-Down Ritual</div>
+          <div class="timeline-desc">No screens. Warm bath with Epsom salts + lavender oil. Light reading or journaling. Apply warm sesame oil to feet (Padabhyanga).</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--rose); box-shadow: 0 0 0 2px var(--rose);"></div>
+          <div class="timeline-time">9:30 – 10:00 PM</div>
+          <div class="timeline-title">Sleep</div>
+          <div class="timeline-desc">Consistent bedtime is non-negotiable. Melatonin production peaks between 10–2 AM. Room temp: 18–20°C. Total dark, no phone after 9 PM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ NUTRITION ══════════════════════ -->
+<section class="section" id="nutrition">
+  <h2 class="section-title color-sage">🥗 The Nourishment Blueprint</h2>
+  <p class="section-lead">Food is information for your hormones. Every bite either supports or disrupts the delicate dance of estrogen, cortisol, insulin, and serotonin.</p>
+
+  <div class="alert alert-info">
+    <span>💡</span>
+    <span><strong>Golden Rule:</strong> Eat WARM, COOKED, OILY foods primarily. Cold, raw, dry foods aggravate Vata (menopause phase). Think soups, stews, sautéed veggies, warm grains — not salads and smoothies.</span>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; margin: 20px 0 12px; color:var(--sage);">Power Foods — Why They Matter &amp; What to Replace Them With</h3>
+
+  <table class="food-table">
+    <tr>
+      <th>Food / Ingredient</th>
+      <th>Why It's Essential in Menopause</th>
+      <th>Quantity / Frequency</th>
+      <th>If You Can't Have It</th>
+    </tr>
+    <tr>
+      <td><strong>🌱 Ground Flaxseed</strong></td>
+      <td>Richest source of <em>lignans</em> — plant estrogens that gently modulate estrogen. Reduces hot flushes 50%, supports bowel motility, Omega-3 for brain &amp; joints.</td>
+      <td>2 tbsp daily, freshly ground</td>
+      <td>Sesame seeds (tahini), sunflower seeds, pumpkin seeds</td>
+    </tr>
+    <tr>
+      <td><strong>🫘 Fermented Soy (Miso, Tempeh, Tofu)</strong></td>
+      <td>Isoflavones (genistein, daidzein) are phytoestrogens. Fermented form improves absorption, reduces digestive disruption. Lowers LDL, reduces bone loss.</td>
+      <td>3–4x per week</td>
+      <td>Red clover tea, chickpeas, lentils (all contain isoflavones)</td>
+    </tr>
+    <tr>
+      <td><strong>🐟 Fatty Fish (Salmon, Mackerel, Sardines)</strong></td>
+      <td>Omega-3 DHA/EPA reduce inflammation, ease joint pain, improve mood (serotonin precursor), reduce cardiovascular risk (which rises post-menopause).</td>
+      <td>3x per week</td>
+      <td>Chia seeds + algae oil supplement, walnuts</td>
+    </tr>
+    <tr>
+      <td><strong>🥬 Dark Leafy Greens (Spinach, Kale, Methi)</strong></td>
+      <td>Calcium, Vitamin K2 (bone matrix protein), Magnesium (sleep + mood), folate. Post-menopause bone loss accelerates 1–3% per year — greens are your armour.</td>
+      <td>2 cups cooked daily</td>
+      <td>Broccoli, bok choy, amaranth leaves, drumstick leaves (moringa)</td>
+    </tr>
+    <tr>
+      <td><strong>🌰 Pumpkin &amp; Sesame Seeds</strong></td>
+      <td>Zinc (supports thyroid &amp; immunity), Magnesium (reduces night sweats), Healthy fats for estrogen production in adrenal glands after ovaries retire.</td>
+      <td>1–2 tbsp daily</td>
+      <td>Almonds, Brazil nuts (1 per day for selenium)</td>
+    </tr>
+    <tr>
+      <td><strong>🍯 Ghee (Clarified Butter)</strong></td>
+      <td>Ayurvedic superfood for Vata. Lubricates joints, improves brain function, is a carrier for fat-soluble vitamins (A, D, E, K), soothes vaginal dryness when eaten.</td>
+      <td>1 tsp with every cooked meal</td>
+      <td>Coconut oil, olive oil</td>
+    </tr>
+    <tr>
+      <td><strong>🫛 Lentils &amp; Legumes</strong></td>
+      <td>Plant protein essential to maintain muscle mass (which declines post-menopause). Fiber stabilises blood sugar — a major driver of mood swings &amp; weight gain.</td>
+      <td>1 cup cooked daily</td>
+      <td>Quinoa, amaranth, hemp seeds</td>
+    </tr>
+    <tr>
+      <td><strong>🫚 Turmeric (with Black Pepper)</strong></td>
+      <td>Curcumin is the most studied anti-inflammatory compound. Reduces joint pain, improves mood (increases serotonin/dopamine), protects heart &amp; brain.</td>
+      <td>1 tsp cooked daily</td>
+      <td>Ginger, rosemary, boswellia</td>
+    </tr>
+    <tr>
+      <td><strong>🍇 Berries (Blueberry, Pomegranate, Amla)</strong></td>
+      <td>Anthocyanins support brain health &amp; memory. Pomegranate contains estrone (a mild estrogen). Amla is highest natural Vitamin C → adrenal support → hormone production.</td>
+      <td>1 cup daily</td>
+      <td>Cherries, red grapes, beetroot</td>
+    </tr>
+    <tr>
+      <td><strong>🧅 Fermented Foods (Yoghurt, Kimchi, Kanji)</strong></td>
+      <td>Gut microbiome produces &amp; processes estrogen via "estrobolome." 70% of serotonin (mood hormone) lives in the gut. Healthy gut = better mood, less bloating, more energy.</td>
+      <td>1–2 servings daily</td>
+      <td>Kefir, apple cider vinegar (1 tsp in water), fermented rice water</td>
+    </tr>
+    <tr>
+      <td><strong>🥚 Eggs (especially the yolk)</strong></td>
+      <td>Complete protein, Vitamin D, B12, choline (brain health), cholesterol (yes!) — the raw material for ALL sex hormones including estrogen &amp; progesterone.</td>
+      <td>1–2 daily</td>
+      <td>Paneer (cottage cheese), hemp seeds</td>
+    </tr>
+    <tr>
+      <td><strong>🌿 Ashwagandha (in food/drink)</strong></td>
+      <td>Adaptogen: reduces cortisol 28% (clinical), improves thyroid function, reduces anxiety and hot flushes, improves sleep quality, supports libido.</td>
+      <td>500mg powder/capsule daily</td>
+      <td>Shatavari, Maca root, Rhodiola</td>
+    </tr>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif; margin: 24px 0 12px; color:var(--gold);">🌱 Seed Cycling — Hormone-Balancing Monthly Ritual</h3>
+  <p style="font-size:0.9em; color:#666; margin-bottom:14px;">Even in perimenopause/menopause, seed cycling supports adrenal hormone production &amp; reduces symptoms. Use moon phases to guide you.</p>
+  <div class="seed-cycle-grid">
+    <div class="seed-phase phase1">
+      <h4>🌑 New Moon → Full Moon (Days 1–14)</h4>
+      <p style="font-size:0.88em; color:#666; margin-bottom:8px;"><strong>Flaxseeds + Pumpkin Seeds</strong> — 1 tbsp each daily</p>
+      <p style="font-size:0.85em; color:#888;">Lignans &amp; zinc support estrogen production. Grind fresh, add to smoothie, oatmeal, or salad.</p>
+    </div>
+    <div class="seed-phase phase2">
+      <h4>🌕 Full Moon → New Moon (Days 15–28)</h4>
+      <p style="font-size:0.88em; color:#666; margin-bottom:8px;"><strong>Sesame Seeds + Sunflower Seeds</strong> — 1 tbsp each daily</p>
+      <p style="font-size:0.85em; color:#888;">Sesamin &amp; Vitamin E support progesterone. Reduces PMS-type symptoms in perimenopause.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ WEEKLY MENU ══════════════════════ -->
+<section class="section" id="weekly-menu">
+  <h2 class="section-title color-rose">🗓️ 7-Day Sample Meal Plan</h2>
+  <p class="section-lead">Warm, nourishing, easy to prepare at home. Rotate for variety — the guiding principles remain constant.</p>
+
+  <div class="alert alert-warning">
+    <span>⚡</span>
+    <span><strong>Key Principles:</strong> Eat within a 10–12 hour window (e.g., 8 AM – 7 PM). Never skip breakfast (cortisol regulation). Dinner = lightest meal. Avoid eating after sunset when possible.</span>
+  </div>
+
+  <table class="meal-table">
+    <tr>
+      <th>Day</th>
+      <th>On Waking (Pre-Breakfast)</th>
+      <th>Breakfast (8:00 AM)</th>
+      <th>Lunch (12:30 PM)</th>
+      <th>Snack (4 PM)</th>
+      <th>Dinner (6:30 PM)</th>
+    </tr>
+    <tr>
+      <td class="meal-time">Monday</td>
+      <td>Warm lemon water + 1 date + soaked almonds (5)</td>
+      <td>
+        <div class="meal-name">Ragi porridge with flaxseed + berries</div>
+        <div class="meal-why">Ragi = highest calcium grain, Flax = phytoestrogen</div>
+      </td>
+      <td>
+        <div class="meal-name">Moong dal khichdi with ghee + sautéed methi</div>
+        <div class="meal-why">Easily digestible, grounding, complete protein</div>
+      </td>
+      <td>Ashwagandha golden milk + 2 walnuts</td>
+      <td>
+        <div class="meal-name">Vegetable soup (pumpkin/spinach) + 1 slice sourdough</div>
+        <div class="meal-why">Light, warm, easy to digest at night</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Tuesday</td>
+      <td>Warm lemon water + 1 tsp amla powder in water</td>
+      <td>
+        <div class="meal-name">2 eggs scrambled with sautéed spinach + ghee + turmeric</div>
+        <div class="meal-why">Complete protein + Vit D, anti-inflammatory start</div>
+      </td>
+      <td>
+        <div class="meal-name">Quinoa salad (warm) with roasted chickpeas + tahini</div>
+        <div class="meal-why">Phytoestrogens, protein, all essential amino acids</div>
+      </td>
+      <td>Pomegranate + pumpkin seeds</td>
+      <td>
+        <div class="meal-name">Miso soup with tofu + steamed broccoli + brown rice</div>
+        <div class="meal-why">Isoflavones for hot flush reduction</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Wednesday</td>
+      <td>Triphala in warm water (bedside — take on waking)</td>
+      <td>
+        <div class="meal-name">Overnight oats with chia seeds, flax, cinnamon + stewed apple</div>
+        <div class="meal-why">Prebiotic fiber, Omega-3, blood sugar stabiliser</div>
+      </td>
+      <td>
+        <div class="meal-name">Salmon with roasted sweet potato + sautéed kale</div>
+        <div class="meal-why">Omega-3 + Vit D + Vit K2 (bone trinity)</div>
+      </td>
+      <td>Shatavari latte with oat milk + 2 dates</td>
+      <td>
+        <div class="meal-name">Vegetable dalia (broken wheat) with coriander chutney</div>
+        <div class="meal-why">Light, warm, complex carb for serotonin at night</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Thursday</td>
+      <td>Warm water with 1 tsp apple cider vinegar + honey</td>
+      <td>
+        <div class="meal-name">Moong dal chilla (pancakes) with coconut chutney</div>
+        <div class="meal-why">High protein, lecithin in mung bean supports liver/hormones</div>
+      </td>
+      <td>
+        <div class="meal-name">Rajma (kidney beans) with brown rice + raita</div>
+        <div class="meal-why">Probiotic (raita) + phytoestrogens + fiber</div>
+      </td>
+      <td>Trail mix: almonds, sesame snap, dried amla</td>
+      <td>
+        <div class="meal-name">Palak paneer (small portion) + 1 roti</div>
+        <div class="meal-why">Calcium-rich, protein, warming</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Friday</td>
+      <td>Warm lemon water + soaked chia seeds (1 tbsp)</td>
+      <td>
+        <div class="meal-name">Banana-flaxseed smoothie (warm coconut milk base)</div>
+        <div class="meal-why">Potassium (reduces bloating) + phytoestrogens</div>
+      </td>
+      <td>
+        <div class="meal-name">Sardines on sourdough + avocado + kimchi</div>
+        <div class="meal-why">Omega-3 + Vit D + gut probiotic + healthy fat</div>
+      </td>
+      <td>Dark chocolate (70%+) + Brazil nuts (2)</td>
+      <td>
+        <div class="meal-name">Turmeric lentil soup + gluten-free bread</div>
+        <div class="meal-why">Anti-inflammatory, grounding, easy digestion</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Saturday</td>
+      <td>Copper vessel water (stored overnight) + dry figs (2)</td>
+      <td>
+        <div class="meal-name">Poha with flaxseed, peanuts, fresh coriander + nimbu</div>
+        <div class="meal-why">Iron-fortified, light, easy, complete protein with peanuts</div>
+      </td>
+      <td>
+        <div class="meal-name">Tempeh stir-fry with mixed vegetables + sesame oil</div>
+        <div class="meal-why">Highest fermented isoflavone food available</div>
+      </td>
+      <td>Herbal tea (red clover / raspberry leaf) + soaked walnuts</td>
+      <td>
+        <div class="meal-name">Khichdi with beetroot raita</div>
+        <div class="meal-why">Liver-supportive (beet), probiotic, comfort food for Vata</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="meal-time">Sunday</td>
+      <td>Warm rose water + cardamom (Vata pacifying)</td>
+      <td>
+        <div class="meal-name">Sesame-flaxseed ladoo (2) + masala chai with oat milk</div>
+        <div class="meal-why">Seed cycling + warming spices balance hormones</div>
+      </td>
+      <td>
+        <div class="meal-name">Special: Fish curry + red rice + papad + mor (buttermilk)</div>
+        <div class="meal-why">Traditional wholefood meal — celebration nutrition</div>
+      </td>
+      <td>Fresh coconut water + handful of seeds</td>
+      <td>
+        <div class="meal-name">Light: Vegetable upma or idli with sambar</div>
+        <div class="meal-why">Fermented (probiotic), easy, traditional, restorative</div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="alert alert-info" style="margin-top:16px;">
+    <span>💧</span>
+    <span><strong>Hydration:</strong> 2.5–3 litres of warm/room temperature water daily. Add: cucumber + mint, rose petals, fenugreek seeds (overnight soak), or tulsi leaves. Avoid cold water — it extinguishes Agni (digestive fire).</span>
+  </div>
+</section>
+
+<!-- ══════════════════════ MOVEMENT ══════════════════════ -->
+<section class="section" id="movement">
+  <h2 class="section-title color-teal">🌊 Movement as Medicine</h2>
+  <p class="section-lead">In menopause, the goal shifts from burning calories to building bones, calming the nervous system, and maintaining muscle. Quality over quantity.</p>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">🧘‍♀️</div>
+    <div class="exercise-body">
+      <h3>Yoga — Your Daily Anchor</h3>
+      <p>Focus on weight-bearing poses for bone density, hip openers for pelvic health, inversions for hormonal regulation, and restorative poses for the nervous system.</p>
+      <p><strong>Must-do poses:</strong> Warrior II, Trikonasana (Triangle), Setu Bandhasana (Bridge), Viparita Karani (Legs up the wall — 10 min before bed), Balasana (Child's pose), Bhujangasana (Cobra).</p>
+      <p><strong>Avoid:</strong> Intense hot yoga (can worsen hot flushes), extreme backbends, headstands if BP is an issue.</p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">45 min / daily</span>
+        <span class="exercise-pill">🦴 Bone density</span>
+        <span class="exercise-pill">💆 Nervous system</span>
+        <span class="exercise-pill">🌸 Hormonal support</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">🌊</div>
+    <div class="exercise-body">
+      <h3>Tai Chi — The Moving Meditation</h3>
+      <p>Ancient Chinese practice of slow, flowing movements. Clinically proven to reduce hot flushes by 38%, improve balance (reduces fall risk), lower cortisol, improve sleep quality, and reduce depression in menopausal women (Journal of Climacteric, 2022).</p>
+      <p><strong>How to start at home:</strong> YouTube: "Dr. Paul Lam Tai Chi for Beginners" (free, 10-episode series). Practice 20–30 min 4x weekly. The "Five Elements Form" is specifically gentle for women in midlife.</p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">20–30 min / 4x week</span>
+        <span class="exercise-pill">⚖️ Balance</span>
+        <span class="exercise-pill">🧘 Cortisol reduction</span>
+        <span class="exercise-pill">😴 Sleep quality</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">✋</div>
+    <div class="exercise-body">
+      <h3>EFT Tapping — Emotional Freedom Technique</h3>
+      <p>Tapping acupressure points while voicing emotional statements. Reduces cortisol 43% (Church et al., RCT). Clinically effective for anxiety, PTSD, hot flushes, cravings, and emotional eating — all major menopause concerns.</p>
+      <p><strong>Morning Round (5–10 min):</strong><br>
+        Start with: "Even though I feel anxious/hot/tired, I deeply and completely love and accept myself."<br>
+        Tapping sequence: Karate chop → Eyebrow → Side of eye → Under eye → Under nose → Chin → Collarbone → Under arm → Top of head.<br>
+        Repeat 3–5 rounds.
+      </p>
+      <p><strong>Resources:</strong> Brad Yates (YouTube — hundreds of free sessions), The Tapping Solution app, Nick Ortner's "Tapping for Menopause" script.</p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">10–15 min / daily</span>
+        <span class="exercise-pill">🧠 Anxiety relief</span>
+        <span class="exercise-pill">🌡️ Hot flush reduction</span>
+        <span class="exercise-pill">😤 Emotional release</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">🚶‍♀️</div>
+    <div class="exercise-body">
+      <h3>Walking — The Underrated Miracle</h3>
+      <p>30 min brisk walking reduces menopause symptom severity by 23% (meta-analysis). Boosts serotonin, reduces insulin resistance (key driver of belly weight gain), builds bone density, improves sleep.</p>
+      <p><strong>Upgrade your walk:</strong> Walk barefoot on grass (earthing/grounding — reduces inflammation markers). Walk in nature — forest bathing (Shinrin-yoku) lowers cortisol 12% in 20 min. Aim for morning sun on your skin for Vit D.</p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">30 min / daily</span>
+        <span class="exercise-pill">🦴 Bone health</span>
+        <span class="exercise-pill">🌿 Earthing</span>
+        <span class="exercise-pill">🧬 Metabolism</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">🏋️‍♀️</div>
+    <div class="exercise-body">
+      <h3>Resistance Training — The Bone Protector</h3>
+      <p>Non-negotiable after 50. Estrogen was your bone's best friend — now resistance training takes over. Even 2x weekly reduces osteoporosis risk by 40%, maintains muscle mass, boosts metabolism, reduces belly fat.</p>
+      <p><strong>Home options (no gym):</strong> Bodyweight squats, wall push-ups, resistance band exercises, stair climbing. YouTube: "Pahla B Fitness for Menopause" (specifically designed for this stage).</p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">20–30 min / 2–3x week</span>
+        <span class="exercise-pill">🦴 Osteoporosis prevention</span>
+        <span class="exercise-pill">💪 Muscle mass</span>
+        <span class="exercise-pill">🔥 Metabolism</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-icon">🌬️</div>
+    <div class="exercise-body">
+      <h3>Pranayama (Breathing Practices)</h3>
+      <p>Your fastest tool for immediate hot flush relief. The 4-7-8 breath activates the parasympathetic nervous system within seconds. Nadi Shodhana (alternate nostril) balances hormones over time. Sheetali (cooling breath) is specifically for hot flushes.</p>
+      <p><strong>Daily practice:</strong><br>
+        • <strong>Morning:</strong> Nadi Shodhana 5 min → Bhramari (humming bee) 3 min<br>
+        • <strong>During hot flush:</strong> Sheetali breath immediately (curl tongue, inhale through mouth)<br>
+        • <strong>Before sleep:</strong> 4-7-8 breathing (4 counts in, hold 7, out 8) — 4 rounds
+      </p>
+      <div class="exercise-meta">
+        <span class="exercise-pill">10 min / daily</span>
+        <span class="exercise-pill">🌡️ Hot flush SOS</span>
+        <span class="exercise-pill">😴 Sleep induction</span>
+        <span class="exercise-pill">🧘 Hormone balance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ AYURVEDA ══════════════════════ -->
+<section class="section" id="ayurveda">
+  <h2 class="section-title color-lavender">🌿 Ayurveda &amp; Naturopathy Toolkit</h2>
+  <p class="section-lead">These are your ancient pharmacy — gentle, effective, and free from synthetic hormone side effects.</p>
+
+  <div class="ayur-grid">
+    <div class="ayur-card">
+      <h4>🌿 Ashwagandha</h4>
+      <p><strong>What:</strong> Adaptogenic root<br>
+      <strong>Why:</strong> Reduces cortisol, supports thyroid, reduces anxiety &amp; fatigue, improves libido<br>
+      <strong>How:</strong> 500mg capsule at night OR 1 tsp powder in warm milk with cardamom<br>
+      <strong>When:</strong> Daily, before bed</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🌸 Shatavari</h4>
+      <p><strong>What:</strong> Female tonic herb<br>
+      <strong>Why:</strong> Phytoestrogens reduce hot flushes &amp; vaginal dryness, calms Pitta, supports emotional stability<br>
+      <strong>How:</strong> 1 tsp powder in warm oat milk with honey<br>
+      <strong>When:</strong> Morning or afternoon</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🫙 Triphala</h4>
+      <p><strong>What:</strong> 3-fruit blend (Amalaki, Bibhitaki, Haritaki)<br>
+      <strong>Why:</strong> Cleanses gut, supports liver (key for estrogen metabolism), reduces inflammation, anti-ageing<br>
+      <strong>How:</strong> 1 tsp in warm water at bedtime<br>
+      <strong>When:</strong> Nightly — take 1 hour before sleep</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🌙 Brahmi</h4>
+      <p><strong>What:</strong> Brain tonic herb<br>
+      <strong>Why:</strong> Reduces brain fog, improves memory &amp; focus, calms anxiety, supports quality sleep<br>
+      <strong>How:</strong> 300mg capsule OR 10 drops tincture in water<br>
+      <strong>When:</strong> Morning, with breakfast</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🌺 Red Clover Tea</h4>
+      <p><strong>What:</strong> Herbal infusion<br>
+      <strong>Why:</strong> Highest natural source of isoflavones — clinical trials show 44% reduction in hot flush frequency<br>
+      <strong>How:</strong> 1–2 cups daily of dried red clover tea<br>
+      <strong>When:</strong> Afternoon / evening</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🌿 Black Cohosh</h4>
+      <p><strong>What:</strong> Western herbal medicine<br>
+      <strong>Why:</strong> Most-studied herb for menopause — reduces hot flushes, night sweats, mood swings. Acts on serotonin receptors, not estrogen receptors (safe for hormone-sensitive conditions)<br>
+      <strong>How:</strong> 20–40mg extract capsule<br>
+      <strong>When:</strong> Twice daily, 3-month cycles</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🌿 Guduchi (Tinospora)</h4>
+      <p><strong>What:</strong> Rejuvenating Ayurvedic tonic<br>
+      <strong>Why:</strong> Immune modulator, reduces joint pain, anti-inflammatory, supports liver, reduces fatigue<br>
+      <strong>How:</strong> 500mg capsule or kadha<br>
+      <strong>When:</strong> Morning on empty stomach</p>
+    </div>
+    <div class="ayur-card">
+      <h4>🛁 Epsom Salt Baths</h4>
+      <p><strong>What:</strong> Transdermal magnesium<br>
+      <strong>Why:</strong> Magnesium deficiency worsens sleep, anxiety, muscle cramps &amp; hot flushes. Skin absorption is 30x more efficient than oral<br>
+      <strong>How:</strong> 2 cups Epsom salt + 10 drops lavender essential oil in warm bath<br>
+      <strong>When:</strong> 2–3x weekly, evening</p>
+    </div>
+  </div>
+
+  <div class="alert alert-spirit" style="margin-top:20px;">
+    <span>⚠️</span>
+    <span><strong>Important:</strong> Always consult your doctor before starting herbs, especially if you are on medication for thyroid, blood pressure, or have hormone-sensitive conditions (PCOS history, fibroids, cancer). Most of these herbs are food-grade but deserve respect as medicine.</span>
+  </div>
+</section>
+
+<!-- ══════════════════════ MENTAL HEALTH ══════════════════════ -->
+<section class="section" id="mental">
+  <h2 class="section-title color-lavender">💜 Mind, Emotion &amp; Spirit</h2>
+  <p class="section-lead">The inner landscape is where the most profound healing happens. Menopause often surfaces unprocessed emotions — this is your invitation to meet yourself.</p>
+
+  <div class="card-grid cols-2">
+    <div class="card card-lavender">
+      <div class="card-icon">📔</div>
+      <h3>Evening Journaling (5–10 min)</h3>
+      <ul>
+        <li><strong>3 Gratitudes</strong> — rewires brain toward positivity (neuroplasticity)</li>
+        <li><strong>1 Body Appreciation</strong> — "What did my body do for me today?"</li>
+        <li><strong>1 Emotion Release</strong> — write without filter, then burn or close</li>
+        <li><strong>Tomorrow's Intention</strong> — 1 sentence only</li>
+      </ul>
+      <p style="margin-top:8px; font-size:0.85em; color:#888;">Apps: Day One, Reflectly, or just a beautiful paper journal.</p>
+    </div>
+    <div class="card card-teal">
+      <div class="card-icon">🧘</div>
+      <h3>Meditation (10–20 min daily)</h3>
+      <ul>
+        <li><strong>Yoga Nidra</strong> — 20 min = 2 hours sleep. Perfect for fatigue &amp; insomnia. YouTube: Jennifer Piercy or iRest protocol</li>
+        <li><strong>Body Scan</strong> — reduces night sweats (calms sympathetic NS)</li>
+        <li><strong>Loving-Kindness (Metta)</strong> — rebuilds self-esteem during low mood phases</li>
+        <li>Apps: Insight Timer (free), Calm, Headspace</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <div class="card-icon">🌸</div>
+      <h3>Emotional First Aid — When a Wave Hits</h3>
+      <ul>
+        <li><strong>STOP technique:</strong> Stop. Take a breath. Observe. Proceed.</li>
+        <li><strong>5-4-3-2-1 grounding:</strong> 5 things you see, 4 hear, 3 touch, 2 smell, 1 taste</li>
+        <li><strong>EFT tapping:</strong> Even 2 rounds can shift panic to calm</li>
+        <li><strong>Humming/chanting:</strong> Activates vagus nerve — instant calm</li>
+        <li><strong>Cold water on wrists/face:</strong> Triggers dive reflex, slows heart rate</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <div class="card-icon">🌐</div>
+      <h3>Community &amp; Social Connection</h3>
+      <ul>
+        <li><strong>Find your tribe:</strong> Instagram: @menopause_doctor, @drnadiabilbruck, @themenopausesociety</li>
+        <li><strong>Podcasts:</strong> "The Liz Earle Wellbeing Show," "Not Your Mother's Menopause," "Huberman Lab" (hormones episodes)</li>
+        <li><strong>Books:</strong> "The New Hot" (Gillian Anderson), "Estrogen Matters" (Bluming/Tavris), "Menopause Manifesto" (Dr. Jen Gunter)</li>
+        <li>Isolating worsens symptoms. Connection is medicine.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="affirmation-box">
+    <p>"I am not less. I am becoming MORE — more rooted, more wise, more free.<br>
+    My power was never in my fertility. It lives in my soul."</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; margin: 24px 0 12px; color:var(--lavender);">🌙 Sleep Hygiene Protocol — Your Top Priority</h3>
+  <div class="card-grid cols-3">
+    <div class="card">
+      <div class="card-icon">🌡️</div>
+      <h3>Environment</h3>
+      <ul>
+        <li>Room temp: 18–20°C</li>
+        <li>Total blackout curtains</li>
+        <li>No electronics in bedroom</li>
+        <li>Cotton bedding (breathable)</li>
+        <li>Himalayan salt lamp (soft light)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛁</div>
+      <h3>Wind-Down</h3>
+      <ul>
+        <li>No screens 60 min before bed</li>
+        <li>Warm bath with Epsom salt</li>
+        <li>Foot oil massage (sesame oil)</li>
+        <li>Chamomile or valerian tea</li>
+        <li>4-7-8 breathing in bed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>Natural Sleep Aids</h3>
+      <ul>
+        <li>Magnesium glycinate (400mg)</li>
+        <li>Ashwagandha (before bed)</li>
+        <li>Triphala (stimulates melatonin)</li>
+        <li>Lavender pillow spray</li>
+        <li>Tart cherry juice (melatonin)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DO's & DON'Ts ══════════════════════ -->
+<section class="section" id="dos-donts">
+  <h2 class="section-title color-rose">✅ Do's &amp; ❌ Don'ts — The Non-Negotiables</h2>
+  <p class="section-lead">These aren't restrictions. They are investments in your future self. Each one has a reason.</p>
+
+  <div class="dos-donts">
+    <div class="dos">
+      <h3>✅ DO — Your Allies</h3>
+      <ul>
+        <li><strong>DO eat within a 10–12 hour window</strong>
+          <strong>Why: Insulin resistance rises in menopause. Time-restricted eating reduces belly fat, improves metabolic health, reduces inflammation.</strong>
+        </li>
+        <li><strong>DO strength train 2–3x weekly</strong>
+          <strong>Why: Estrogen was your muscle &amp; bone protector. Now it's exercise. Non-negotiable after 50.</strong>
+        </li>
+        <li><strong>DO eat protein at EVERY meal</strong>
+          <strong>Why: Muscle protein synthesis declines. Need 1.2–1.6g protein per kg body weight daily to maintain mass &amp; metabolism.</strong>
+        </li>
+        <li><strong>DO prioritise sleep over everything</strong>
+          <strong>Why: Sleep is when growth hormone repairs your body, cortisol resets, and leptin (satiety hormone) is produced. Poor sleep is linked to 50% more severe hot flushes.</strong>
+        </li>
+        <li><strong>DO expose skin to morning sun (15–20 min)</strong>
+          <strong>Why: Vitamin D deficiency worsens ALL menopause symptoms. 73% of Indian women are deficient. Sunlight also sets circadian rhythm &amp; boosts serotonin.</strong>
+        </li>
+        <li><strong>DO ferment, sprout, and soak your grains/legumes</strong>
+          <strong>Why: Reduces anti-nutrients (phytates) that block mineral absorption. Improves protein digestibility. Supports gut microbiome.</strong>
+        </li>
+        <li><strong>DO laugh, sing, dance — daily</strong>
+          <strong>Why: Laughter raises endorphins and reduces cortisol. Singing activates the vagus nerve (your body's calming highway).</strong>
+        </li>
+        <li><strong>DO get your annual labs done</strong>
+          <strong>Why: Track thyroid (TSH, T3, T4), Vitamin D, B12, iron, fasting insulin, lipids. Your doctor needs numbers, not guesses.</strong>
+        </li>
+        <li><strong>DO oil your body daily (Abhyanga)</strong>
+          <strong>Why: Skin is the largest organ. Sesame oil penetrates deeply, calms Vata, lubricates joints, reduces anxiety signals through touch receptors.</strong>
+        </li>
+        <li><strong>DO honour your feelings — don't suppress them</strong>
+          <strong>Why: Emotional suppression is linked to worsened hot flushes (psychosomatic pathway). Feel → process → release = physiological symptom reduction.</strong>
+        </li>
+      </ul>
+    </div>
+
+    <div class="donts">
+      <h3>❌ DON'T — Your Blockers</h3>
+      <ul>
+        <li><strong>DON'T skip meals or eat erratically</strong>
+          <strong>Why: Blood sugar crashes spike cortisol → cortisol triggers hot flushes + fat storage → worsens mood + cravings. Eat small, regular, warm meals.</strong>
+        </li>
+        <li><strong>DON'T drink cold water or cold drinks</strong>
+          <strong>Why: Cold extinguishes Agni (digestive fire). Ayurveda and research confirm it slows digestion, causes bloating, and impairs nutrient absorption.</strong>
+        </li>
+        <li><strong>DON'T have more than 1 cup of coffee (morning only)</strong>
+          <strong>Why: Caffeine spikes cortisol (already high in menopause), worsens hot flushes, disrupts sleep, depletes magnesium, and increases anxiety.</strong>
+        </li>
+        <li><strong>DON'T drink alcohol</strong>
+          <strong>Why: Alcohol is a hot flush trigger, disrupts sleep architecture, depletes Vitamin B6 (serotonin precursor), loads liver (which metabolises estrogen), increases breast cancer risk post-menopause.</strong>
+        </li>
+        <li><strong>DON'T eat processed or ultra-processed foods</strong>
+          <strong>Why: Refined carbs + trans fats spike insulin → belly fat accumulation → more inflammation → more symptoms. The gut microbiome collapses, worsening mood &amp; hormones.</strong>
+        </li>
+        <li><strong>DON'T stress your liver with excess medications/supplements</strong>
+          <strong>Why: The liver is your estrogen processing organ. An overburdened liver = estrogen dominance symptoms even as estrogen falls. Prioritise liver foods (beet, dandelion, lemon).</strong>
+        </li>
+        <li><strong>DON'T exercise intensely every day</strong>
+          <strong>Why: Over-exercise raises cortisol → worsens all menopause symptoms. Rest days are part of the protocol. Recovery is productive.</strong>
+        </li>
+        <li><strong>DON'T use toxic personal care products</strong>
+          <strong>Why: Parabens, phthalates, BPA in plastics are endocrine disruptors — they mimic/block hormones at a stage when your endocrine system is already rebalancing. Switch to natural skincare.</strong>
+        </li>
+        <li><strong>DON'T doomscroll before bed</strong>
+          <strong>Why: Blue light suppresses melatonin. Emotional arousal from news/social media activates cortisol at exactly the time you need it lowest for sleep onset.</strong>
+        </li>
+        <li><strong>DON'T compare your journey to anyone else's</strong>
+          <strong>Why: Every menopause is unique — timing, symptoms, pace. Comparison triggers shame and anxiety, which are cortisol drivers. Your path is perfect for you.</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SUPPLEMENTS ══════════════════════ -->
+<section class="section" id="supplements">
+  <h2 class="section-title color-gold">💊 Evidence-Based Supplement Stack</h2>
+  <p class="section-lead">Food first, always. But in menopause, targeted supplements fill real gaps. These are the most evidence-supported.</p>
+
+  <div class="alert alert-warning">
+    <span>⚠️</span>
+    <span><strong>Consult before starting:</strong> Your doctor should review your blood work before you begin supplements, especially if on medication. This stack is general guidance, not a prescription.</span>
+  </div>
+
+  <table class="food-table">
+    <tr>
+      <th>Supplement</th>
+      <th>Dose</th>
+      <th>Why It Matters in Menopause</th>
+      <th>Best Form / Brand Guidance</th>
+    </tr>
+    <tr>
+      <td><strong>Vitamin D3 + K2</strong></td>
+      <td>2000–4000 IU D3 + 100mcg K2 (MK-7)</td>
+      <td>Bone density, immune function, mood, reduces hot flushes. K2 directs calcium to bones (not arteries).</td>
+      <td>Oil-based capsule, with fat-containing meal. Take in morning.</td>
+    </tr>
+    <tr>
+      <td><strong>Magnesium Glycinate</strong></td>
+      <td>300–400mg at night</td>
+      <td>Improves sleep, reduces night sweats, calms anxiety, prevents migraines, relaxes muscles. 60% of women are deficient.</td>
+      <td>Glycinate form (not oxide — poor absorption). Avoid citrate if you have loose stools.</td>
+    </tr>
+    <tr>
+      <td><strong>Omega-3 (Fish/Algae Oil)</strong></td>
+      <td>2g EPA+DHA daily</td>
+      <td>Reduces joint inflammation, supports heart, improves brain fog and mood, reduces hot flush severity.</td>
+      <td>Algae oil for vegetarians. Look for IFOS-certified fish oil to ensure purity.</td>
+    </tr>
+    <tr>
+      <td><strong>Vitamin B Complex</strong></td>
+      <td>1 capsule daily with food</td>
+      <td>B6 is serotonin precursor (mood). B12 for energy &amp; nerve health. B9 (folate) for cardiovascular protection (risk rises post-menopause).</td>
+      <td>Methylated form (B12 as methylcobalamin, folate as methylfolate). Better absorption.</td>
+    </tr>
+    <tr>
+      <td><strong>Probiotics</strong></td>
+      <td>10–50 billion CFU</td>
+      <td>Estrobolome: gut bacteria regulate estrogen recycling. L. acidophilus + L. reuteri strains specifically studied in menopause for mood and vaginal microbiome.</td>
+      <td>Refrigerated, multi-strain. Take 30 min before meals. Rotate every 3 months.</td>
+    </tr>
+    <tr>
+      <td><strong>Collagen Peptides</strong></td>
+      <td>10–15g daily</td>
+      <td>Skin loses 30% collagen in first 5 years post-menopause. Also supports joint cartilage, gut lining, bone matrix.</td>
+      <td>Type I &amp; III for skin/gut. Type II for joints. Dissolve in warm drinks.</td>
+    </tr>
+    <tr>
+      <td><strong>Maca Root</strong></td>
+      <td>1500–3000mg daily</td>
+      <td>Adaptogen that works via HPA axis (not direct estrogen). Reduces hot flushes, improves libido, reduces anxiety. Well-tolerated.</td>
+      <td>Gelatinised form (easier digestion). Black maca for energy; red for hormonal balance.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ══════════════════════ WEEKLY TRACKER ══════════════════════ -->
+<section class="section" id="tracker">
+  <h2 class="section-title color-lavender">📋 Weekly Accountability Tracker</h2>
+  <p class="section-lead"><em>For your yoga teacher / accountability partner — to review every session together.</em></p>
+
+  <div class="alert alert-spirit">
+    <span>🧘</span>
+    <span><strong>For the Yoga Teacher:</strong> At the start of each session, spend 5 minutes reviewing this tracker together. Celebrate wins. Gently explore what was missed — not with judgment, but with curiosity. Progress, not perfection. The goal is a 70% consistency over 8 weeks.</span>
+  </div>
+
+  <table class="tracker-table">
+    <tr>
+      <th style="min-width:160px;">Practice</th>
+      <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+      <th>Notes</th>
+    </tr>
+    <tr>
+      <td>🌅 Woke before 6:30 AM</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🍋 Warm lemon water on waking</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>✋ EFT Tapping (10 min)</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🧘 Yoga / Tai Chi / Movement</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🛁 Abhyanga (self-massage)</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🌿 Herbs / Supplements taken</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🌱 Flaxseed eaten (2 tbsp)</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🍽️ Dinner before 7 PM</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>📔 Journaling done</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>😴 In bed before 10 PM</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>🚫 No screens after 9 PM</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>💧 2.5L water (warm)</td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td><div class="check-box"></div></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div style="background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--border);">
+      <h3 style="font-family:'Playfair Display',serif; margin-bottom:12px; color:var(--rose);">🌸 Weekly Reflection</h3>
+      <p style="font-size:0.9em; color:#666; margin-bottom:8px;"><em>(To be completed with yoga teacher each week)</em></p>
+      <p style="font-size:0.88em;"><strong>How was your energy this week? (1–10):</strong> _____</p>
+      <p style="font-size:0.88em; margin-top:6px;"><strong>Sleep quality (1–10):</strong> _____</p>
+      <p style="font-size:0.88em; margin-top:6px;"><strong>Hot flush frequency (times/day):</strong> _____</p>
+      <p style="font-size:0.88em; margin-top:6px;"><strong>Mood (1–10):</strong> _____</p>
+      <p style="font-size:0.88em; margin-top:6px;"><strong>What felt hardest this week?</strong></p>
+      <div style="border-bottom: 1px solid #EEE; margin: 6px 0;"></div>
+      <div style="border-bottom: 1px solid #EEE; margin: 6px 0;"></div>
+      <p style="font-size:0.88em; margin-top:6px;"><strong>What felt joyful / nourishing?</strong></p>
+      <div style="border-bottom: 1px solid #EEE; margin: 6px 0;"></div>
+      <div style="border-bottom: 1px solid #EEE; margin: 6px 0;"></div>
+    </div>
+    <div style="background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--border);">
+      <h3 style="font-family:'Playfair Display',serif; margin-bottom:12px; color:var(--lavender);">📈 8-Week Goal Review</h3>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size:0.88em; font-weight:700; color:#666;">Week 1–2: Foundation</p>
+        <p style="font-size:0.85em; color:#888;">Establish morning routine, start lemon water + abhyanga. No judgment yet.</p>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size:0.88em; font-weight:700; color:#666;">Week 3–4: Integration</p>
+        <p style="font-size:0.85em; color:#888;">Add EFT daily. Introduce seed cycling. Adjust meal timing.</p>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size:0.88em; font-weight:700; color:#666;">Week 5–6: Deepening</p>
+        <p style="font-size:0.85em; color:#888;">Add Tai Chi 3x/week. Begin herb protocol. Track hot flush frequency.</p>
+      </div>
+      <div>
+        <p style="font-size:0.88em; font-weight:700; color:#666;">Week 7–8: Review &amp; Renew</p>
+        <p style="font-size:0.85em; color:#888;">Check labs. Assess improvements. Celebrate progress. Set next phase goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CLOSING ══════════════════════ -->
+<section class="section" style="border:none;">
+  <div class="affirmation-box">
+    <p style="font-size:1.1em;">"Every sunrise is a new prescription.<br>
+    Every meal is an act of self-love.<br>
+    Every breath is a return to yourself.<br><br>
+    <strong>You are not at the end of something beautiful.<br>
+    You are at the beginning.</strong>"</p>
+  </div>
+
+  <div class="card-grid cols-3" style="margin-top:20px;">
+    <div class="card card-rose" style="text-align:center;">
+      <div class="card-icon">📱</div>
+      <h3>Follow for Daily Inspiration</h3>
+      <p>@menopause_doctor (Dr. Louise Newson)<br>@drnadiabilbruck<br>@hotflushcoach<br>@balanced.bite<br>@drmaryclaire</p>
+    </div>
+    <div class="card card-sage" style="text-align:center;">
+      <div class="card-icon">🎙️</div>
+      <h3>Podcasts to Listen</h3>
+      <p>"The Liz Earle Wellbeing Show"<br>"Not Your Mother's Menopause"<br>"The Menopause Podcast"<br>"Huberman Lab — Hormones"<br>"The Doctor's Kitchen"</p>
+    </div>
+    <div class="card card-gold" style="text-align:center;">
+      <div class="card-icon">📚</div>
+      <h3>Books to Read</h3>
+      <p>"The Menopause Manifesto"<br>Dr. Jen Gunter<br><br>"Roar" — Dr. Stacy Sims<br><br>"In the FLO" — Alisa Vitti</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<div class="footer">
+  <p>Prepared with love for a woman stepping into her most powerful season.<br>
+  <strong>Share this with your yoga teacher. Print it. Put it on the fridge. Live it.</strong></p>
+  <p style="margin-top:10px; font-size:0.82em; opacity:0.6;">This plan is for educational purposes. Always consult your physician for personalised medical advice.<br>
+  Menopause is medicine. You are the healer.</p>
+</div>
+
+</body>
+</html>
