@@ -52,6 +52,11 @@ td.day-cell{vertical-align:top;padding:1px}
 .weekend  {background:#172554;color:#93c5fd}
 .conflict {background:#450a0a;color:#fca5a5;border:2px solid #ef4444}
 .reminder {background:#1a1333;color:#a78bfa;border-left:3px solid #7c3aed}
+.protein  {background:#78350f;color:#fef3c7;border-left:3px solid #f59e0b}
+.rest     {background:#1e1b4b;color:#a5b4fc;border:1px dashed #4f46e5}
+.break    {background:#1c1917;color:#78716c;border:1px dashed #44403c;font-style:italic}
+.hiit     {background:#14532d;color:#bbf7d0;border-left:3px solid #22c55e}
+.tz-band  {}
 /* MONTH VIEW */
 .month-grid{max-width:720px;margin:0 auto;padding:0 16px 32px}
 .month-table{width:100%;border-collapse:separate;border-spacing:4px}
@@ -96,12 +101,35 @@ td.day-cell{vertical-align:top;padding:1px}
 <body>
 <div class="app-header">
   <h1>2027 Life Design</h1>
-  <p>SAP max 7h &middot; No work after 9 PM &middot; 7h sleep &middot; IST &middot; Click any block to edit</p>
+  <p>SAP max 7h &middot; No meetings post 21:00 IST &middot; 7.5h sleep target &middot; Menopause-optimised &middot; Click any block to edit</p>
 </div>
 <div class="tabs">
   <button class="tab-btn active" data-tab="week">&#128197; Week View</button>
   <button class="tab-btn" data-tab="month">&#128467; Month Overview</button>
   <button class="tab-btn" data-tab="habits">&#9989; Habit Tracker</button>
+</div>
+
+<!-- TIMEZONE WINDOWS -->
+<div style="background:#0f172a;border-top:1px solid #1e293b;border-bottom:1px solid #1e293b;padding:8px 16px;overflow-x:auto">
+  <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:600px">
+    <span style="font-size:10px;color:#64748b;font-weight:700;letter-spacing:.08em;white-space:nowrap">SAP MEETING WINDOWS (IST)</span>
+    <div style="display:flex;align-items:center;gap:5px">
+      <div style="width:28px;height:8px;border-radius:2px;background:#1d4ed8;opacity:.7"></div>
+      <span style="font-size:10px;color:#93c5fd;white-space:nowrap">🌍 EU/CET Boss &amp; Peers: <strong>13:30–19:00</strong> <span style="color:#475569">(CET 09:00–14:30)</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px">
+      <div style="width:28px;height:8px;border-radius:2px;background:#065f46;opacity:.7"></div>
+      <span style="font-size:10px;color:#6ee7b7;white-space:nowrap">🌎 EST Colleagues: <strong>17:30–20:30</strong> <span style="color:#475569">(EST 07:00–10:00)</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px">
+      <div style="width:28px;height:8px;border-radius:2px;background:#78350f;opacity:.7"></div>
+      <span style="font-size:10px;color:#fcd34d;white-space:nowrap">🌏 PST Reports: <strong>19:30–20:30 max</strong> <span style="color:#ef4444">(cap at 20:30 IST = 07:00 PST)</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px">
+      <div style="width:28px;height:8px;border-radius:2px;background:#450a0a;border:1px solid #ef4444"></div>
+      <span style="font-size:10px;color:#fca5a5;white-space:nowrap">🚫 Post 21:00 IST = conflicts personal boundary</span>
+    </div>
+  </div>
 </div>
 
 <!-- WEEK VIEW -->
@@ -125,6 +153,9 @@ td.day-cell{vertical-align:top;padding:1px}
     <div class="leg"><div class="leg-dot" style="background:#1f2937"></div>Entertain</div>
     <div class="leg"><div class="leg-dot" style="background:#172554"></div>Weekend</div>
     <div class="leg"><div class="leg-dot" style="background:#450a0a;border:1px solid #ef4444"></div>&#9888; Conflict</div>
+    <div class="leg"><div class="leg-dot" style="background:#78350f;border-left:3px solid #f59e0b"></div>Pre-workout</div>
+    <div class="leg"><div class="leg-dot" style="background:#1e1b4b;border:1px dashed #4f46e5"></div>Rest</div>
+    <div class="leg"><div class="leg-dot" style="background:#14532d;border-left:3px solid #22c55e"></div>HIIT</div>
   </div>
   <div class="grid-wrap"><table id="week-table"></table></div>
 </div>
@@ -180,6 +211,10 @@ td.day-cell{vertical-align:top;padding:1px}
         <option value="reminder">🔔 Reminder</option>
         <option value="sleep">Sleep</option>
         <option value="buffer">Buffer/Empty</option>
+        <option value="protein">🥛 Pre-workout Protein</option>
+        <option value="rest">😴 Rest / Nap</option>
+        <option value="hiit">⚡ HIIT / Sprints</option>
+        <option value="break">☕ Work Break</option>
       </select>
     </div>
     <div class="modal-actions">
@@ -243,7 +278,7 @@ const RECURRING = [
   {dow:2,s:'15:30',e:'16:00',l:'Migrate Group Leads',  sub:'Weekly',                   cls:'sap',     cf:false},
   {dow:2,s:'17:00',e:'17:55',l:'SR / Joveo Weekly',    sub:'Weekly',                   cls:'sap',     cf:false},
   {dow:2,s:'20:30',e:'21:30',l:'R&D LT Weekly',        sub:'⚠️ Conflicts reading time', cls:'conflict',cf:true},
-  {dow:2,s:'21:00',e:'21:45',l:'ONB Weekly Team Call', sub:'⚠️ Post 9pm boundary',      cls:'conflict',cf:true},
+  {dow:2,s:'21:00',e:'21:45',l:'ONB Weekly Team Call', sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
   // Wednesday
   {dow:3,s:'10:00',e:'10:30',l:'1:1 Jay',              sub:'Weekly',                   cls:'sap',     cf:false},
   {dow:3,s:'13:00',e:'13:30',l:'Paramita / Shylaja',   sub:'Bi-weekly',                cls:'sap',     cf:false},
@@ -252,8 +287,8 @@ const RECURRING = [
   {dow:4,s:'10:30',e:'11:00',l:'Paramita / Priya',     sub:'Monthly',                  cls:'sap',     cf:false},
   {dow:4,s:'13:30',e:'13:55',l:'Monthly Alignment',    sub:'Monthly',                  cls:'sap',     cf:false},
   {dow:4,s:'14:00',e:'14:30',l:'LWTAIW Power-Trio',    sub:'Monthly',                  cls:'sap',     cf:false},
-  {dow:4,s:'19:30',e:'20:30',l:'Demo Day',             sub:'⚠️ Bi-weekly conflict',     cls:'conflict',cf:true},
-  {dow:4,s:'21:00',e:'22:00',l:'SAP Productized Conn.',sub:'⚠️ Post 9pm boundary',      cls:'conflict',cf:true},
+  {dow:4,s:'19:30',e:'20:30',l:'Demo Day',             sub:'⚠️ Bi-weekly — 19:30 IST = 09:00 EST / 06:00 PST',  cls:'conflict',cf:true},
+  {dow:4,s:'21:00',e:'22:00',l:'SAP Productized Conn.',sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
   // Friday
   {dow:5,s:'13:30',e:'14:00',l:'CleanCard Friday',     sub:'AHA card updates',         cls:'sap',     cf:false},
 ];
@@ -277,165 +312,201 @@ const HABITS = [
   {key:'plan', icon:'🥗', label:'Meal Plan'},
   {key:'sap',  icon:'⏱', label:'SAP ≤7h'},
   {key:'inc',  icon:'💼', label:'Income Work'},
+  {key:'prot', icon:'🥛', label:'Pre-workout protein'},
+  {key:'h2o',  icon:'💧', label:'Hydration 2L+'},
+  {key:'vitd', icon:'☀️', label:'Vit D + Calcium'},
 ];
 const HABIT_COLORS = {
   med:'#7c3aed',ex:'#059669',walk:'#0284c7',cats:'#0f766e',
   dau:'#9d174d',cook:'#b45309',jnl:'#4338ca',read:'#5b21b6',
-  plan:'#44403c',sap:'#c2410c',inc:'#1d4ed8'
+  plan:'#44403c',sap:'#c2410c',inc:'#1d4ed8',
+  prot:'#92400e', h2o:'#0369a1', vitd:'#b45309'
 };
 
 // ============================================================
+// TIMEZONE GUIDE (IST = UTC+5:30):
+//   EU/CET Boss/Peers → IST 13:30–19:00  (CET 09:00–14:30)
+//   EST colleagues    → IST 17:30–20:30  (EST 07:00–10:00)
+//   PST reports       → IST 19:30–20:30  (PST 06:00–07:00) ← HARD CAP
+//   Never schedule past 20:30 IST for PST; 21:00 IST = 07:30 PST (acceptable for THEM, not for YOU)
+//   Best day for all-hands spanning EU+EST+PST: Thu 19:30–20:30 IST = CET 15:00/EST 09:30/PST 06:30
 // BASE SCHEDULES  (DOW: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat)
 // Bath timing: WFH+Sat 07:30–08:00 (30 min) | Office 07:30–07:45 (15 min)
 // ============================================================
 const BASE = {
 // Sunday — Free Day
 0:[
-  {s:'05:00',e:'09:00',cls:'sleep',   l:'Sleep In',           sub:'Lazy Sunday morning'},
+  {s:'05:00',e:'09:00',cls:'sleep',   l:'Sleep In',           sub:'Lazy Sunday — 8h+ rest'},
   {s:'09:00',e:'22:00',cls:'weekend', l:'🌴 Free Day',        sub:'No plans — do what you want'},
   {s:'22:00',e:'22:30',cls:'reading', l:'Wind Down',          sub:''},
 ],
-// Monday — WFH · Strength · 9 AM hard block
+// Monday — WFH · Strength · 9 AM hard block · EU prime zone 13:30–19:00
 1:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'10-20g before exercise (egg/milk/yogurt) — Stacy Sims'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Breath + body scan'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min outdoors'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body — fed, not fasted'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Interval Walk',   sub:'2min brisk + 1min easy × 6 — Zone 2'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
   {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
-  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:'Cook + eat'},
-  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Prep + desk ready'},
+  {s:'08:15',e:'08:50',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g target)'},
+  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Desk Ready',      sub:'Quick prep + Vit D supplement'},
   {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Deep work – WFH'},
-  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:'Break + rest'},
-  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
-  {s:'13:15',e:'14:15',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
-  {s:'14:15',e:'16:15',cls:'sap',     l:'SAP Work',           sub:'Async + docs [5h total]'},
-  {s:'16:15',e:'17:00',cls:'daughter',l:'💕 Daughter',        sub:'After school'},
-  {s:'17:00',e:'17:45',cls:'cook',    l:'Cook Dinner',        sub:''},
-  {s:'17:45',e:'18:15',cls:'daughter',l:'💕 Daughter',        sub:'Evening play'},
-  {s:'18:15',e:'19:00',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn + async'},
-  {s:'19:00',e:'19:30',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
-  {s:'19:30',e:'20:00',cls:'journal', l:'📓 Journal',         sub:'Reflect + gratitude'},
-  {s:'20:00',e:'20:30',cls:'plan',    l:'📋 Meal Plan',       sub:"Tomorrow's prep"},
-  {s:'20:30',e:'21:00',cls:'entertain',l:'🎬 OTT',            sub:'Episode / music'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Deep Work',      sub:'Focus — EU colleagues not yet online'},
+  {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate — every 90 min'},
+  {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Wrap morning block'},
+  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:'Protein + calcium-rich meal'},
+  {s:'12:50',e:'13:10',cls:'rest',    l:'😴 Horizontal Rest', sub:'20-min lie-down — lowers cortisol, reduces hot flash frequency'},
+  {s:'13:10',e:'13:25',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:25',e:'14:25',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
+  {s:'14:25',e:'16:25',cls:'sap',     l:'SAP Work',           sub:'🌍 EU prime zone — calls + reviews [5h total]'},
+  {s:'16:25',e:'17:15',cls:'daughter',l:'💕 Daughter',        sub:'After school — her time first'},
+  {s:'17:15',e:'18:00',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:00',e:'18:30',cls:'daughter',l:'💕 Daughter',        sub:'Evening play'},
+  {s:'18:30',e:'19:15',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn + async content'},
+  {s:'19:15',e:'19:45',cls:'sap',     l:'SAP Wrap',           sub:'EOD check — 🌎 EST colleagues online'},
+  {s:'19:45',e:'20:15',cls:'journal', l:'📓 Journal',         sub:'Reflect + gratitude'},
+  {s:'20:15',e:'21:00',cls:'entertain',l:'🎬 OTT',            sub:'Episode / music — joy is health'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed + cuddle'},
-  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'1h book + wind down'},
+  {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Physical book — no screens'},
+  {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Tuesday — WFH · Stretching · 9 AM hard block
+// Tuesday — WFH · Stretching + HIIT · 9 AM hard block
 2:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Before exercise — feeds muscle, moderates cortisol'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Visualisation + breath'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'🤸 Stretching',      sub:'Full body stretch'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min outdoors'},
+  {s:'06:00',e:'06:40',cls:'exercise',l:'🤸 Stretching',      sub:'Full body stretch — mobility focus'},
+  {s:'06:40',e:'07:00',cls:'hiit',    l:'⚡ HIIT Sprints',    sub:'8×30-sec bodyweight bursts — VO2 max (Stacy Sims rec for menopause)'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Easy Walk',       sub:'Recovery pace — no phone'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
   {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
-  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:'Cook + eat'},
-  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Quick prep + desk ready'},
+  {s:'08:15',e:'08:50',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g target)'},
+  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Desk Ready',      sub:'Quick prep + Vit D supplement'},
   {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'12:30',cls:'sap',     l:'SAP Work',           sub:'Deep work – WFH'},
-  {s:'12:30',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
-  {s:'13:15',e:'14:15',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
-  {s:'14:15',e:'16:15',cls:'sap',     l:'SAP Work',           sub:'Async + docs'},
-  {s:'16:15',e:'17:00',cls:'daughter',l:'💕 Daughter',        sub:'School pickup + chat'},
-  {s:'17:00',e:'17:45',cls:'cook',    l:'Cook Dinner',        sub:''},
-  {s:'17:45',e:'18:15',cls:'daughter',l:'💕 Daughter',        sub:'Evening walk together'},
-  {s:'18:15',e:'19:00',cls:'income',  l:'💼 Income Work',     sub:'Coaching prep / Maven'},
-  {s:'19:00',e:'19:30',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
-  {s:'19:30',e:'20:00',cls:'journal', l:'📓 Journal',         sub:''},
-  {s:'20:00',e:'21:00',cls:'entertain',l:'🎵 Entertainment',  sub:'Series / music / game'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Deep work — EU not yet online'},
+  {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate'},
+  {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Wrap morning block'},
+  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:'Phytoestrogen-rich (tofu/soy/flaxseed)'},
+  {s:'12:50',e:'13:10',cls:'rest',    l:'😴 Horizontal Rest', sub:'20 min — cortisol reset midday'},
+  {s:'13:10',e:'13:25',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:25',e:'14:25',cls:'income',  l:'💼 Income Work',     sub:'Client email / advisory'},
+  {s:'14:25',e:'16:25',cls:'sap',     l:'SAP Work',           sub:'🌍 EU prime zone — reviews + async'},
+  {s:'16:25',e:'17:15',cls:'daughter',l:'💕 Daughter',        sub:'School pickup + chat'},
+  {s:'17:15',e:'18:00',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:00',e:'18:30',cls:'daughter',l:'💕 Daughter',        sub:'Evening walk together'},
+  {s:'18:30',e:'19:15',cls:'income',  l:'💼 Income Work',     sub:'Coaching prep / Maven'},
+  {s:'19:15',e:'19:45',cls:'sap',     l:'SAP Wrap',           sub:'🌎 EST online — EOD check'},
+  {s:'19:45',e:'20:15',cls:'journal', l:'📓 Journal',         sub:''},
+  {s:'20:15',e:'21:00',cls:'entertain',l:'🎵 Entertainment',  sub:'Series / music / game'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
-  {s:'21:15',e:'22:00',cls:'income',  l:'💼 Income Work',     sub:'Async reading / content'},
-  {s:'22:00',e:'22:30',cls:'reading', l:'📚 Read',            sub:'Wind down'},
+  {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Physical book only — no screens'},
+  {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Wednesday — Office · Strength · Bath 15 min (commute 08:30)
+// Wednesday — Office · Strength · Bath 15 min (commute 08:30) · EU prime 13:30–19:00
 3:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Before strength — eat fed not fasted'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Mid-week reset'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body (Wed)'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min — no phone'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body (Wed) — fed session'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Mindful Walk',    sub:'No phone — sunlight exposure'},
   {s:'07:30',e:'07:45',cls:'bath',    l:'🚿 Bath',            sub:'Quick — office day'},
   {s:'07:45',e:'08:00',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
-  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:''},
-  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'PM podcast'},
-  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Deep work @ office'},
-  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'Steerco / reviews'},
-  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Audiobook'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Protein-first + Vit D supplement'},
+  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'PM podcast / audio — no emails'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Deep work @ office'},
+  {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Walk to coffee — 10 min movement'},
+  {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:''},
+  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:'Full lunch — step outside'},
+  {s:'12:50',e:'13:00',cls:'rest',    l:'😴 Rest',            sub:'10-min quiet after lunch — office chair recline'},
+  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'🌍 EU prime zone — Steerco / reviews'},
+  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Audiobook — decompress mentally'},
   {s:'16:30',e:'16:45',cls:'cats',    l:'🐱 Cats',            sub:'Feed session 2'},
   {s:'16:45',e:'17:45',cls:'daughter',l:'💕 Daughter',        sub:'Activity / homework'},
   {s:'17:45',e:'18:30',cls:'cook',    l:'Cook Dinner',        sub:''},
   {s:'18:30',e:'19:00',cls:'journal', l:'📓 Journal',         sub:'Midweek check-in'},
-  {s:'19:00',e:'20:00',cls:'income',  l:'💼 Income Work',     sub:'Client docs / proposal'},
+  {s:'19:00',e:'20:00',cls:'income',  l:'💼 Income Work',     sub:'Client docs / proposal — 🌎 EST online'},
   {s:'20:00',e:'21:00',cls:'entertain',l:'🎬 OTT',            sub:'Midweek treat'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
-  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Wind down'},
+  {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Physical book — wind down'},
+  {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Thursday — WFH · Strength (moderate) · 9 AM hard block
+// Thursday — WFH · Strength (moderate) · 9 AM hard block · PST prime 19:30–20:30
 4:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Essential before morning strength'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Loving-kindness'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Moderate (Thu)'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min + breathwork'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Moderate (Thu) — fed session'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Interval Walk',   sub:'2min brisk + 1min easy × 6 — Zone 2 + cardio'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
   {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
-  {s:'08:15',e:'08:45',cls:'cook',    l:'Breakfast',          sub:''},
-  {s:'08:45',e:'09:00',cls:'plan',    l:'📋 Meal Plan',       sub:'Weekly review + desk ready'},
+  {s:'08:15',e:'08:50',cls:'cook',    l:'Breakfast',          sub:'Protein-first + Vit D supplement'},
+  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Weekly Review',   sub:'Desk ready + weekly check'},
   {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'12:30',cls:'sap',     l:'SAP Work',           sub:'Calls + sync – WFH'},
-  {s:'12:30',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
-  {s:'13:15',e:'14:30',cls:'income',  l:'💼 Income Work',     sub:'1:1 coaching session'},
-  {s:'14:30',e:'16:30',cls:'sap',     l:'SAP Work',           sub:'Reviews + docs'},
-  {s:'16:30',e:'17:30',cls:'daughter',l:'💕 Daughter',        sub:'1h quality time'},
-  {s:'17:30',e:'18:15',cls:'cook',    l:'Cook Dinner',        sub:''},
-  {s:'18:15',e:'19:15',cls:'income',  l:'💼 Income Work',     sub:'Client advisory work'},
-  {s:'19:15',e:'19:45',cls:'journal', l:'📓 Journal',         sub:''},
-  {s:'19:45',e:'20:30',cls:'entertain',l:'🎮 Fun',            sub:'Board game / podcast'},
-  {s:'20:30',e:'21:00',cls:'sap',     l:'SAP Wrap',           sub:'EOD check'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Calls + sync – WFH'},
+  {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate'},
+  {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:''},
+  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'12:50',e:'13:10',cls:'rest',    l:'😴 Horizontal Rest', sub:'20 min — cortisol + hot flash management'},
+  {s:'13:10',e:'13:25',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:25',e:'14:40',cls:'income',  l:'💼 Income Work',     sub:'1:1 coaching session'},
+  {s:'14:40',e:'16:40',cls:'sap',     l:'SAP Work',           sub:'🌍 EU prime zone — reviews + docs'},
+  {s:'16:40',e:'17:40',cls:'daughter',l:'💕 Daughter',        sub:'1h quality time'},
+  {s:'17:40',e:'18:25',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:25',e:'19:25',cls:'income',  l:'💼 Income Work',     sub:'Client advisory — 🌎 EST online 18:00+'},
+  {s:'19:25',e:'19:55',cls:'journal', l:'📓 Journal',         sub:''},
+  {s:'19:55',e:'20:30',cls:'entertain',l:'🎮 Fun',            sub:'Board game / podcast — 🌏 PST 06:00–07:00'},
+  {s:'20:30',e:'21:00',cls:'sap',     l:'SAP Wrap',           sub:'EOD + PST overlap window — keep short'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
-  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Wind down'},
+  {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Physical book only'},
+  {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Friday — Office · Stretching · Bath 15 min (commute 08:30)
+// Friday — Office · Stretching + light HIIT · Bath 15 min · Movie night
 5:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Before stretching session'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Gratitude practice'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'🤸 Stretching',      sub:'Restorative (Fri)'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'30 min — longer route'},
+  {s:'06:00',e:'06:40',cls:'exercise',l:'🤸 Stretching',      sub:'Restorative (Fri) — full body'},
+  {s:'06:40',e:'07:00',cls:'hiit',    l:'⚡ HIIT Sprints',    sub:'8×30-sec bursts — 2nd VO2 max session of week'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Easy Walk',       sub:'Longer Friday route — decompress before office'},
   {s:'07:30',e:'07:45',cls:'bath',    l:'🚿 Bath',            sub:'Quick — office day'},
   {s:'07:45',e:'08:00',cls:'cats',    l:'🐱 Cats',            sub:'Feed + play'},
-  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Special Friday cook'},
-  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'Weekend intention-setting'},
-  {s:'10:00',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'CleanCard / AHA updates'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Special Friday cook + Vit D supplement'},
+  {s:'08:30',e:'10:00',cls:'sap',     l:'🚌 Commute',         sub:'Weekend intention-setting — no emails'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'CleanCard / AHA updates'},
+  {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Move away from desk'},
+  {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:''},
   {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'Connectivity call + wrap'},
-  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Week review audio'},
+  {s:'13:00',e:'15:30',cls:'sap',     l:'SAP Work',           sub:'🌍 EU + 🌎 EST overlap — wrap week'},
+  {s:'15:30',e:'16:30',cls:'sap',     l:'🚌 Commute',         sub:'Week review audio — mentally close SAP'},
   {s:'16:30',e:'16:45',cls:'cats',    l:'🐱 Cats',            sub:'Feed session 2'},
   {s:'16:45',e:'17:45',cls:'daughter',l:'💕 Daughter',        sub:'TGIF time — her choice!'},
   {s:'17:45',e:'18:30',cls:'cook',    l:'Cook Dinner',        sub:'Special Friday meal'},
   {s:'18:30',e:'20:30',cls:'entertain',l:'🎬 Movie Night',    sub:'Family movie — daughter picks!'},
-  {s:'20:30',e:'21:00',cls:'journal', l:'📓 Week Journal',    sub:'Weekly review + wins'},
+  {s:'20:30',e:'21:00',cls:'journal', l:'📓 Week Journal',    sub:'Weekly review + wins + next week intentions'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed'},
-  {s:'21:15',e:'22:30',cls:'reading', l:'📚 Reading',         sub:'Light reading or rest'},
+  {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Light reading — physical book'},
+  {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Saturday — Flex · Yoga · Bath 30 min
+// Saturday — Flex · Yoga · Bath 30 min · Social + Income
 6:[
+  {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Before yoga — small snack'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Long sit — 30 min'},
-  {s:'06:00',e:'07:00',cls:'exercise',l:'🧘 Yoga',            sub:'Outdoor yoga / park'},
-  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Walk',            sub:'Slow mindful walk'},
+  {s:'06:00',e:'07:00',cls:'exercise',l:'🧘 Yoga',            sub:'Outdoor yoga / park — cortisol + flexibility'},
+  {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Slow Walk',       sub:'Mindful — no intervals today'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
   {s:'08:00',e:'08:15',cls:'cats',    l:'🐱 Cats',            sub:'Morning feed'},
-  {s:'08:15',e:'08:45',cls:'cook',    l:'Special Breakfast',  sub:'Full cook — no rush'},
-  {s:'08:45',e:'09:00',cls:'journal', l:'📓 Week Review',     sub:'Wins + lessons + plan'},
+  {s:'08:15',e:'08:50',cls:'cook',    l:'Special Breakfast',  sub:'Full cook — no rush — phytoestrogen focus'},
+  {s:'08:50',e:'09:00',cls:'journal', l:'📓 Week Review',     sub:'Wins + lessons + plan'},
   {s:'09:00',e:'11:00',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn content + Maven'},
   {s:'11:00',e:'12:00',cls:'daughter',l:'💕 Daughter',        sub:'Activity her choice'},
-  {s:'12:00',e:'13:00',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'13:00',e:'13:15',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
-  {s:'13:15',e:'15:15',cls:'income',  l:'💼 Income Work',     sub:'Deep: CXM / strategy'},
-  {s:'15:15',e:'16:30',cls:'weekend', l:'Personal Time',      sub:'Errands / social / nap'},
-  {s:'16:30',e:'17:30',cls:'daughter',l:'💕 Daughter',        sub:'Walk + outdoor play'},
-  {s:'17:30',e:'18:15',cls:'cook',    l:'Cook Dinner',        sub:''},
-  {s:'18:15',e:'19:00',cls:'entertain',l:'🎵 Music',          sub:'Saturday evening vibe'},
-  {s:'19:00',e:'20:30',cls:'entertain',l:'🎬 Entertainment',  sub:'Movie / series / friends'},
+  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:''},
+  {s:'12:50',e:'13:10',cls:'rest',    l:'😴 Rest',            sub:'Saturday afternoon lie-down — recovery'},
+  {s:'13:10',e:'13:25',cls:'cats',    l:'🐱 Cats',            sub:'Afternoon feed'},
+  {s:'13:25',e:'15:25',cls:'income',  l:'💼 Income Work',     sub:'Deep: CXM / strategy / proposals'},
+  {s:'15:25',e:'16:15',cls:'weekend', l:'☕ Social Time',     sub:'Friend call / coffee / peer chat — adult connection vital for menopause wellbeing'},
+  {s:'16:15',e:'17:15',cls:'daughter',l:'💕 Daughter',        sub:'Walk + outdoor play'},
+  {s:'17:15',e:'18:00',cls:'cook',    l:'Cook Dinner',        sub:''},
+  {s:'18:00',e:'18:45',cls:'entertain',l:'🎵 Music',          sub:'Saturday evening vibe'},
+  {s:'18:45',e:'20:30',cls:'entertain',l:'🎬 Entertainment',  sub:'Movie / series / friends'},
   {s:'20:30',e:'21:00',cls:'reading', l:'📚 Reading',         sub:''},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Night feed + cuddle'},
-  {s:'21:15',e:'22:00',cls:'plan',    l:'📋 Weekly Plan',     sub:'Next week preview + meals'},
+  {s:'21:15',e:'22:00',cls:'plan',    l:'📋 Weekly Plan',     sub:'Next week preview + meals + timezone check'},
   {s:'22:00',e:'22:30',cls:'reading', l:'Wind Down',          sub:''},
 ],
 };
@@ -861,5 +932,10 @@ document.getElementById('modal-overlay').addEventListener('click',e=>{
 // ============================================================
 renderWeek();
 </script>
+<div style="text-align:center;padding:14px 20px;font-size:.78em;color:#475569;border-top:1px solid #1e293b;margin-top:8px">
+  <a href="menopause-wellness-guide-v2.html" style="color:#C9748A;text-decoration:none">🌺 Wellness Guide v2 →</a>
+  &nbsp;·&nbsp;
+  <a href="index.html" style="color:#5B9EA0;text-decoration:none">All Projects →</a>
+</div>
 </body>
 </html>
