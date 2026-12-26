@@ -158,7 +158,35 @@ td.day-cell{vertical-align:top;padding:1px}
     <div class="leg"><div class="leg-dot" style="background:#14532d;border-left:3px solid #22c55e"></div>HIIT</div>
   </div>
   <div class="grid-wrap"><table id="week-table"></table></div>
-</div>
+  <!-- WAKE TIME PHASE-IN PLAN -->
+  <div style="max-width:900px;margin:0 auto 24px;padding:0 16px">
+    <div style="background:linear-gradient(135deg,rgba(139,123,171,0.15),rgba(91,158,160,0.1));border:1px solid rgba(139,123,171,0.3);border-radius:12px;padding:16px 20px">
+      <div style="font-size:0.8em;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a5b4fc;margin-bottom:10px">⏰ Gradual Wake-Time Transition Plan</div>
+      <div style="font-size:0.82em;color:rgba(255,255,255,0.65);margin-bottom:10px">The 5:20 AM target is the destination, not the starting point. Shift 30 min every 3–4 weeks — sleep science says faster than this doesn't stick.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:0.8em">
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:10px">
+          <div style="color:#fbbf24;font-weight:600">Phase 1 · Jan 1–21</div>
+          <div style="color:rgba(255,255,255,0.8)">Sleep 11:00 PM → Wake 6:30 AM</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.9em">Just 30 min earlier than now</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:10px">
+          <div style="color:#fb923c;font-weight:600">Phase 2 · Jan 22–Feb 11</div>
+          <div style="color:rgba(255,255,255,0.8)">Sleep 10:30 PM → Wake 6:00 AM</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.9em">Evening screens off by 9 PM</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:10px">
+          <div style="color:#34d399;font-weight:600">Phase 3 · Feb 12–Mar 4</div>
+          <div style="color:rgba(255,255,255,0.8)">Sleep 10:00 PM → Wake 5:30 AM</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.9em">Dinner by 7 PM helps this shift</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:10px">
+          <div style="color:#a5b4fc;font-weight:600">Target · Mar 5+</div>
+          <div style="color:rgba(255,255,255,0.8)">Sleep 9:50 PM → Wake 5:20 AM</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.9em">Full schedule as shown above</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
 <!-- MONTH VIEW -->
 <div id="tab-month" style="display:none">
@@ -353,10 +381,10 @@ const BASE = {
   {s:'06:15',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Full body — fed, not fasted'},
   {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Interval Walk',   sub:'2min brisk + 1min easy × 6 — Zone 2'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
-  {s:'08:00',e:'08:15',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g target)'},
-  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Desk Ready',      sub:'Quick prep + Vit D supplement'},
-  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Deep Work',      sub:'Focus — EU colleagues not yet online'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g) — assembly; grains/proteins batch-cooked Sat'},
+  {s:'08:50',e:'09:00',cls:'exercise',l:'🧘 Yoga Prep',       sub:'Mat, water, change — Vit D supplement'},
+  {s:'09:00',e:'10:00',cls:'exercise',l:'🧘 Yoga',            sub:'Live class — 🔒 hard block · SAP meetings shifted to 10 AM+'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Meetings + deep work (rescheduled away from 9 AM) — EU online'},
   {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate — every 90 min'},
   {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Wrap morning block'},
   {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:'Protein + calcium-rich meal'},
@@ -384,10 +412,10 @@ const BASE = {
   {s:'06:50',e:'07:00',cls:'hiit',    l:'⚡ HIIT Sprints',    sub:'8×30-sec bodyweight bursts — VO2 max (Stacy Sims rec for menopause)'},
   {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Easy Walk',       sub:'Recovery pace — no phone'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
-  {s:'08:00',e:'08:15',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g target)'},
-  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Desk Ready',      sub:'Quick prep + Vit D supplement'},
-  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Deep work — EU not yet online'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Protein-first (20-30g) — assembly; grains/proteins batch-cooked Sat'},
+  {s:'08:50',e:'09:00',cls:'exercise',l:'🧘 Yoga Prep',       sub:'Mat, water, change — Vit D supplement'},
+  {s:'09:00',e:'10:00',cls:'exercise',l:'🧘 Yoga',            sub:'Live class — 🔒 hard block · SAP meetings shifted to 10 AM+'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Meetings + deep work (rescheduled away from 9 AM) — EU online'},
   {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate'},
   {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:'Wrap morning block'},
   {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:'Phytoestrogen-rich (tofu/soy/flaxseed)'},
@@ -433,7 +461,7 @@ const BASE = {
   {s:'21:15',e:'21:50',cls:'reading', l:'📚 Reading',         sub:'Physical book — wind down'},
   {s:'21:50',e:'22:30',cls:'sleep',   l:'💤 Sleep',           sub:'Target 7.5h → wake 05:20 (9:50 PM lights out)'},
 ],
-// Thursday — WFH · Strength (moderate) · 9 AM hard block · PST prime 19:30–20:30
+// Thursday — WFH · Strength (moderate) · Yoga 9 AM · Grocery order evening · PST prime 19:30–20:30
 4:[
   {s:'05:20',e:'05:30',cls:'protein', l:'🥛 Protein Snack',   sub:'Essential before morning strength'},
   {s:'05:30',e:'06:00',cls:'meditate',l:'🧘 Meditation',      sub:'Loving-kindness'},
@@ -441,10 +469,10 @@ const BASE = {
   {s:'06:15',e:'07:00',cls:'exercise',l:'💪 Strength',        sub:'Moderate (Thu) — fed session'},
   {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Interval Walk',   sub:'2min brisk + 1min easy × 6 — Zone 2 + cardio'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
-  {s:'08:00',e:'08:15',cls:'cook',    l:'Breakfast',          sub:'Protein-first + Vit D supplement'},
-  {s:'08:50',e:'09:00',cls:'plan',    l:'📋 Weekly Review',   sub:'Desk ready + weekly check'},
-  {s:'09:00',e:'10:00',cls:'sap',     l:'SAP Meeting',        sub:'🔒 Hard block 9–10 AM'},
-  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Calls + sync – WFH'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Breakfast',          sub:'Protein-first + Vit D supplement — assembly; batch-cooked Sat'},
+  {s:'08:50',e:'09:00',cls:'exercise',l:'🧘 Yoga Prep',       sub:'Mat, water, change'},
+  {s:'09:00',e:'10:00',cls:'exercise',l:'🧘 Yoga',            sub:'Live class — 🔒 hard block · SAP meetings shifted to 10 AM+'},
+  {s:'10:00',e:'11:30',cls:'sap',     l:'SAP Work',           sub:'Calls + sync + deep work (rescheduled away from 9 AM)'},
   {s:'11:30',e:'11:40',cls:'break',   l:'☕ Break',           sub:'Stand, stretch, hydrate'},
   {s:'11:40',e:'12:00',cls:'sap',     l:'SAP Work',           sub:''},
   {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:''},
@@ -455,7 +483,7 @@ const BASE = {
   {s:'16:15',e:'17:15',cls:'daughter',l:'💕 Daughter',        sub:'Quality time'},
   {s:'17:40',e:'18:25',cls:'cook',    l:'Cook Dinner',        sub:''},
   {s:'18:25',e:'19:25',cls:'plan',    l:'📖 Study Block',     sub:'Consulting practice / case writing / reflection'},
-  {s:'19:25',e:'19:55',cls:'journal', l:'📓 Journal',         sub:''},
+  {s:'19:25',e:'19:55',cls:'journal', l:'📓 Journal',         sub:'+ Place weekly grocery order online for Saturday delivery'},
   {s:'19:55',e:'20:30',cls:'entertain',l:'🎮 Fun',            sub:'Board game / podcast — 🌏 PST 06:00–07:00'},
   {s:'20:30',e:'21:00',cls:'sap',     l:'SAP Wrap',           sub:'EOD + PST overlap window — keep short'},
   {s:'21:00',e:'21:15',cls:'cats',    l:'🐱 Cats',            sub:'Play then night feed'},
@@ -496,12 +524,12 @@ const BASE = {
   {s:'06:15',e:'07:00',cls:'exercise',l:'🧘 Yoga',            sub:'Outdoor yoga / park — cortisol + flexibility'},
   {s:'07:00',e:'07:30',cls:'walk',    l:'🚶 Slow Walk',       sub:'Mindful — no intervals today'},
   {s:'07:30',e:'08:00',cls:'bath',    l:'🚿 Bath',            sub:''},
-  {s:'08:00',e:'08:15',cls:'cook',    l:'Special Breakfast',  sub:'Full cook — no rush — phytoestrogen focus'},
-  {s:'08:50',e:'09:00',cls:'journal', l:'📓 Week Review',     sub:'Wins + lessons + plan'},
+  {s:'08:00',e:'08:30',cls:'cook',    l:'Special Breakfast',  sub:'Full cook — no rush — phytoestrogen focus'},
+  {s:'08:30',e:'09:00',cls:'plan',    l:'🛒 Grocery Unpack',  sub:'Saturday delivery slot — unpack + store (place order Thu evening)'},
   {s:'09:00',e:'11:00',cls:'income',  l:'💼 Income Work',     sub:'LinkedIn content + Maven'},
   {s:'11:00',e:'12:00',cls:'daughter',l:'💕 Daughter',        sub:'Activity her choice'},
-  {s:'12:00',e:'12:50',cls:'cook',    l:'Lunch',              sub:''},
-  {s:'12:50',e:'13:25',cls:'rest',    l:'😴 Rest',            sub:'Saturday lie-down — recovery + recharge'},
+  {s:'12:00',e:'13:10',cls:'cook',    l:'🥘 Lunch + Batch Cook',sub:'Cook + portion week\'s grains/proteins/cut veg — 1h 10m realistic for diet plan'},
+  {s:'13:10',e:'13:25',cls:'rest',    l:'😴 Rest',            sub:'Quick lie-down before deep work'},
   {s:'13:25',e:'15:25',cls:'income',  l:'💼 Income Work',     sub:'Deep: CXM / strategy / proposals'},
   {s:'15:25',e:'16:00',cls:'weekend', l:'☕ Social Time',     sub:'Friend call / coffee / peer chat — adult connection vital for menopause wellbeing'},
   {s:'16:00',e:'16:15',cls:'cats',    l:'🐱 Cats',            sub:'Play then afternoon feed'},
