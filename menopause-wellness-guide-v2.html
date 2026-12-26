@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paramita's Complete Wellness Guide v2 — Dietician-Merged Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose:#C9748A; --sage:#7A9E7E; --lavender:#8B7BAB;
+  --teal:#5B9EA0; --gold:#C9A84C; --warm:#FAF7F4;
+  --bg:#FFFCF8; --text:#2D2D2D; --mid:#666; --light:#999;
+  --border:#E8E0D8; --card:#FFFFFF; --shadow:rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#2D1B2E 0%,#1B2D3A 50%,#1A2D1E 100%);padding:50px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero h1{font-size:2.2em;color:#fff;margin-bottom:8px;position:relative}
+.hero h1 span{background:linear-gradient(90deg,#C9748A,#8B7BAB,#5B9EA0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:rgba(255,255,255,.55);font-size:.95em;position:relative;margin-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative;margin-top:10px}
+.badge{padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:700;letter-spacing:.5px}
+.badge-rose{background:rgba(201,116,138,.25);color:#E8A0B0;border:1px solid rgba(201,116,138,.3)}
+.badge-teal{background:rgba(91,158,160,.25);color:#90D0D2;border:1px solid rgba(91,158,160,.3)}
+.badge-gold{background:rgba(201,168,76,.25);color:#E0C870;border:1px solid rgba(201,168,76,.3)}
+.badge-sage{background:rgba(122,158,126,.25);color:#A8D0AC;border:1px solid rgba(122,158,126,.3)}
+.badge-lav{background:rgba(139,123,171,.25);color:#C0ADE0;border:1px solid rgba(139,123,171,.3)}
+
+/* TAB NAV */
+.tab-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--border);overflow-x:auto;white-space:nowrap;scrollbar-width:none;box-shadow:0 2px 12px var(--shadow)}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{display:inline-block;padding:14px 18px;font-size:.82em;font-weight:700;cursor:pointer;border:none;background:none;color:var(--mid);letter-spacing:.4px;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab-btn:hover{color:var(--rose);background:rgba(201,116,138,.04)}
+.tab-btn.active{color:var(--rose);border-bottom-color:var(--rose)}
+
+/* CONTAINER */
+.container{max-width:1000px;margin:0 auto;padding:30px 16px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* SECTION HEADINGS */
+.section-title{font-size:1.6em;color:var(--text);margin-bottom:6px}
+.section-sub{color:var(--mid);font-size:.9em;margin-bottom:28px}
+.divider{height:2px;background:linear-gradient(90deg,var(--rose),var(--lavender),transparent);margin:32px 0;border:none}
+
+/* GRID + CARDS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 2px 8px var(--shadow)}
+.card-rose{border-left:4px solid var(--rose)}
+.card-sage{border-left:4px solid var(--sage)}
+.card-lav{border-left:4px solid var(--lavender)}
+.card-teal{border-left:4px solid var(--teal)}
+.card-gold{border-left:4px solid var(--gold)}
+.card h4{font-family:'Lato',sans-serif;font-weight:700;font-size:.85em;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--rose),var(--lavender),var(--teal))}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px currentColor}
+.tl-dot.rose{color:var(--rose);background:var(--rose)}
+.tl-dot.sage{color:var(--sage);background:var(--sage)}
+.tl-dot.lav{color:var(--lavender);background:var(--lavender)}
+.tl-dot.teal{color:var(--teal);background:var(--teal)}
+.tl-dot.gold{color:var(--gold);background:var(--gold)}
+.tl-time{font-size:.72em;font-weight:700;color:var(--mid);letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tl-title{font-size:.95em;font-weight:700;margin-bottom:3px}
+.tl-desc{font-size:.85em;color:var(--mid)}
+.tl-pill{display:inline-block;padding:1px 8px;border-radius:8px;font-size:.72em;font-weight:700;margin-top:4px}
+.pill-rose{background:#FCE8ED;color:var(--rose)}
+.pill-teal{background:#E6F4F4;color:var(--teal)}
+.pill-gold{background:#FDF5E0;color:#8B6914}
+.pill-sage{background:#EAF4EB;color:var(--sage)}
+.pill-lav{background:#F0EDF7;color:var(--lavender)}
+
+/* DIET PLAN */
+.day-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.day-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:.8em;font-weight:700;cursor:pointer;background:white;color:var(--mid);transition:all .2s}
+.day-btn:hover,.day-btn.active{background:var(--rose);border-color:var(--rose);color:#fff}
+.meal-block{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.meal-time{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mid);margin-bottom:4px}
+.meal-name{font-size:1em;font-weight:700;color:var(--text);margin-bottom:6px}
+.meal-detail{font-size:.85em;color:var(--mid);line-height:1.6}
+.meal-alt{font-size:.8em;color:var(--lavender);margin-top:6px;font-style:italic}
+.meal-note{font-size:.8em;background:#FDF5E0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 6px 6px 0;margin-top:8px;color:#7A5C00}
+.day-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.day-header-icon{font-size:2em}
+.day-header-info h3{font-size:1.3em;margin-bottom:2px}
+.day-header-info p{font-size:.85em;color:var(--mid)}
+.drink-morning{background:linear-gradient(135deg,#FFF8E8,#FEF3D6);border:1px solid #E8D094;border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.drink-morning .meal-time{color:#8B6914}
+.drink-bedtime{background:linear-gradient(135deg,#F0EDF7,#E8E2F4);border:1px solid #C8BEDF;border-radius:10px;padding:12px 16px;margin-top:12px}
+.drink-bedtime .meal-time{color:var(--lavender)}
+.supplement-row{background:linear-gradient(135deg,#F0F9F4,#E6F4F0);border:1px solid #B0D8C0;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:.82em;color:#1A6038}
+.supplement-row strong{color:#0A4025}
+
+/* EXERCISE / MOVEMENT */
+.exercise-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px var(--shadow)}
+.exercise-header{padding:18px 20px 14px;position:relative}
+.exercise-emoji{font-size:2em;margin-bottom:8px;display:block}
+.exercise-title{font-size:1.1em;font-weight:700;margin-bottom:4px}
+.exercise-benefit{font-size:.82em;color:var(--mid);line-height:1.5}
+.exercise-body{padding:0 20px 18px}
+.video-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#F8F4FE;border:1px solid #DDD6EE;text-decoration:none;color:var(--text);margin-bottom:8px;transition:all .2s}
+.video-link:hover{background:#F0EAF8;border-color:var(--lavender);transform:translateX(4px)}
+.play-btn{width:34px;height:34px;border-radius:50%;background:var(--lavender);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85em;flex-shrink:0}
+.video-info h5{font-size:.82em;font-weight:700;margin-bottom:1px}
+.video-info p{font-size:.75em;color:var(--mid)}
+.schedule-tag{display:inline-block;background:#E6F4F0;color:var(--teal);border-radius:6px;padding:3px 10px;font-size:.75em;font-weight:700;margin-top:8px}
+
+/* SUPPLEMENT TABLE */
+.supp-table{width:100%;border-collapse:collapse;font-size:.84em}
+.supp-table th{background:#F4F0FA;color:var(--lavender);padding:10px 12px;text-align:left;font-size:.75em;text-transform:uppercase;letter-spacing:.6px;border-bottom:2px solid var(--border)}
+.supp-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.supp-table tr:hover td{background:#FDFAFF}
+.supp-name{font-weight:700;color:var(--text);display:block;margin-bottom:3px}
+.supp-brand{font-size:.78em;color:var(--mid)}
+.stop-pill{background:#FDE8E8;color:#C0392B;border-radius:4px;padding:2px 7px;font-size:.75em;font-weight:700}
+.safe-pill{background:#E8F5E9;color:#2E7D32;border-radius:4px;padding:2px 7px;font-size:.75em;font-weight:700}
+.warn-pill{background:#FFF3E0;color:#E65100;border-radius:4px;padding:2px 7px;font-size:.75em;font-weight:700}
+.timing-chart{display:grid;grid-template-columns:120px 1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:20px}
+.tc-time{background:#F8F4FA;padding:10px 12px;font-weight:700;font-size:.82em;border-bottom:1px solid var(--border);color:var(--lavender)}
+.tc-items{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.82em}
+.tc-items:last-child,.tc-time:last-child{border-bottom:none}
+
+/* JOURNAL */
+.journal-wrap{max-width:720px;margin:0 auto}
+.form-row{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:.82em;text-transform:uppercase;letter-spacing:.6px;color:var(--mid);margin-bottom:6px}
+input[type=date],input[type=text],select,textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Lato',sans-serif;font-size:.9em;color:var(--text);background:#fff;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)}
+textarea{resize:vertical;min-height:80px}
+.emoji-row{display:flex;gap:8px;flex-wrap:wrap}
+.emoji-btn{padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:.9em;background:white;transition:all .2s}
+.emoji-btn.selected{border-color:var(--rose);background:#FCE8ED;color:var(--rose)}
+.btn{padding:11px 24px;border-radius:8px;font-weight:700;font-size:.87em;cursor:pointer;border:none;transition:all .2s;letter-spacing:.4px}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover{background:#B85E78;transform:translateY(-1px)}
+.btn-outline{background:white;border:1.5px solid var(--border);color:var(--mid)}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#4A8A8C}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.prompt-box{background:linear-gradient(135deg,#FFF8F0,#FEF3E8);border:1px solid #E8D4B0;border-radius:10px;padding:16px;margin-bottom:16px}
+.prompt-box h4{font-size:.82em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8B5A00;margin-bottom:10px}
+.prompt-item{font-size:.88em;color:#5A3A00;margin-bottom:7px;padding-left:16px;position:relative}
+.prompt-item::before{content:'✦';position:absolute;left:0;color:var(--gold)}
+.entries-list{margin-top:28px}
+.entry-card{background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.entry-date{font-size:.75em;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.entry-mood{font-size:1.3em;float:right}
+.entry-preview{font-size:.85em;color:var(--mid);line-height:1.5}
+.msg{padding:10px 16px;border-radius:8px;margin:8px 0;font-size:.85em;font-weight:700}
+.msg-success{background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7}
+.msg-info{background:#E3F2FD;color:#1565C0;border:1px solid #90CAF9}
+.energy-slider{width:100%;accent-color:var(--rose)}
+.energy-display{font-size:1.4em;font-weight:700;color:var(--rose);text-align:center;margin-top:4px}
+
+/* TRACKER */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+@media(max-width:600px){.week-grid{grid-template-columns:repeat(4,1fr)}}
+.week-day{background:white;border:1.5px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center}
+.week-day.today{border-color:var(--rose);background:#FCE8ED}
+.wday-name{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mid);margin-bottom:6px}
+.wday-num{font-size:1.3em;font-weight:700;color:var(--text);margin-bottom:8px}
+.check-group h5{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mid);margin:16px 0 8px}
+.check-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;cursor:pointer;transition:background .15s}
+.check-item:hover{background:#F8F4FA}
+.check-item input{width:16px;height:16px;accent-color:var(--rose)}
+.check-item label{font-size:.87em;cursor:pointer;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)}
+.check-item.done label{text-decoration:line-through;color:var(--mid)}
+.progress-bar{height:8px;background:#E8E0F0;border-radius:4px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--lavender));border-radius:4px;transition:width .3s}
+.tracker-note{background:white;border:1px solid var(--border);border-radius:8px;padding:12px 14px;width:100%}
+
+/* RESOURCES */
+.resource-category{margin-bottom:28px}
+.resource-category h3{font-size:1.1em;border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:14px;color:var(--text)}
+.resource-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.resource-item:last-child{border:none}
+.res-icon{font-size:1.3em;flex-shrink:0;margin-top:1px}
+.res-info a{font-weight:700;color:var(--rose);text-decoration:none;font-size:.9em}
+.res-info a:hover{text-decoration:underline}
+.res-info p{font-size:.8em;color:var(--mid);margin-top:2px}
+.res-tag{display:inline-block;background:#E6F4F0;color:var(--teal);border-radius:4px;padding:1px 7px;font-size:.72em;font-weight:700;margin-left:6px}
+
+/* INFO BOX */
+.info-box{border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:.87em;line-height:1.6}
+.info-box.rose{background:#FCE8ED;border-left:4px solid var(--rose);color:#7A2040}
+.info-box.gold{background:#FDF5E0;border-left:4px solid var(--gold);color:#5A3A00}
+.info-box.teal{background:#E6F4F4;border-left:4px solid var(--teal);color:#1A4A4C}
+.info-box.sage{background:#EAF4EB;border-left:4px solid var(--sage);color:#1A3A1C}
+.info-box ul{padding-left:16px;margin-top:6px}
+.info-box ul li{margin-bottom:3px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+
+/* STAT TILES */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.stat-tile{background:white;border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-align:center}
+.stat-num{font-size:1.6em;font-weight:700;font-family:'Playfair Display',serif}
+.stat-label{font-size:.72em;color:var(--mid);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat-status{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:4px;margin-top:5px;display:inline-block}
+.status-warn{background:#FFF3E0;color:#E65100}
+.status-low{background:#FDE8E8;color:#C0392B}
+.status-ok{background:#E8F5E9;color:#2E7D32}
+.status-high{background:#FDE8E8;color:#C0392B}
+
+/* PRINT */
+@media print{.tab-nav,.btn-row,.video-link{display:none}.tab-content{display:block!important}}
+
+/* MISC */
+.disclaimer{background:#F8F4FA;border:1px solid #E0D8F0;border-radius:10px;padding:12px 16px;font-size:.78em;color:var(--mid);margin-top:24px;line-height:1.6}
+details{background:white;border:1px solid var(--border);border-radius:8px;margin-bottom:8px}
+details summary{padding:12px 14px;cursor:pointer;font-weight:700;font-size:.87em;list-style:none;display:flex;justify-content:space-between}
+details summary::after{content:'▼';font-size:.7em;color:var(--mid)}
+details[open] summary::after{content:'▲'}
+details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Paramita's <span>Wellness Journey</span></h1>
+  <p>Complete Health Guide v2 · Merged from Dr. Akhila Soukhya (Oct–Dec 2026) + Qua Nutrition (Aug 2024–Jan 2025)</p>
+  <div class="badges">
+    <span class="badge badge-rose">Hypothyroidism</span>
+    <span class="badge badge-teal">IBS / SIBO</span>
+    <span class="badge badge-lav">Fibromyalgia</span>
+    <span class="badge badge-gold">Pre-Diabetic (HBA1C 6%)</span>
+    <span class="badge badge-sage">High LDL 131</span>
+    <span class="badge badge-rose">Low Iron</span>
+    <span class="badge badge-teal">Menopausal</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" onclick="showTab('overview')">🏠 Overview</button>
+  <button class="tab-btn" onclick="showTab('diet')">🍽️ 7-Day Diet</button>
+  <button class="tab-btn" onclick="showTab('movement')">🧘 Movement</button>
+  <button class="tab-btn" onclick="showTab('supplements')">💊 Supplements</button>
+  <button class="tab-btn" onclick="showTab('journal')">📔 Journal</button>
+  <button class="tab-btn" onclick="showTab('tracker')">📋 Tracker</button>
+  <button class="tab-btn" onclick="showTab('resources')">🔗 Resources</button>
+</nav>
+
+<div class="container">
+
+<!-- ======================================================= OVERVIEW -->
+<div id="tab-overview" class="tab-content active">
+  <h2 class="section-title">Your Health Dashboard</h2>
+  <p class="section-sub">Key blood markers to monitor + your daily healing rhythm</p>
+
+  <div class="stat-row">
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.0%</div><div class="stat-label">HBA1C</div><span class="stat-status status-warn">Pre-Diabetic</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">131</div><div class="stat-label">LDL (mg/dL)</div><span class="stat-status status-high">High</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">48.3</div><div class="stat-label">Serum Iron (µg/dL)</div><span class="stat-status status-low">Low</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">26.5</div><div class="stat-label">Vitamin D (ng/mL)</div><span class="stat-status status-warn">Deficient</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.3</div><div class="stat-label">Uric Acid (mg/dL)</div><span class="stat-status status-warn">Borderline High</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">7.6%</div><div class="stat-label">Eosinophil</div><span class="stat-status status-warn">Elevated</span></div>
+  </div>
+
+  <div class="info-box gold">
+    <strong>Retest targets (3 months):</strong> HBA1C &lt; 5.7% · LDL &lt; 100 mg/dL · Iron 60–170 µg/dL · Vitamin D 60–80 ng/mL · Uric Acid &lt; 6.0 mg/dL · Eosinophil &lt; 6%
+  </div>
+
+  <hr class="divider">
+  <h2 class="section-title">Sacred Daily Rhythm</h2>
+  <p class="section-sub">Your 18-hour healing day — from waking to deep sleep</p>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot rose"></div><div class="tl-time">6:00 – 6:15 AM</div><div class="tl-title">Wake + Hydrate + Supplements</div><div class="tl-desc">Copper vessel water first. Take B12 (sublingual) + Glutamine 5g in warm water. 5 min Gratitude Meditation.</div><span class="tl-pill pill-rose">B12 · Glutamine</span></div>
+    <div class="tl-item"><div class="tl-dot gold"></div><div class="tl-time">7:00 – 7:30 AM</div><div class="tl-title">Morning Healing Drink</div><div class="tl-desc">Rotate daily (see Diet Plan tab). 200ml warm herbal water — turmeric, ginger, amla, cumin, halim seeds. No coffee.</div><span class="tl-pill pill-gold">Day-specific drink</span></div>
+    <div class="tl-item"><div class="tl-dot sage"></div><div class="tl-time">7:30 – 8:00 AM</div><div class="tl-title">Morning Walk or Yoga</div><div class="tl-desc">20–30 min brisk walk or gentle yoga. Add Pranayama: 5 min Nadi Shodhana + 2 min Bhramari. Aim 10,000 steps daily.</div><span class="tl-pill pill-sage">Movement</span></div>
+    <div class="tl-item"><div class="tl-dot rose"></div><div class="tl-time">8:00 AM</div><div class="tl-title">Pre-Breakfast Nuts</div><div class="tl-desc">Walnut (2) + Soaked almonds (4). Daily — non-negotiable. Chew slowly. High omega-3, protein, selenium.</div></div>
+    <div class="tl-item"><div class="tl-dot gold"></div><div class="tl-time">8:30 – 9:00 AM</div><div class="tl-title">Breakfast + Morning Supplements</div><div class="tl-desc">Protein-first breakfast (see daily plan). Post breakfast: Omega-3, Leaky Gut Care, BCM-95 Curcumin. Tuesday: Vitamin D3 weekly dose.</div><span class="tl-pill pill-gold">Supplements</span></div>
+    <div class="tl-item"><div class="tl-dot teal"></div><div class="tl-time">11:30 AM</div><div class="tl-title">Mid-Morning Fruit + Seeds</div><div class="tl-desc">150g seasonal fruit (pomegranate, guava, papaya, pineapple, dragonfruit) + 1 tsp sesame + 1 tsp flaxseed. Seed cycling.</div><span class="tl-pill pill-teal">Phytoestrogens</span></div>
+    <div class="tl-item"><div class="tl-dot rose"></div><div class="tl-time">12:30 – 1:00 PM</div><div class="tl-title">Lunch — Main Meal</div><div class="tl-desc">Buttermilk (200ml, lactose-free) + raw salad first. Millet/rice (small), protein (fish/chicken/dal), 2 vegetables. Eat slowly, no screen. Chew fennel seeds after.</div></div>
+    <div class="tl-item"><div class="tl-dot gold"></div><div class="tl-time">2:30 PM</div><div class="tl-title">Afternoon Herbal Tea</div><div class="tl-desc">CCF tea (cumin+coriander+fennel, boil 5 min) or green tea or tulsi tea. No sugar. No coffee after 2pm.</div><span class="tl-pill pill-gold">Digestive</span></div>
+    <div class="tl-item"><div class="tl-dot sage"></div><div class="tl-time">4:30 – 5:00 PM</div><div class="tl-title">Movement — Yoga / Strength / Tai Chi</div><div class="tl-desc">20–30 min dedicated movement practice. Rotate: Yoga (3×/week), Strength (2×/week), Tai Chi (2×/week). See Movement tab.</div><span class="tl-pill pill-sage">Movement</span></div>
+    <div class="tl-item"><div class="tl-dot teal"></div><div class="tl-time">5:00 PM</div><div class="tl-title">Evening Snack + Chamomile Tea</div><div class="tl-desc">Light snack (yogurt bowl / makhana / hummus chaat). Chamomile tea mandatory — anti-anxiety, reduces cortisol.</div></div>
+    <div class="tl-item"><div class="tl-dot lav"></div><div class="tl-time">6:30 PM</div><div class="tl-title">EFT Tapping or Meditation</div><div class="tl-desc">10–15 min EFT tapping for anxiety, pain, cravings. Or loving-kindness meditation. See Movement tab for videos.</div><span class="tl-pill pill-lav">Mind-Body</span></div>
+    <div class="tl-item"><div class="tl-dot rose"></div><div class="tl-time">7:00 – 7:30 PM</div><div class="tl-title">Dinner — BEFORE 7:30 PM</div><div class="tl-desc">Lighter than lunch. Soup + millet/quinoa + 1 protein + 1 vegetable. Never skip. 2 hours minimum before sleep.</div></div>
+    <div class="tl-item"><div class="tl-dot gold"></div><div class="tl-time">8:00 PM</div><div class="tl-title">Evening Supplements</div><div class="tl-desc">Evening Primrose Oil (1000mg) + Magnesium Glycinate. Take together post dinner.</div><span class="tl-pill pill-gold">EPO · Magnesium</span></div>
+    <div class="tl-item"><div class="tl-dot lav"></div><div class="tl-time">9:00 PM</div><div class="tl-title">Abhyanga or Epsom Salt Foot Soak</div><div class="tl-desc">Self-massage with warm sesame/coconut oil (3×/week). OR Epsom salt warm foot immersion 15 min (Dr. Akhila recommendation). Reduces fibromyalgia pain.</div><span class="tl-pill pill-lav">Ayurvedic</span></div>
+    <div class="tl-item"><div class="tl-dot teal"></div><div class="tl-time">9:30 PM</div><div class="tl-title">Wind-Down Rituals</div><div class="tl-desc">No screens 1 hour before bed. Journaling (5 min). Read or gentle stretching. Bedtime herbal drink (see daily plan).</div></div>
+    <div class="tl-item"><div class="tl-dot sage"></div><div class="tl-time">10:00 PM</div><div class="tl-title">Probiotic + Yoga Nidra → Sleep</div><div class="tl-desc">Coliprobio 30B probiotic. 20 min Yoga Nidra or 4-7-8 breathing to sleep. Aim sleep by 10:30 PM — before 11 PM mandatory.</div><span class="tl-pill pill-sage">Probiotics · Rest</span></div>
+  </div>
+
+  <hr class="divider">
+  <div class="two-col">
+    <div class="info-box sage">
+      <strong>Key Principles (Both Dieticians Agree)</strong>
+      <ul>
+        <li>2.5–3L warm water daily</li>
+        <li>Never skip meals — especially breakfast</li>
+        <li>Protein at every meal</li>
+        <li>No refined carbs, sugar, maida, fried foods</li>
+        <li>Chew food 20–30 times</li>
+        <li>No TV / phone while eating</li>
+        <li>1 cheat meal per week (portion-controlled)</li>
+        <li>Weekly weigh-in: Sunday morning, empty stomach</li>
+      </ul>
+    </div>
+    <div class="info-box rose">
+      <strong>Your Specific Food Rules</strong>
+      <ul>
+        <li>Lactose-free alternatives (IBS)</li>
+        <li>Gluten-free diet preferred (SIBO)</li>
+        <li>Brazil nuts for selenium (Hypothyroidism)</li>
+        <li>Halim seeds for iron (Low serum iron)</li>
+        <li>Seed cycling: flax+pumpkin (1st half), sesame+sunflower (2nd half)</li>
+        <li>No red meat (High uric acid)</li>
+        <li>No alcohol, limit caffeine to 1 cup before 2pm</li>
+        <li>Cook vegetables lightly — no raw cruciferous in bulk (Thyroid)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Medical Disclaimer:</strong> This guide is compiled from your personal dietician plans (Akhila Soukhya V7–V15, Oct–Dec 2026; Qua Nutrition Plans 1–3, Aug 2024–Jan 2025). Always follow your treating physician's latest advice. Blood marker targets are for general guidance — your doctor's targets take precedence.
+  </div>
+</div>
+
+<!-- ======================================================= DIET PLAN -->
+<div id="tab-diet" class="tab-content">
+  <h2 class="section-title">7-Day Merged Diet Plan</h2>
+  <p class="section-sub">Merged from Akhila Soukhya V7–V15 (priority) + Qua Nutrition. Each day has a different morning drink, rotating proteins, and evening snacks.</p>
+
+  <div class="day-tabs" id="dayTabs">
+    <button class="day-btn active" onclick="showDay('mon',this)">Monday</button>
+    <button class="day-btn" onclick="showDay('tue',this)">Tuesday</button>
+    <button class="day-btn" onclick="showDay('wed',this)">Wednesday</button>
+    <button class="day-btn" onclick="showDay('thu',this)">Thursday</button>
+    <button class="day-btn" onclick="showDay('fri',this)">Friday</button>
+    <button class="day-btn" onclick="showDay('sat',this)">Saturday</button>
+    <button class="day-btn" onclick="showDay('sun',this)">Sunday</button>
+  </div>
+
+  <div id="dietDayContent"></div>
+
+  <hr class="divider">
+  <h3 style="font-size:1.1em;margin-bottom:12px">Seed Cycling Protocol</h3>
+  <div class="two-col">
+    <div class="card card-rose"><h4>Days 1–14 (Follicular)</h4><p style="font-size:.87em;line-height:1.7"><strong>Flaxseed</strong> 1 tsp + <strong>Pumpkin seeds</strong> 1 tsp daily. Ground flaxseed supports estrogen metabolism. Add to oats, smoothie, or eat raw.</p></div>
+    <div class="card card-gold"><h4>Days 15–28 (Luteal / Menopause: alternate monthly)</h4><p style="font-size:.87em;line-height:1.7"><strong>Sesame seeds</strong> 1 tsp + <strong>Sunflower seeds</strong> 1 tsp daily. Supports progesterone pathways. Post-menopause: rotate monthly.</p></div>
+  </div>
+
+  <div class="info-box teal" style="margin-top:16px">
+    <strong>Measurements Reference:</strong> 1 small bowl = 70g · 1 medium bowl = 150g · 1 tbsp = 15g · 1 tsp = 5g · 1 cup = 240ml · Daily cooking oil: max 3–4 tsp cold-pressed coconut / sesame / groundnut oil
+  </div>
+</div>
+
+<!-- ======================================================= MOVEMENT -->
+<div id="tab-movement" class="tab-content">
+  <h2 class="section-title">Movement as Medicine</h2>
+  <p class="section-sub">Your weekly movement prescription — 6 modalities, researched for menopause, fibromyalgia &amp; thyroid health</p>
+
+  <div class="info-box gold" style="margin-bottom:24px">
+    <strong>Weekly Schedule:</strong> Yoga 3×/week · Strength Training 2×/week · Tai Chi 2×/week (can combine with yoga days) · EFT Tapping daily 10 min · Pranayama daily 10 min · Yoga Nidra 3×/week (or nightly for sleep)
+  </div>
+
+  <div class="grid2">
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#E8F4F4,#D0ECEC)">
+        <span class="exercise-emoji">🥋</span>
+        <div class="exercise-title">Tai Chi</div>
+        <div class="exercise-benefit">Improves balance, reduces fall risk (vertigo), lowers cortisol, improves sleep, joint-friendly. Ideal for fibromyalgia.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">2× per week · 20–30 min</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=dr+paul+lam+tai+chi+for+beginners+complete+lesson" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Dr. Paul Lam — Tai Chi for Beginners</h5><p>TaiChiForHealth · Gold standard beginner series</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=tai+chi+for+balance+and+vertigo+10+minutes" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Tai Chi for Balance &amp; Vertigo</h5><p>10 min · Great for inner ear + imbalance</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=tai+chi+for+menopause+and+fibromyalgia" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Tai Chi for Menopause &amp; Fibromyalgia</h5><p>Gentle flow · Research-backed for symptoms</p></div></a>
+        </div>
+        <div class="info-box teal" style="margin-top:12px;font-size:.8em"><strong>Research:</strong> Journal of Climacteric (2022) — Tai Chi significantly reduces hot flashes, improves sleep quality and balance in menopausal women. <a href="https://www.tandfonline.com/journals/icmt20" target="_blank" style="color:var(--teal)">Climacteric Journal →</a></div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#F0EDF7,#E4DFF0)">
+        <span class="exercise-emoji">👆</span>
+        <div class="exercise-title">EFT Tapping</div>
+        <div class="exercise-benefit">Reduces cortisol 24% (clinical trial). Addresses anxiety, hot flashes, pain, cravings, emotional eating. Use daily.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">Daily · 10–15 min</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=brad+yates+eft+tapping+good+morning+routine" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Brad Yates — Good Morning EFT</h5><p>bradyates.net · Most popular EFT channel</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=tapping+solution+menopause+hot+flashes+eft" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>The Tapping Solution — Menopause</h5><p>Hot flashes, hormones, anxiety</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=eft+tapping+fibromyalgia+pain+relief" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>EFT for Fibromyalgia Pain</h5><p>Chronic pain relief tapping sequence</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=brad+yates+eft+tapping+for+sleep+insomnia" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>EFT for Sleep / Insomnia</h5><p>Use at bedtime for deep sleep</p></div></a>
+        </div>
+        <div class="info-box lav" style="margin-top:12px;font-size:.8em"><strong>Research:</strong> Church et al. (2012) — Single EFT session reduced cortisol by 24% vs control. <a href="https://www.thetappingsolution.com/science-research/" target="_blank" style="color:var(--lavender)">Tapping Solution Research →</a></div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#FDF5E0,#FAF0CC)">
+        <span class="exercise-emoji">🧘</span>
+        <div class="exercise-title">Yoga</div>
+        <div class="exercise-benefit">Hormone balance, stress reduction, flexibility. Specific poses support thyroid, digestion, and lymphatic drainage.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">3× per week · 30–45 min</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=yoga+with+adriene+menopause+yoga+sequence" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Yoga with Adriene — Menopause Yoga</h5><p>Free Yoga · Adriene Mishler · Best free yoga</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=pahla+b+fitness+yoga+menopause+over+50" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Pahla B Fitness — Menopause Over 50</h5><p>Specializes in menopausal women's fitness</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=yoga+for+thyroid+hypothyroidism+sequence" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Yoga for Hypothyroidism</h5><p>Shoulder stand, fish pose, neck rolls</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=restorative+yoga+fibromyalgia+gentle+30+minutes" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Restorative Yoga for Fibromyalgia</h5><p>Gentle, joint-safe, pain-reducing</p></div></a>
+        </div>
+        <details style="margin-top:12px"><summary>Key poses for your conditions</summary><div class="detail-body">Thyroid: Shoulder stand (Sarvangasana), Fish pose (Matsyasana), Cat-cow · Digestion: Seated twist, Pavanamuktasana · Fibromyalgia: Child's pose, Legs up the wall, Supine twist · Menopause: Moon salutation, Wide-leg forward fold</div></details>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#EAF4EB,#D8ECDA)">
+        <span class="exercise-emoji">🌬️</span>
+        <div class="exercise-title">Pranayama</div>
+        <div class="exercise-benefit">Directly reduces hot flashes. Calms vagus nerve. Improves oxygen to cells. Dr. Akhila specifically recommends daily pranayama.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">Daily · 10–15 min · Morning preferred</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=nadi+shodhana+alternate+nostril+breathing+10+minutes" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Nadi Shodhana (Alternate Nostril)</h5><p>Primary practice · Balances nervous system</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=4+7+8+breathing+technique+anxiety+sleep" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>4-7-8 Breathing for Sleep + Anxiety</h5><p>Inhale 4 · Hold 7 · Exhale 8</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=sheetali+sheetkari+cooling+breath+hot+flashes+menopause" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Sheetali / Sheetkari — Cooling Breath</h5><p>Instant hot flash relief · Reduces body heat</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=bhramari+humming+bee+breath+anxiety+migraine" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Bhramari (Humming Bee Breath)</h5><p>Migraine relief · Reduces tinnitus · Deep calm</p></div></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#FCE8ED,#F8D4DC)">
+        <span class="exercise-emoji">🏋️</span>
+        <div class="exercise-title">Strength &amp; Resistance</div>
+        <div class="exercise-benefit">Prevents sarcopenia (muscle loss), improves insulin sensitivity (HBA1C), supports bone density. Essential post-menopause.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">2× per week · 20–25 min</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=strength+training+women+over+50+no+equipment+menopause" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Strength Training — Women 50+ No Equipment</h5><p>Body-weight focused · Joint-safe</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=pahla+b+strength+workout+menopause+low+impact" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Pahla B Low-Impact Strength</h5><p>Specifically designed for menopausal phase</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=resistance+band+workout+women+50+home" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Resistance Band Workout — Home</h5><p>Minimal equipment · Full body</p></div></a>
+        </div>
+        <div class="info-box rose" style="margin-top:12px;font-size:.8em">Start with bodyweight. Add light dumbbells (1–2 kg) after 4 weeks. Focus on glutes, quads, back — largest muscle groups improve insulin response most.</div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" style="background:linear-gradient(135deg,#F0EDF7,#E8E2F2)">
+        <span class="exercise-emoji">🌙</span>
+        <div class="exercise-title">Sleep Rituals &amp; Yoga Nidra</div>
+        <div class="exercise-benefit">Yoga Nidra equals 4 hours sleep. Resets HPA axis (cortisol). Essential for fibromyalgia recovery during sleep.</div>
+      </div>
+      <div class="exercise-body">
+        <span class="schedule-tag">Nightly · 20–30 min · 9:30 PM</span>
+        <div style="margin-top:12px">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=yoga+nidra+jennifer+piercy+sleep+45+minutes" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Yoga Nidra — Jennifer Piercy</h5><p>Most popular sleep Yoga Nidra · 45 min</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=yoga+nidra+for+deep+sleep+menopause+insomnia" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Yoga Nidra for Menopause Insomnia</h5><p>Specifically targets menopausal sleep issues</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=chakra+healing+guided+meditation+sleep+women" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Chakra Healing Meditation for Sleep</h5><p>Root to Crown · Deep energy clearing</p></div></a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=body+scan+meditation+fibromyalgia+pain+sleep" target="_blank"><div class="play-btn">▶</div><div class="video-info"><h5>Body Scan for Fibromyalgia Pain</h5><p>Progressive muscle release · 20 min</p></div></a>
+        </div>
+        <div class="info-box lav" style="margin-top:12px;font-size:.8em">Evening ritual: Warm shower → Abhyanga (sesame oil) → Bedtime herbal drink → Legs up wall (5 min) → Yoga Nidra → Sleep by 10:30 PM</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+  <h3 style="font-size:1.1em;margin-bottom:12px">Acupuncture Note (Dr. Akhila Recommendation)</h3>
+  <div class="info-box gold">
+    Dr. Akhila Soukhya specifically recommends <strong>acupuncture for migraine management</strong>. Consider scheduling monthly sessions. Research: <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001218.pub4/full" target="_blank" style="color:#8B6914">Cochrane Review — Acupuncture for Migraine Prophylaxis →</a>
+  </div>
+</div>
+
+<!-- ======================================================= SUPPLEMENTS -->
+<div id="tab-supplements" class="tab-content">
+  <h2 class="section-title">Complete Supplement Guide</h2>
+  <p class="section-sub">9 supplements extracted from Qua Nutrition Plans (Aug 2024–Jan 2025) — full dosing, rationale, and safety profile</p>
+
+  <div class="info-box rose" style="margin-bottom:20px">
+    <strong>Important:</strong> Always confirm current supplement dosages with your doctor before starting or stopping. Supplements marked "stop once stock over" follow your Qua Nutrition dietician's specific instruction.
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="supp-table">
+      <thead>
+        <tr>
+          <th style="min-width:160px">Supplement</th>
+          <th>Why Needed</th>
+          <th style="min-width:140px">When to Take</th>
+          <th style="min-width:140px">When to Stop</th>
+          <th>Side Effects</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="supp-name">Omega-3</span><span class="supp-brand">GNC Triple Strength Omega Complex</span></td>
+          <td>Reduces inflammation, lowers LDL, supports brain health, joint pain relief. Essential for cardiovascular health with LDL 131.</td>
+          <td>1 capsule <strong>post breakfast 9am</strong>. Always with food — reduces fish burps.</td>
+          <td><span class="safe-pill">Long-term</span> Reassess at 6-month lipid profile. Continue if LDL remains elevated.</td>
+          <td>Fish burps (take with food, freeze capsule). Mild GI upset if empty stomach. Slight blood thinning — stop 2 weeks before surgery.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Vitamin B12 (Methylcobalamin)</span><span class="supp-brand">Health Aid 1000mcg</span></td>
+          <td>Nerve health, energy, memory, red blood cells. Menopausal women commonly deficient. Hypothyroidism impairs absorption.</td>
+          <td>1 tablet <strong>on waking 6:15am</strong>. Sublingual (under tongue) or with water. Before breakfast.</td>
+          <td><span class="safe-pill">Long-term safe</span> Retest B12 every 6 months. If B12 &gt;900 pg/mL, reduce to every other day.</td>
+          <td>Very safe — excess excreted in urine. Rare at high doses: mild acne, slight restlessness. Methylcobalamin form preferred (better than cyanocobalamin).</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Evening Primrose Oil</span><span class="supp-brand">Nature's Bounty 1000mg</span></td>
+          <td>GLA (gamma-linolenic acid) reduces hot flushes, skin dryness, PMS/hormonal symptoms. Anti-inflammatory. Supports hormonal balance.</td>
+          <td>1 capsule <strong>post dinner 8pm</strong>. With food.</td>
+          <td><span class="warn-pill">3-month cycles</span> Take 3 months → 1 month break → reassess. Review with doctor if on blood thinners.</td>
+          <td>Mild nausea, headache initially. <strong>Avoid if:</strong> on blood thinners, epilepsy medication, breast cancer history (consult doctor first). May lower seizure threshold.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Glutamine</span><span class="supp-brand">Fast &amp; Up, 5g powder</span></td>
+          <td>Repairs intestinal lining (leaky gut). Reduces IBS symptoms. Essential amino acid for gut epithelial cells. Also supports immunity and muscle recovery.</td>
+          <td>5g in <strong>morning water on waking 6am</strong>. Dissolve in warm water before herbal drink.</td>
+          <td><span class="warn-pill">3-month cycles</span> Once gut symptoms resolve, reduce to 2.5g/day. Full stop once IBS controlled. Reassess at 3 months.</td>
+          <td>Generally very safe. Initial: bloating for 1–2 weeks (gut healing response). Avoid if kidney disease. High doses may worsen mania (bipolar) — not applicable here.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Magnesium Glycinate</span><span class="supp-brand">Himalayan Organics</span></td>
+          <td>Sleep quality, muscle relaxation, nerve function, migraine prevention, anxiety reduction. Menopausal women are commonly depleted. Fibromyalgia linked to magnesium deficiency.</td>
+          <td>1 capsule <strong>post dinner 8pm</strong>. With Evening Primrose Oil. Evening timing maximizes sleep benefit.</td>
+          <td><span class="safe-pill">Long-term safe</span> Continue indefinitely. Reduce dose if loose stools occur. Glycinate form is gentlest on digestion.</td>
+          <td>Loose stools at high doses (reduce if this occurs). Drowsiness (ideal for evening). Avoid magnesium oxide — glycinate form causes far less GI upset. <strong>Avoid if:</strong> kidney disease.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Probiotics 30 Billion CFU</span><span class="supp-brand">Healthaid Coliprobio</span></td>
+          <td>Gut microbiome restoration, estrogen metabolism (estrobolome), IBS/SIBO management, immune support. Gut bacteria regulate how estrogen is processed.</td>
+          <td>1 soft gel <strong>bedtime 10pm</strong>. Away from antibiotics by 2 hours. Take on relatively empty stomach for best colonization.</td>
+          <td><span class="warn-pill">3-month cycles</span> After 3 months, take 2–4 week break, then restart or rotate brands. Reassess gut symptoms.</td>
+          <td>Initial bloating/gas for 1–2 weeks (normal adjustment). Keep refrigerated. <strong>Caution:</strong> if immunocompromised, consult doctor. Avoid during active antibiotics (take 2 hours apart).</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Leaky Gut Care</span><span class="supp-brand">Autoimmunity Care, 8g powder</span></td>
+          <td>Reduces intestinal permeability, supports tight junctions in gut lining, reduces autoimmune inflammation. Contains L-glutamine, zinc carnosine, and gut-healing herbs.</td>
+          <td>8g in 150ml water <strong>with breakfast</strong>. Mix well and drink immediately.</td>
+          <td><span class="stop-pill">Stop once stock over</span> (Qua Nutrition instruction). Reassess with dietician/gastroenterologist. Do not repurchase without medical guidance.</td>
+          <td>Generally safe. Initial: mild GI discomfort. Contains multiple active ingredients — do not combine with other leaky gut formulas.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">BCM-95 Curcumin</span><span class="supp-brand">Cure Garden Natural Daily Defense</span></td>
+          <td>BCM-95 is 7× more bioavailable than standard curcumin. Anti-inflammatory (fibromyalgia, joint pain), brain health, anti-cancer, lowers LDL. Addresses systemic inflammation.</td>
+          <td>1 capsule <strong>post breakfast 9am</strong>. With fat for absorption (take after breakfast with Omega-3 on same schedule).</td>
+          <td><span class="stop-pill">Stop once stock over</span> (Qua Nutrition instruction). Can be continued long-term — reassess with doctor. Available for repurchase if benefiting.</td>
+          <td>Mild GI upset if taken empty stomach. <strong>Interactions:</strong> blood thinners (warfarin), some chemotherapy. May lower blood sugar — monitor HBA1C response. Avoid 2 weeks before surgery.</td>
+        </tr>
+        <tr>
+          <td><span class="supp-name">Vitamin D3 60,000 IU</span><span class="supp-brand">Abbott Arachitol Nano (5ml)</span></td>
+          <td>Vitamin D deficiency (26.5 ng/mL — deficient; optimal: 60–80 ng/mL). Critical for bone density, immunity, mood, menopause symptoms, thyroid function, and insulin sensitivity.</td>
+          <td>5ml <strong>once weekly post breakfast</strong> (Tuesday recommended). MUST take with fatty meal — fat-soluble vitamin.</td>
+          <td><span class="warn-pill">Retest at 3 months</span> When D3 &gt;60 ng/mL, switch to 2000–4000 IU daily maintenance. Do not take 60,000 IU indefinitely.</td>
+          <td>Toxicity only at very high doses over months (nausea, weakness, frequent urination, kidney stones). Follow the weekly protocol — do not double dose. Retest after every 3-month course.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+  <h3 style="font-size:1.1em;margin-bottom:16px">Daily Supplement Timing Chart</h3>
+  <div class="timing-chart">
+    <div class="tc-time">6:00 AM Wake</div><div class="tc-items">💊 Vitamin B12 1000mcg (sublingual) · 🥤 Glutamine 5g in warm water</div>
+    <div class="tc-time">9:00 AM Post Breakfast</div><div class="tc-items">💊 Omega-3 (1 cap) · 💊 Leaky Gut Care 8g · 💊 BCM-95 Curcumin (1 cap) · <em style="color:var(--gold)">Tuesday only: Vitamin D3 60,000 IU (5ml)</em></div>
+    <div class="tc-time">8:00 PM Post Dinner</div><div class="tc-items">💊 Evening Primrose Oil 1000mg · 💊 Magnesium Glycinate (1 cap)</div>
+    <div class="tc-time">10:00 PM Bedtime</div><div class="tc-items">💊 Coliprobio 30B Probiotics (1 soft gel)</div>
+  </div>
+
+  <div class="info-box sage" style="margin-top:20px">
+    <strong>Ayurvedic additions (Dr. Akhila Soukhya):</strong> Shatavari ghrita (ask doctor), Ashwagandha (1/2 tsp in warm milk at bedtime), Triphala (1 tsp in warm water at bedtime for constipation/IBS) — discuss with your Ayurvedic practitioner before adding.
+  </div>
+</div>
+
+<!-- ======================================================= JOURNAL -->
+<div id="tab-journal" class="tab-content">
+  <h2 class="section-title">Daily Wellness Journal</h2>
+  <p class="section-sub">Your personal health log — saved in your browser, exportable to Excel. Privacy: everything stays on your device.</p>
+
+  <div class="journal-wrap">
+    <div class="prompt-box">
+      <h4>Today's Journaling Prompts</h4>
+      <div id="todayPrompts"></div>
+    </div>
+
+    <div class="form-row">
+      <label>Journal Date</label>
+      <input type="date" id="journalDate">
+    </div>
+
+    <div class="form-row">
+      <label>Morning Mood</label>
+      <div class="emoji-row" id="moodRow">
+        <button class="emoji-btn" data-mood="💫" onclick="selectMood(this)">💫 Energised</button>
+        <button class="emoji-btn" data-mood="😊" onclick="selectMood(this)">😊 Good</button>
+        <button class="emoji-btn" data-mood="😐" onclick="selectMood(this)">😐 Neutral</button>
+        <button class="emoji-btn" data-mood="😴" onclick="selectMood(this)">😴 Tired</button>
+        <button class="emoji-btn" data-mood="😰" onclick="selectMood(this)">😰 Anxious</button>
+        <button class="emoji-btn" data-mood="😤" onclick="selectMood(this)">😤 In Pain</button>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Morning Energy (1 = Exhausted, 10 = Vibrant)</label>
+      <input type="range" min="1" max="10" value="6" class="energy-slider" id="energySlider" oninput="document.getElementById('energyVal').textContent=this.value">
+      <div class="energy-display" id="energyVal">6</div>
+    </div>
+
+    <div class="form-row">
+      <label>Morning Reflection</label>
+      <textarea id="morningEntry" placeholder="How did you sleep? What did you dream? What is your body telling you today?"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Meals &amp; Drinks Today</label>
+      <textarea id="mealsEntry" placeholder="What did you eat and drink? Note any substitutions or skipped meals..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Movement &amp; Exercise</label>
+      <textarea id="movementEntry" style="min-height:60px" placeholder="Walk, yoga, Tai Chi, strength, EFT tapping, pranayama — what did you do?"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Symptoms &amp; Body Signals</label>
+      <textarea id="symptomsEntry" style="min-height:60px" placeholder="Hot flashes, joint pain, bloating, headache, energy crash, brain fog, sleep quality..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Evening Reflection &amp; Gratitude</label>
+      <textarea id="eveningEntry" placeholder="What 3 things went well? What would I do differently? What is one loving message to my body tonight?"></textarea>
+    </div>
+
+    <div id="journalMsg"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-rose" onclick="saveEntry()">💾 Save Entry</button>
+      <button class="btn btn-outline" onclick="loadEntry()">📂 Load Today's Entry</button>
+      <button class="btn btn-teal" onclick="exportCSV()">📊 Export to Excel / CSV</button>
+      <button class="btn btn-outline" onclick="toggleEntries()">📋 View All Entries</button>
+    </div>
+
+    <div id="entriesList" class="entries-list" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ======================================================= TRACKER -->
+<div id="tab-tracker" class="tab-content">
+  <h2 class="section-title">Weekly Accountability Tracker</h2>
+  <p class="section-sub">Your daily wellness checklist — share with your yoga teacher. Auto-saved in your browser.</p>
+
+  <div class="week-grid" id="weekGrid"></div>
+
+  <div id="progressSection" style="margin-bottom:24px">
+    <div style="display:flex;justify-content:space-between;font-size:.85em;font-weight:700;margin-bottom:4px">
+      <span>Weekly Progress</span><span id="progressText">0 / 0 completed</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="check-group">
+    <h5>🌅 Morning Essentials (Daily)</h5>
+    <div id="morningChecks"></div>
+    <h5>🍽️ Nutrition Goals</h5>
+    <div id="nutritionChecks"></div>
+    <h5>🏃 Movement</h5>
+    <div id="movementChecks"></div>
+    <h5>🌙 Evening Wind-Down</h5>
+    <div id="eveningChecks"></div>
+    <h5>💊 Supplements</h5>
+    <div id="supplementChecks"></div>
+  </div>
+
+  <div class="form-row" style="margin-top:20px">
+    <label>Weekly Notes for Yoga Teacher</label>
+    <textarea class="tracker-note" id="weeklyNotes" rows="4" placeholder="Wins this week, challenges, questions for your yoga teacher, how you feel overall..." oninput="saveTrackerNotes()"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-rose" onclick="window.print()">🖨️ Print Tracker</button>
+    <button class="btn btn-outline" onclick="resetWeek()">🔄 Reset Week</button>
+    <button class="btn btn-teal" onclick="exportTrackerCSV()">📊 Export Tracker to CSV</button>
+  </div>
+</div>
+
+<!-- ======================================================= RESOURCES -->
+<div id="tab-resources" class="tab-content">
+  <h2 class="section-title">Research &amp; Resources</h2>
+  <p class="section-sub">Verified sources behind every recommendation in this guide</p>
+
+  <div class="resource-category">
+    <h3>🏥 Your Dieticians</h3>
+    <div class="resource-item"><div class="res-icon">🌿</div><div class="res-info"><a href="https://akhilasoukhya.com" target="_blank">Akhila Soukhya — Dr. Akhila Joshi</a><p>Primary current dietician (Oct–Dec 2026). V7–V15 diet plans. Ayurvedic + naturopathic integrative approach.</p></div></div>
+    <div class="resource-item"><div class="res-icon">🥗</div><div class="res-info"><a href="#" onclick="return false">Qua Nutrition Plans (Aug 2024–Jan 2025)</a><p>Earlier plans by Qua Nutrition dieticians. Detailed supplement protocols, calorie targets, and IBS management.</p></div></div>
+  </div>
+
+  <div class="resource-category">
+    <h3>🔬 Research &amp; Science</h3>
+    <div class="resource-item"><div class="res-icon">📖</div><div class="res-info"><a href="https://www.tandfonline.com/journals/icmt20" target="_blank">Climacteric — Journal of the International Menopause Society</a><p>Peer-reviewed research on Tai Chi, diet, and menopause symptoms.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📖</div><div class="res-info"><a href="https://www.cochranelibrary.com" target="_blank">Cochrane Library — Systematic Reviews</a><p>Evidence base for acupuncture (migraine), yoga, herbal supplements.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📖</div><div class="res-info"><a href="https://www.thetappingsolution.com/science-research/" target="_blank">The Tapping Solution — EFT Research</a><p>Church et al. (2012): EFT reduces cortisol 24%. Clinical trials for pain, anxiety, PTSD.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📖</div><div class="res-info"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=flaxseed+menopause+hot+flashes" target="_blank">PubMed — Flaxseed &amp; Menopause</a><p>Multiple RCTs on flaxseed lignans and hot flash reduction.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📖</div><div class="res-info"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=magnesium+fibromyalgia" target="_blank">PubMed — Magnesium &amp; Fibromyalgia</a><p>Magnesium deficiency correlation with fibromyalgia pain and fatigue.</p></div></div>
+  </div>
+
+  <div class="resource-category">
+    <h3>🌐 Expert Voices</h3>
+    <div class="resource-item"><div class="res-icon">👩‍⚕️</div><div class="res-info"><a href="https://www.menopausedoctor.co.uk" target="_blank">Dr. Louise Newson — Menopause Doctor</a><p>UK's leading menopause specialist. Free resources, podcast, symptom checker.</p></div></div>
+    <div class="resource-item"><div class="res-icon">🎙️</div><div class="res-info"><a href="https://hubermanlab.com/category/hormones/" target="_blank">Huberman Lab — Hormones &amp; Menopause Episodes</a><p>Dr. Andrew Huberman — science-based protocols for hormones, sleep, exercise.</p></div></div>
+    <div class="resource-item"><div class="res-icon">👩‍🍳</div><div class="res-info"><a href="https://taichiforhealth.com" target="_blank">Dr. Paul Lam — Tai Chi for Health Institute</a><p>Clinically researched Tai Chi programs for arthritis, diabetes, falls prevention.</p></div></div>
+    <div class="resource-item"><div class="res-icon">👆</div><div class="res-info"><a href="https://bradyates.net" target="_blank">Brad Yates — EFT Tapping Videos</a><p>500+ free EFT videos. Best starting point for daily tapping practice.</p></div></div>
+    <div class="resource-item"><div class="res-icon">🧘</div><div class="res-info"><a href="https://www.pahlab.com" target="_blank">Pahla B Fitness — Menopause Exercise</a><p>Dedicated menopausal fitness. YouTube channel + podcast for women 50+.</p></div></div>
+  </div>
+
+  <div class="resource-category">
+    <h3>📱 Recommended Apps</h3>
+    <div class="resource-item"><div class="res-icon">📱</div><div class="res-info"><a href="https://www.balance-app.com" target="_blank">Balance — Menopause Tracking App</a><p>Symptom tracker, sleep, and evidence-based HRT information.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📱</div><div class="res-info"><a href="https://www.cronometer.com" target="_blank">Cronometer — Nutrient Tracking</a><p>Track micronutrients (iron, vitamin D, B12). Free version sufficient.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📱</div><div class="res-info"><a href="https://www.insight-app.com" target="_blank">Insight Timer — Meditation &amp; Yoga Nidra</a><p>Free app. Thousands of Yoga Nidra recordings. Offline playback.</p></div></div>
+  </div>
+
+  <div class="resource-category">
+    <h3>📚 Books to Read</h3>
+    <div class="resource-item"><div class="res-icon">📚</div><div class="res-info"><a href="https://www.menopausedoctor.co.uk/book" target="_blank">The Menopause Bible — Dr. Louise Newson</a><p>Comprehensive guide to perimenopause and menopause management.</p></div></div>
+    <div class="resource-item"><div class="res-icon">📚</div><div class="res-info"><a href="https://www.amazon.in/s?k=menopause+body+wisdom+ayurveda" target="_blank">The Menopause Makeover / Women's Bodies, Women's Wisdom</a><p>Christiane Northrup MD — integrative and Ayurvedic menopause wisdom.</p></div></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div style="text-align:center;padding:20px;font-size:.78em;color:var(--light);border-top:1px solid var(--border);margin-top:20px">
+  Built with love · Paramita's Complete Wellness Guide v2 · <a href="menopause-wellness-guide.html" style="color:var(--rose)">View Guide v1 →</a> · <a href="index.html" style="color:var(--teal)">All Projects →</a>
+</div>
+
+<script>
+// ===================== DIET PLAN DATA =====================
+const DIET = {
+  mon:{
+    icon:'🌸', title:'Monday — Protein & Oats', theme:'Anti-inflammatory start',
+    source:'Akhila Soukhya V13/V15',
+    morning:{drink:'Turmeric boiled water: 200ml warm water + pinch black pepper + 1 cinnamon stick. Boil 5 min, strain. Sip slowly.', note:'Anti-inflammatory, blood sugar stabilising. Best for Monday morning reset.'},
+    nuts:'Walnut (2) + Soaked almonds (4) — soaked overnight. Chew slowly.',
+    breakfast:{main:'Oats bowl: 3 tbsp rolled oats + 200ml lactose-free milk + 1 date + handful berries + 1 boiled egg', alt:'Besan cheela (2) + tomato chutney + 1 boiled egg'},
+    midmorning:'Pomegranate 150g + 1 tsp sesame seeds + 1 tsp flaxseed',
+    lunch:{main:'Buttermilk 200ml + raw salad (carrot+cucumber+beetroot+lemon) → Small rice bowl + fish curry 100g + moringa/spinach sabji', note:'Chew fennel seeds after lunch — aids digestion, reduces bloating (IBS)'},
+    tea:'CCF tea (cumin+coriander+fennel boiled 5 min)',
+    snack:'Yogurt bowl: 50ml lactose-free curd + mixed berries + 1 tsp chia seeds + Chamomile tea',
+    dinner:{main:'Carrot tomato soup 200ml + small quinoa bowl + mixed veg double beans curry + 1 egg omelette'},
+    bedtime:'Bay leaf boiled water: 1 bay leaf in 150ml water, boil 5 min, strain, cool slightly.',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care 8g + BCM-95 Curcumin | Post dinner: Evening Primrose Oil + Magnesium | Bedtime: Probiotics'
+  },
+  tue:{
+    icon:'🫚', title:'Tuesday — Ginger & Protein', theme:'Digestive fire + Thyroid support',
+    source:'Akhila Soukhya V13 · Vitamin D3 weekly dose',
+    morning:{drink:'Ginger boiled water: ½ inch fresh ginger in 200ml water, boil 5 min, cool, squeeze half lemon.', note:'Boosts digestive fire (Agni). Reduces IBS bloating. Anti-nausea.'},
+    nuts:'Walnut (2) + Soaked almonds (4)',
+    breakfast:{main:'Moong dal chilla (2 small) + mint chutney + 1 boiled egg', alt:'Oats + banana + 200ml lactose-free milk'},
+    midmorning:'Papaya 150g (digestive enzyme papain — excellent for IBS) + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Buttermilk 200ml + raw salad → Small rice bowl + chicken breast curry 100g + beetroot sabji', note:'Chew fennel seeds after. Beetroot: iron + folate for low serum iron.'},
+    tea:'Green tea (plain, no sugar) — antioxidants, L-theanine for calm',
+    snack:'Puffed rice chana chaat: puffed rice 20g + boiled black chana + tomato + onion + lemon + chaat masala + Chamomile tea',
+    dinner:{main:'Raw salad + small jeera rice + chicken curry 100g + stir-fried greens (palak/methi)'},
+    bedtime:'Nutmeg boiled water: pinch nutmeg powder in 150ml warm water. Sedative, sleep-inducing.',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 + ⭐ VITAMIN D3 60,000 IU (5ml) WEEKLY | Post dinner: EPO + Magnesium | Bedtime: Probiotics'
+  },
+  wed:{
+    icon:'🫐', title:'Wednesday — Amla & Dal', theme:'Vitamin C + Iron absorption day',
+    source:'Akhila Soukhya V11',
+    morning:{drink:'Amla ginger water: 1 amla (or 10ml amla juice) + ½ inch ginger in 200ml water. Boil 5 min.', note:'Amla: highest Vitamin C source — dramatically improves iron absorption (critical with serum iron 48.3). Also supports thyroid.'},
+    nuts:'Walnut (2) + Soaked almonds (4)',
+    breakfast:{main:'Black chana dosa (2 small) + mint chutney + boiled chickpea salad', alt:'Ragi dosa (2) + sambar + 1 boiled egg'},
+    midmorning:'Orange 150g (Vitamin C + iron pair) + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Buttermilk 200ml + raw salad → Small rice bowl + bottle gourd dal curry + beans sabji + 1 egg omelette', note:'Mid-week: good day for self-care evening. Bottle gourd: alkaline, reduces uric acid.'},
+    tea:'CCF tea',
+    snack:'Roasted makhana salad: makhana 20g + roasted peanuts + spices + lemon + Chamomile tea',
+    dinner:{main:'Buttermilk + raw salad + small quinoa bowl + ivy gourd (tindora) curry + beans sabji', note:'Ivy gourd: traditional for blood sugar management (pre-diabetic support).'},
+    bedtime:'Bay leaf boiled water',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 | Post dinner: EPO + Magnesium | Bedtime: Probiotics. Wednesday: consider Abhyanga (oil massage) before bedtime.'
+  },
+  thu:{
+    icon:'🌾', title:'Thursday — Cumin & Dosa', theme:'Digestive reset + Mineral day',
+    source:'Akhila Soukhya V15',
+    morning:{drink:'Cumin boiled water: 1 tsp cumin seeds in 200ml water, boil 5 min, strain. Sip warm.', note:'Cumin: anti-flatulence, iron absorption, reduces IBS symptoms. Classic digestive tonic.'},
+    nuts:'Walnut (2) + Soaked brazil nut (1) — selenium for thyroid T4→T3 conversion',
+    breakfast:{main:'Dosa (2 small, fermented batter) + mixed veg dal sambar + 1 boiled egg', alt:'Chana dal chilla + mint chutney'},
+    midmorning:'Dragonfruit or Pomegranate 150g + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Buttermilk 200ml + raw salad → Small rice bowl + horsegram (kulith) curry + beetroot sabji + egg omelette', note:'Horsegram: exceptionally high iron + protein. Reduces uric acid. Ancient Ayurvedic weight management food.'},
+    tea:'Tulsi green tea — adaptogen, reduces cortisol',
+    snack:'Cucumber hummus chaat: cucumber sticks + 2 tbsp hummus + chaat masala + Chamomile tea',
+    dinner:{main:'Bottle gourd soup 200ml + small quinoa bowl + drumstick (moringa) tomato curry + grilled fish 100g + pumpkin sabji'},
+    bedtime:'Nutmeg boiled water',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 | Post dinner: EPO + Magnesium | Bedtime: Probiotics'
+  },
+  fri:{
+    icon:'🌱', title:'Friday — Halim Seeds & Iron', theme:'Iron restoration day',
+    source:'Akhila Soukhya V10',
+    morning:{drink:'Halim seeds water: 1 tsp halim (garden cress) seeds soaked overnight in water. Boil 10 min, cool, squeeze lemon, drink seeds too.', note:'HIGHEST natural iron source: 100g halim = 100mg iron. Also omega-3, folate, and Vitamin C. Specifically prescribed for serum iron 48.3.'},
+    nuts:'Soaked brazil nut (2) + Soaked fig (2) — figs are iron-rich',
+    breakfast:{main:'Foxtail millet upma 1 medium bowl: millet + green peas + carrot + onion + beans + mustard seeds + curry leaves + 1 boiled egg', alt:'Instant rava onion dosa + sambar'},
+    midmorning:'Pineapple 150g (bromelain enzyme — anti-inflammatory, joint pain) + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Lactose-free curd salad + small quinoa bowl + besan kadhi + lady\'s finger (bhindi) palya + grilled fish 100g', note:'Lady\'s finger: soluble fiber, reduces blood sugar (HBA1C support). Great for pre-diabetics.'},
+    tea:'Ashwagandha milk: ¼ tsp ashwagandha in 100ml warm milk — adaptogen, anti-fatigue',
+    snack:'Yogurt bowl (lactose-free) + Chamomile tea',
+    dinner:{main:'Moringa leaves ginger soup 200ml + grilled chicken 100g + mixed veg sabji + small rice/millet', alt:'Rajma millet wrap + raw salad'},
+    bedtime:'Bay leaf boiled water',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 | Post dinner: EPO + Magnesium | Bedtime: Probiotics. Friday: good day for Epsom salt foot soak before bed.'
+  },
+  sat:{
+    icon:'🐟', title:'Saturday — Fish Day', theme:'Omega-3 power day + Reward',
+    source:'Akhila Soukhya V7/V8',
+    morning:{drink:'Ash gourd (white pumpkin) juice 200ml — OR — Lemon chia soaked water: 1 tsp chia soaked 30 min + lemon + water.', note:'Ash gourd: alkalising, reduces acidity (hemorrhoids), cooling. Chia: omega-3, fiber for IBS.'},
+    nuts:'Soaked almond (4) + Soaked brazil nut (2)',
+    breakfast:{main:'Ragi dosa (2) + chickpea curry + 1 boiled egg', alt:'Sprouted green gram dhokla + chutney'},
+    midmorning:'Pomegranate or Mango (seasonal) 150g + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Weekend special: Buttermilk + raw salad + red rice + fish curry 100g + lady\'s finger + roasted papad + 1 date dessert', note:'Saturday is your special fish day! Red rice: more nutrients than white rice. Fish curry: highest omega-3.'},
+    tea:'CCF tea',
+    snack:'Roasted sprouted green gram 20g + ABC juice (apple+beetroot+carrot, 100ml, no sugar) + Chamomile tea',
+    dinner:{main:'Jowar roti (1-2) + green gram (moong) curry + raw salad + 1 boiled egg', note:'Jowar: gluten-free, high fiber, reduces cholesterol (LDL 131).'},
+    bedtime:'Chamomile, saffron, nutmeg water: pinch saffron + pinch nutmeg in 200ml warm water. Best sleep drink of the week.',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 | Post dinner: EPO + Magnesium | Bedtime: Probiotics'
+  },
+  sun:{
+    icon:'🌺', title:'Sunday — Rest & Celebration', theme:'Restoration + 1 reward meal',
+    source:'Akhila Soukhya V10/V15 + Qua Nutrition',
+    morning:{drink:'Warm rose cardamom water: 1 tsp rose water + 1 cardamom boiled in 200ml water — OR — Copper vessel water (store overnight, drink first thing).', note:'Sunday ritual water. Rosewater: anti-inflammatory, skin, mood. Copper vessel water: Ayurvedic detox, improves digestion.'},
+    nuts:'Walnut (2) + Soaked almonds (4)',
+    breakfast:{main:'Overnight oats: 3 tbsp oats soaked overnight in 200ml lactose-free milk + fresh seasonal fruits + 1 tsp chia seeds + 1 tsp honey + 1 boiled egg', alt:'Apple overnight oats (V15) — slice apple + cinnamon + oats'},
+    midmorning:'Muskmelon or Watermelon 150g (seasonal) + 1 tsp sesame + 1 tsp flaxseed',
+    lunch:{main:'Traditional wholefood celebration: Fish curry or chicken curry + rice + papad (roasted) + raw salad + buttermilk', note:'Your weekly reward meal! Traditional full meal. Portion-controlled. Eat mindfully, enjoy fully.'},
+    tea:'Cardamom chai: 1 tsp tea + 100ml milk + cardamom + tiny bit of jaggery — weekly indulgence',
+    snack:'Fresh coconut water 200ml + mixed seeds — OR — Pomegranate juice 100ml (no sugar)',
+    dinner:{main:'Dal khichdi (small portion, easy on digestion) + beetroot raita (lactose-free curd)', note:'Light Sunday dinner — give your digestion rest. Prep your meals for Monday morning.'},
+    bedtime:'Coriander soaked water: 1 tsp coriander seeds soaked overnight in 200ml water. Drink in morning OR at bedtime — anti-bloating, digestive.',
+    supplements:'Post breakfast: Omega-3 + Leaky Gut Care + BCM-95 | Post dinner: EPO + Magnesium | Bedtime: Probiotics. Sunday: Weekly weigh-in (morning, empty stomach). Take measurements.'
+  }
+};
+
+function showDay(day, btn) {
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const d = DIET[day];
+  const doc = document.getElementById('dietDayContent');
+  doc.innerHTML = `
+    <div class="day-header">
+      <div class="day-header-icon">${d.icon}</div>
+      <div class="day-header-info">
+        <h3>${d.title}</h3>
+        <p>${d.theme} · Source: ${d.source}</p>
+      </div>
+    </div>
+    <div class="drink-morning">
+      <div class="meal-time">Morning Drink · 7:00 AM</div>
+      <div class="meal-name">🫖 ${d.morning.drink}</div>
+      <div class="meal-alt">Why: ${d.morning.note}</div>
+    </div>
+    <div class="meal-block">
+      <div class="meal-time">Pre-Breakfast Nuts · 8:00 AM</div>
+      <div class="meal-name">${d.nuts}</div>
+    </div>
+    <div class="meal-block" style="border-left:4px solid var(--rose)">
+      <div class="meal-time">Breakfast · 8:30 AM</div>
+      <div class="meal-name">${d.breakfast.main}</div>
+      ${d.breakfast.alt ? `<div class="meal-alt">Alt: ${d.breakfast.alt}</div>` : ''}
+    </div>
+    <div class="meal-block" style="border-left:4px solid var(--teal)">
+      <div class="meal-time">Mid-Morning · 11:30 AM</div>
+      <div class="meal-name">${d.midmorning}</div>
+    </div>
+    <div class="meal-block" style="border-left:4px solid var(--gold)">
+      <div class="meal-time">Lunch · 12:30–1:00 PM</div>
+      <div class="meal-name">${d.lunch.main}</div>
+      ${d.lunch.note ? `<div class="meal-note">${d.lunch.note}</div>` : ''}
+    </div>
+    <div class="meal-block">
+      <div class="meal-time">Afternoon Tea · 2:30 PM</div>
+      <div class="meal-name">🫖 ${d.tea}</div>
+    </div>
+    <div class="meal-block" style="border-left:4px solid var(--sage)">
+      <div class="meal-time">Evening Snack · 5:00 PM</div>
+      <div class="meal-name">${d.snack}</div>
+    </div>
+    <div class="meal-block" style="border-left:4px solid var(--lavender)">
+      <div class="meal-time">Dinner · 7:00–7:30 PM</div>
+      <div class="meal-name">${d.dinner.main}</div>
+      ${d.dinner.note ? `<div class="meal-note">${d.dinner.note}</div>` : ''}
+    </div>
+    <div class="drink-bedtime">
+      <div class="meal-time">Bedtime Drink · 9:30–10:00 PM</div>
+      <div class="meal-name">🌙 ${d.bedtime}</div>
+    </div>
+    <div class="supplement-row">
+      <strong>💊 Today's Supplements:</strong> ${d.supplements}
+    </div>
+  `;
+}
+
+// Auto-detect today's day
+const days = ['sun','mon','tue','wed','thu','fri','sat'];
+const todayDay = days[new Date().getDay()];
+const dayBtns = document.querySelectorAll('.day-btn');
+const dayNames = ['mon','tue','wed','thu','fri','sat','sun'];
+dayBtns.forEach((btn,i) => {
+  if(dayNames[i] === todayDay) {
+    btn.classList.add('active');
+  } else {
+    btn.classList.remove('active');
+  }
+});
+showDay(todayDay, null);
+// Keep active on the right button
+dayBtns.forEach((btn,i) => {
+  if(dayNames[i] === todayDay) btn.classList.add('active');
+});
+
+// ===================== TABS =====================
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+  if(name==='journal') initJournal();
+  if(name==='tracker') initTracker();
+}
+
+// ===================== PROMPTS =====================
+const PROMPTS = {
+  morning:[
+    'What is one thing I am grateful for that my body did for me today?',
+    'How did I sleep last night? What is my energy on waking (1–10)?',
+    'What intention am I setting for today\'s nourishment and movement?',
+    'What emotion am I carrying into today and what does it need from me?',
+    'What is one small thing I can do today to honor my changing body?',
+    'What would it look like to be fully present in my body today?',
+    'What is my body asking for more of? What is it asking for less of?'
+  ],
+  evening:[
+    'What 3 things went well today that I want to celebrate?',
+    'How did my body feel throughout the day? Any symptoms worth noting?',
+    'What food choices nourished me most today? What would I change?',
+    'What movement or stillness practice did I do today and how did it feel?',
+    'What would I like to release before sleep tonight?',
+    'What is one loving message I\'d like to give to my body tonight?',
+    'What am I learning about myself in this season of life?'
+  ]
+};
+
+function initJournal() {
+  const today = new Date();
+  document.getElementById('journalDate').value = today.toISOString().split('T')[0];
+  const dow = today.getDay();
+  const mp = PROMPTS.morning[dow % PROMPTS.morning.length];
+  const ep = PROMPTS.evening[dow % PROMPTS.evening.length];
+  document.getElementById('todayPrompts').innerHTML = `
+    <div class="prompt-item">🌅 <strong>Morning:</strong> ${mp}</div>
+    <div class="prompt-item">🌙 <strong>Evening:</strong> ${ep}</div>
+    <div class="prompt-item">📊 <strong>Track:</strong> Water intake · Hot flashes count · Energy crashes · Supplements taken · Movement done</div>
+  `;
+  loadEntry();
+}
+
+function selectMood(btn) {
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function getSelectedMood() {
+  const sel = document.querySelector('.emoji-btn.selected');
+  return sel ? sel.dataset.mood : '';
+}
+
+function saveEntry() {
+  const date = document.getElementById('journalDate').value;
+  if(!date){showMsg('journalMsg','Please select a date.','info');return;}
+  const entry = {
+    mood: getSelectedMood(),
+    energy: document.getElementById('energySlider').value,
+    morning: document.getElementById('morningEntry').value,
+    meals: document.getElementById('mealsEntry').value,
+    movement: document.getElementById('movementEntry').value,
+    symptoms: document.getElementById('symptomsEntry').value,
+    evening: document.getElementById('eveningEntry').value,
+    saved: new Date().toISOString()
+  };
+  const all = JSON.parse(localStorage.getItem('wellness-journal-v2')||'{}');
+  all[date] = entry;
+  localStorage.setItem('wellness-journal-v2', JSON.stringify(all));
+  showMsg('journalMsg','Entry saved successfully! ✓','success');
+}
+
+function loadEntry() {
+  const date = document.getElementById('journalDate')?.value;
+  if(!date) return;
+  const all = JSON.parse(localStorage.getItem('wellness-journal-v2')||'{}');
+  const entry = all[date];
+  if(!entry){showMsg('journalMsg','No entry for this date — start writing!','info');return;}
+  document.getElementById('energySlider').value = entry.energy||6;
+  document.getElementById('energyVal').textContent = entry.energy||6;
+  document.getElementById('morningEntry').value = entry.morning||'';
+  document.getElementById('mealsEntry').value = entry.meals||'';
+  document.getElementById('movementEntry').value = entry.movement||'';
+  document.getElementById('symptomsEntry').value = entry.symptoms||'';
+  document.getElementById('eveningEntry').value = entry.evening||'';
+  if(entry.mood){
+    document.querySelectorAll('.emoji-btn').forEach(b=>{
+      b.classList.toggle('selected', b.dataset.mood===entry.mood);
+    });
+  }
+  showMsg('journalMsg','Entry loaded ✓','success');
+}
+
+function exportCSV() {
+  const all = JSON.parse(localStorage.getItem('wellness-journal-v2')||'{}');
+  if(!Object.keys(all).length){showMsg('journalMsg','No journal entries yet. Start writing!','info');return;}
+  let csv = 'Date,Mood,Energy (1-10),Morning Reflection,Meals & Drinks,Movement,Symptoms,Evening Reflection\n';
+  Object.keys(all).sort().forEach(d=>{
+    const e = all[d];
+    csv += [d, e.mood, e.energy,
+      '"'+((e.morning||'').replace(/"/g,'""'))+'"',
+      '"'+((e.meals||'').replace(/"/g,'""'))+'"',
+      '"'+((e.movement||'').replace(/"/g,'""'))+'"',
+      '"'+((e.symptoms||'').replace(/"/g,'""'))+'"',
+      '"'+((e.evening||'').replace(/"/g,'""'))+'"'
+    ].join(',')+'\n';
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wellness-journal-'+new Date().toISOString().split('T')[0]+'.csv';
+  a.click();
+  showMsg('journalMsg','Exported! Open the .csv file in Excel or Google Sheets.','success');
+}
+
+function toggleEntries() {
+  const list = document.getElementById('entriesList');
+  if(list.style.display==='none'){
+    list.style.display='block';
+    renderEntries();
+  } else {
+    list.style.display='none';
+  }
+}
+
+function renderEntries() {
+  const all = JSON.parse(localStorage.getItem('wellness-journal-v2')||'{}');
+  const list = document.getElementById('entriesList');
+  const keys = Object.keys(all).sort().reverse();
+  if(!keys.length){list.innerHTML='<p style="color:var(--mid);font-size:.87em">No entries yet. Start journaling!</p>';return;}
+  list.innerHTML = '<h4 style="margin-bottom:12px;font-size:.9em;color:var(--mid)">Past Entries ('+keys.length+' total)</h4>' +
+    keys.map(d=>{
+      const e = all[d];
+      const preview = (e.morning||e.evening||'No text').substring(0,100);
+      return `<div class="entry-card"><div class="entry-date">${d}</div><div class="entry-mood">${e.mood||''}</div><div class="entry-preview">Energy: ${e.energy||'–'}/10 &nbsp;·&nbsp; ${preview}${preview.length>=100?'...':''}</div></div>`;
+    }).join('');
+}
+
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = `<div class="msg msg-${type}">${text}</div>`;
+  setTimeout(()=>{if(el) el.innerHTML='';}, 3000);
+}
+
+// ===================== TRACKER =====================
+const CHECKS = {
+  morning:['Wake by 6:15 AM','Take B12 + Glutamine','Morning herbal drink','Pre-breakfast nuts (walnut + almond)','Breakfast by 9 AM','20–30 min morning walk'],
+  nutrition:['Mid-morning fruit + seeds','Buttermilk + raw salad before lunch','Lunch before 1 PM','Dinner before 7:30 PM','2.5–3L warm water','No sugar / refined carbs / fried food','Chew fennel seeds after lunch'],
+  movement:['Morning walk or yoga','Evening movement (yoga/tai chi/strength)','EFT tapping 10 min','Pranayama 10 min'],
+  evening:['Chamomile tea 5 PM','Supplements: EPO + Magnesium at 8 PM','No screens after 9 PM','Bedtime herbal drink','Probiotics at 10 PM','Sleep by 10:30 PM'],
+  supplements:['Morning: B12 (on waking)','Morning: Glutamine in water','Post breakfast: Omega-3','Post breakfast: Leaky Gut Care','Post breakfast: BCM-95 Curcumin','Post dinner: Evening Primrose Oil','Post dinner: Magnesium Glycinate','Bedtime: Probiotics']
+};
+
+function initTracker() {
+  const today = new Date();
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - today.getDay() + 1);
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  const dnames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  for(let i=0;i<7;i++){
+    const d = new Date(weekStart); d.setDate(weekStart.getDate()+i);
+    const isToday = d.toDateString()===today.toDateString();
+    grid.innerHTML += `<div class="week-day ${isToday?'today':''}"><div class="wday-name">${dnames[i]}</div><div class="wday-num">${d.getDate()}</div><div style="font-size:.7em;color:var(--mid)">${d.toLocaleString('default',{month:'short'})}</div></div>`;
+  }
+  ['morning','nutrition','movement','evening','supplements'].forEach(cat=>{
+    const container = document.getElementById(cat+'Checks');
+    container.innerHTML = '';
+    const saved = JSON.parse(localStorage.getItem('tracker-'+cat)||'{}');
+    CHECKS[cat].forEach((item,i)=>{
+      const key = 'check-'+cat+'-'+i;
+      const checked = saved[key]||false;
+      container.innerHTML += `<div class="check-item ${checked?'done':''}" id="ci-${key}">
+        <input type="checkbox" id="${key}" ${checked?'checked':''} onchange="toggleCheck('${cat}','${i}',this)">
+        <label for="${key}">${item}</label>
+      </div>`;
+    });
+  });
+  const notes = localStorage.getItem('tracker-notes')||'';
+  document.getElementById('weeklyNotes').value = notes;
+  updateProgress();
+}
+
+function toggleCheck(cat, i, el) {
+  const key = 'check-'+cat+'-'+i;
+  const saved = JSON.parse(localStorage.getItem('tracker-'+cat)||'{}');
+  saved[key] = el.checked;
+  localStorage.setItem('tracker-'+cat, JSON.stringify(saved));
+  const item = document.getElementById('ci-'+key);
+  if(item) item.classList.toggle('done', el.checked);
+  updateProgress();
+}
+
+function updateProgress() {
+  let total=0, done=0;
+  ['morning','nutrition','movement','evening','supplements'].forEach(cat=>{
+    const saved = JSON.parse(localStorage.getItem('tracker-'+cat)||'{}');
+    CHECKS[cat].forEach((_,i)=>{total++;if(saved['check-'+cat+'-'+i])done++;});
+  });
+  const pct = total?Math.round(done/total*100):0;
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  if(fill) fill.style.width = pct+'%';
+  if(text) text.textContent = done+' / '+total+' completed ('+pct+'%)';
+}
+
+function saveTrackerNotes() {
+  localStorage.setItem('tracker-notes', document.getElementById('weeklyNotes').value);
+}
+
+function resetWeek() {
+  if(!confirm('Reset all tracker checkboxes for this week?')) return;
+  ['morning','nutrition','movement','evening','supplements'].forEach(cat=>{
+    localStorage.removeItem('tracker-'+cat);
+  });
+  initTracker();
+}
+
+function exportTrackerCSV() {
+  let csv = 'Category,Item,Checked\n';
+  ['morning','nutrition','movement','evening','supplements'].forEach(cat=>{
+    const saved = JSON.parse(localStorage.getItem('tracker-'+cat)||'{}');
+    CHECKS[cat].forEach((item,i)=>{
+      csv += `"${cat}","${item}","${saved['check-'+cat+'-'+i]?'Yes':'No'}"\n`;
+    });
+  });
+  const notes = localStorage.getItem('tracker-notes')||'';
+  csv += `\n"Weekly Notes","${notes.replace(/"/g,'""')}",""\n`;
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wellness-tracker-'+new Date().toISOString().split('T')[0]+'.csv';
+  a.click();
+}
+
+// Init
+initJournal();
+</script>
+</body>
+</html>
