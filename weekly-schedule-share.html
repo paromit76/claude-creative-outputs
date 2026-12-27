@@ -68,19 +68,8 @@ td.day-cell{vertical-align:top;padding:1px}
 .month-td.cur-week{border:2px solid #374151}
 .month-day-num{font-size:14px;font-weight:600;color:#e2e8f0}
 .month-td.today .month-day-num{color:#fff}
-.month-habit-dots{display:flex;justify-content:center;gap:2px;margin-top:5px;flex-wrap:wrap}
-.h-dot{width:5px;height:5px;border-radius:50%}
 .month-mod{font-size:9px;color:#f59e0b;margin-top:2px}
 .month-conflict{font-size:10px;margin-top:2px}
-/* HABIT TRACKER */
-.habit-wrap{overflow-x:auto;padding:0 8px 32px}
-.habit-table{width:100%;border-collapse:separate;border-spacing:3px;min-width:580px}
-.habit-row-label{font-size:12px;color:#94a3b8;text-align:left;padding:5px 10px;white-space:nowrap}
-.habit-day-cell{text-align:center;padding:3px}
-.habit-check{width:28px;height:28px;border-radius:6px;border:1.5px solid #334155;background:#1e293b;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;margin:0 auto;transition:all .2s;user-select:none}
-.habit-check.done{background:#059669;border-color:#059669;color:#fff}
-.habit-streak{font-size:13px;font-weight:700;color:#f59e0b;text-align:right;padding:5px 10px}
-.habit-th{font-size:10px;color:#64748b;font-weight:700;text-align:center;padding:5px 3px;letter-spacing:.05em}
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal{background:#1e293b;border-radius:12px;padding:24px;width:100%;max-width:420px;border:1px solid #334155}
@@ -106,7 +95,6 @@ td.day-cell{vertical-align:top;padding:1px}
 <div class="tabs">
   <button class="tab-btn active" data-tab="week">&#128197; Week View</button>
   <button class="tab-btn" data-tab="month">&#128467; Month Overview</button>
-  <button class="tab-btn" data-tab="habits">&#9989; Habit Tracker</button>
 </div>
 
 <!-- TIMEZONE WINDOWS -->
@@ -198,14 +186,6 @@ td.day-cell{vertical-align:top;padding:1px}
   <div class="month-grid"><table class="month-table" id="month-table"></table></div>
 </div>
 
-<!-- HABIT TRACKER -->
-<div id="tab-habits" style="display:none">
-  <div class="nav-bar">
-    <button class="nav-btn" id="prev-habit-week">&#8592;</button>
-    <span class="nav-label" id="habit-week-label"></span>
-    <button class="nav-btn" id="next-habit-week">&#8594;</button>
-  </div>
-  <div class="habit-wrap"><table class="habit-table" id="habit-table"></table></div>
 </div>
 
 <!-- MODAL -->
@@ -291,65 +271,39 @@ const CALENDAR_EVENTS = [
 // Recurring SAP meetings by day-of-week (IST). cf:true = conflicts personal time boundary
 const RECURRING = [
   // Monday
-  {dow:1,s:'11:30',e:'11:55',l:'Team Weekly Sync',    sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:1,s:'13:00',e:'13:30',l:'1:1 — Direct Report',    sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:1,s:'14:00',e:'14:30',l:'1:1 — Direct Report',      sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:1,s:'14:30',e:'15:00',l:'1:1 — Direct Report',   sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:1,s:'15:00',e:'15:30',l:'1:1 — Direct Report',    sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:1,s:'17:00',e:'17:45',l:'Group Leads Weekly', sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:1,s:'20:30',e:'21:00',l:'Product Leads Weekly', sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
+  {dow:1,s:'11:30',e:'11:55',l:'SAP Work',    sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:1,s:'13:00',e:'13:30',l:'SAP Work',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'14:00',e:'14:30',l:'SAP Work',      sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'14:30',e:'15:00',l:'SAP Work',   sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'15:00',e:'15:30',l:'SAP Work',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:1,s:'17:00',e:'17:45',l:'SAP Work', sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:1,s:'20:30',e:'21:00',l:'⚠️ SAP Work', sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
   // Tuesday
-  {dow:2,s:'08:30',e:'09:00',l:'1:1 — Direct Report',    sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:2,s:'10:00',e:'10:30',l:'Tech Support Eng Sync',sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:2,s:'14:00',e:'14:45',l:'PM Group Sync',  sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:2,s:'15:00',e:'15:30',l:'1:1 — Peer Sync', sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:2,s:'15:30',e:'16:00',l:'Group Leads Sync',  sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:2,s:'17:00',e:'17:55',l:'Partner Weekly',    sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:2,s:'20:30',e:'21:30',l:'R&D LT Weekly',        sub:'⚠️ Conflicts reading time', cls:'conflict',cf:true},
-  {dow:2,s:'21:00',e:'21:45',l:'Team Weekly Call', sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
+  {dow:2,s:'08:30',e:'09:00',l:'SAP Work',    sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:2,s:'10:00',e:'10:30',l:'SAP Work',sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'14:00',e:'14:45',l:'SAP Work',  sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'15:00',e:'15:30',l:'SAP Work', sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'15:30',e:'16:00',l:'SAP Work',  sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'17:00',e:'17:55',l:'SAP Work',    sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:2,s:'20:30',e:'21:30',l:'⚠️ SAP Work',        sub:'⚠️ Conflicts reading time', cls:'conflict',cf:true},
+  {dow:2,s:'21:00',e:'21:45',l:'⚠️ SAP Work', sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
   // Wednesday
-  {dow:3,s:'10:00',e:'10:30',l:'1:1 — Manager',              sub:'Weekly',                   cls:'sap',     cf:false},
-  {dow:3,s:'13:00',e:'13:30',l:'1:1 — Direct Report',   sub:'Bi-weekly',                cls:'sap',     cf:false},
-  {dow:3,s:'20:30',e:'20:55',l:'Product Steerco',   sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
+  {dow:3,s:'10:00',e:'10:30',l:'SAP Work',              sub:'Weekly',                   cls:'sap',     cf:false},
+  {dow:3,s:'13:00',e:'13:30',l:'SAP Work',   sub:'Bi-weekly',                cls:'sap',     cf:false},
+  {dow:3,s:'20:30',e:'20:55',l:'⚠️ SAP Work',   sub:'⚠️ Conflicts journal time', cls:'conflict',cf:true},
   // Thursday
-  {dow:4,s:'10:30',e:'11:00',l:'1:1 — Direct Report',     sub:'Monthly',                  cls:'sap',     cf:false},
-  {dow:4,s:'13:30',e:'13:55',l:'Monthly Alignment',    sub:'Monthly',                  cls:'sap',     cf:false},
-  {dow:4,s:'14:00',e:'14:30',l:'Product Power-Trio',    sub:'Monthly',                  cls:'sap',     cf:false},
-  {dow:4,s:'19:30',e:'20:30',l:'Demo Day',             sub:'⚠️ Bi-weekly — 19:30 IST = 09:00 EST / 06:00 PST',  cls:'conflict',cf:true},
-  {dow:4,s:'21:00',e:'22:00',l:'Product Connectivity',sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
+  {dow:4,s:'10:30',e:'11:00',l:'SAP Work',     sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'13:30',e:'13:55',l:'SAP Work',    sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'14:00',e:'14:30',l:'SAP Work',    sub:'Monthly',                  cls:'sap',     cf:false},
+  {dow:4,s:'19:30',e:'20:30',l:'⚠️ SAP Work',             sub:'⚠️ Bi-weekly — 19:30 IST = 09:00 EST / 06:00 PST',  cls:'conflict',cf:true},
+  {dow:4,s:'21:00',e:'22:00',l:'⚠️ SAP Work',sub:'⚠️ Post 9pm — 21:00 IST = 07:30 PST — push to 20:30 IST/07:00 PST',  cls:'conflict',cf:true},
   // Friday
-  {dow:5,s:'13:30',e:'14:00',l:'Weekly Admin',     sub:'Product card updates',         cls:'sap',     cf:false},
+  {dow:5,s:'13:30',e:'14:00',l:'SAP Work',     sub:'Product card updates',         cls:'sap',     cf:false},
 ];
 
 // Classes considered "personal" — meetings overlapping these are flagged as conflicts
 const PERSONAL_CLS = new Set(['meditate','exercise','walk','bath','daughter','cats',
   'journal','reading','plan','entertain','weekend']);
-
-// ============================================================
-// HABITS
-// ============================================================
-const HABITS = [
-  {key:'med',  icon:'🧘', label:'Meditation'},
-  {key:'ex',   icon:'💪', label:'Exercise'},
-  {key:'walk', icon:'🚶', label:'Walk'},
-  {key:'cats', icon:'🐱', label:'Cats 3×'},
-  {key:'dau',  icon:'💕', label:'Daughter'},
-  {key:'cook', icon:'🍳', label:'Cooking'},
-  {key:'jnl',  icon:'📓', label:'Journal'},
-  {key:'read', icon:'📚', label:'Reading'},
-  {key:'plan', icon:'🥗', label:'Meal Plan'},
-  {key:'sap',  icon:'⏱', label:'SAP ≤7h'},
-  {key:'inc',  icon:'💼', label:'Income Work'},
-  {key:'prot', icon:'🥛', label:'Pre-workout protein'},
-  {key:'h2o',  icon:'💧', label:'Hydration 2L+'},
-  {key:'vitd', icon:'☀️', label:'Vit D + Calcium'},
-];
-const HABIT_COLORS = {
-  med:'#7c3aed',ex:'#059669',walk:'#0284c7',cats:'#0f766e',
-  dau:'#9d174d',cook:'#b45309',jnl:'#4338ca',read:'#5b21b6',
-  plan:'#44403c',sap:'#c2410c',inc:'#1d4ed8',
-  prot:'#92400e', h2o:'#0369a1', vitd:'#b45309'
-};
 
 // ============================================================
 // TIMEZONE GUIDE (IST = UTC+5:30):
@@ -588,8 +542,6 @@ function dayHasConflict(date){
 const today=new Date();today.setHours(0,0,0,0);
 let weekStart=today.getFullYear()<2027?new Date(2027,0,4):getMonday(today);
 let currentMonth=new Date(weekStart.getFullYear(),weekStart.getMonth(),1);
-let habitWeekStart=new Date(weekStart);
-
 // ============================================================
 // WEEK VIEW
 // ============================================================
@@ -712,18 +664,9 @@ function renderMonth(){
       if(sameDay(d,today)) td.classList.add('today');
       else if(d>=weekStart&&d<addDays(weekStart,7)) td.classList.add('cur-week');
 
-      const hData=JSON.parse(localStorage.getItem('h_'+dateKey(d))||'{}');
-      const isSun=d.getDay()===0;
-      const dots=isSun?'<div style="font-size:9px;color:#334155;margin-top:4px">free</div>':
-        HABITS.filter(h=>hData[h.key]).map(h=>
-          `<div class="h-dot" style="background:${HABIT_COLORS[h.key]}"></div>`
-        ).join('');
       const conflict=dayHasConflict(d);
 
-      td.innerHTML=`<div class="month-day-num">${dayNum}</div>`+
-        (hasOverride(d)?'<div class="month-mod">✎</div>':'')+
-        (conflict?'<div class="month-conflict">⚠️</div>':'')+
-        `<div class="month-habit-dots">${dots}</div>`;
+      td.innerHTML=`<div class="month-day-num">${dayNum}</div>`+(hasOverride(d)?'<div class="month-mod">✎</div>':'')+(conflict?'<div class="month-conflict">⚠️</div>':'');
 
       td.addEventListener('click',()=>{weekStart=getMonday(d);renderWeek();setTab('week');});
     }
@@ -734,77 +677,7 @@ function renderMonth(){
 }
 
 // ============================================================
-// HABIT TRACKER
 // ============================================================
-function renderHabits(){
-  const table=document.getElementById('habit-table');
-  table.innerHTML='';
-  const dates=[];
-  for(let i=0;i<7;i++) dates.push(addDays(habitWeekStart,i));
-
-  document.getElementById('habit-week-label').textContent=
-    'Week of '+dates[0].toLocaleDateString('en-IN',{month:'short',day:'numeric'})+', '+dates[0].getFullYear();
-
-  const thead=document.createElement('thead');
-  const hrow=document.createElement('tr');
-  const th0=document.createElement('th');
-  th0.className='habit-row-label';th0.style.textAlign='left';
-  th0.innerHTML='<span style="font-size:10px;color:#475569;font-weight:700;letter-spacing:.08em">HABIT</span>';
-  hrow.appendChild(th0);
-  const DAY_SHORT2=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  dates.forEach((d,i)=>{
-    const th=document.createElement('th');th.className='habit-th';
-    const isT=sameDay(d,today);
-    th.innerHTML=`<span style="color:${isT?'#60a5fa':'#64748b'}">${DAY_SHORT2[i]}</span><br/>`+
-      `<span style="font-size:9px;color:${isT?'#93c5fd':'#475569'}">${d.getDate()}</span>`;
-    hrow.appendChild(th);
-  });
-  const thS=document.createElement('th');thS.className='habit-th';thS.textContent='🔥';
-  hrow.appendChild(thS);
-  thead.appendChild(hrow);table.appendChild(thead);
-
-  const tbody=document.createElement('tbody');
-  HABITS.forEach(h=>{
-    const tr=document.createElement('tr');
-    const tdL=document.createElement('td');tdL.className='habit-row-label';
-    tdL.innerHTML=`${h.icon} <span style="color:#cbd5e1">${h.label}</span>`;
-    tr.appendChild(tdL);
-
-    dates.forEach(d=>{
-      const td=document.createElement('td');td.className='habit-day-cell';
-      if(d.getDay()===0){
-        td.innerHTML='<div style="text-align:center;font-size:16px;color:#334155">—</div>';
-      }else{
-        const hKey='h_'+dateKey(d);
-        const hData=JSON.parse(localStorage.getItem(hKey)||'{}');
-        const done=!!hData[h.key];
-        const isFuture=d>today;
-        const btn=document.createElement('div');
-        btn.className='habit-check'+(done?' done':'');
-        if(isFuture) btn.style.opacity='.35';
-        btn.textContent=done?'✓':'';
-        if(!isFuture){
-          btn.addEventListener('click',()=>{
-            const data=JSON.parse(localStorage.getItem(hKey)||'{}');
-            if(data[h.key]) delete data[h.key]; else data[h.key]=true;
-            localStorage.setItem(hKey,JSON.stringify(data));
-            renderHabits();
-          });
-        }
-        td.appendChild(btn);
-      }
-      tr.appendChild(td);
-    });
-
-    const tdStr=document.createElement('td');tdStr.className='habit-streak';
-    const st=getStreak(h.key);
-    tdStr.textContent=st>0?st+'d':'—';
-    tr.appendChild(tdStr);
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
-}
-
 function getStreak(hKey){
   let streak=0;
   const d=new Date(today);
@@ -881,12 +754,11 @@ function closeModal(){
 // TABS
 // ============================================================
 function setTab(name){
-  ['week','month','habits'].forEach(t=>{
+  ['week','month'].forEach(t=>{
     document.getElementById('tab-'+t).style.display=t===name?'block':'none';
     document.querySelector(`[data-tab="${t}"]`).classList.toggle('active',t===name);
   });
   if(name==='month') renderMonth();
-  if(name==='habits') renderHabits();
 }
 
 // ============================================================
@@ -899,8 +771,6 @@ document.getElementById('prev-month').addEventListener('click',()=>{
   currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()-1,1);renderMonth();});
 document.getElementById('next-month').addEventListener('click',()=>{
   currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);renderMonth();});
-document.getElementById('prev-habit-week').addEventListener('click',()=>{habitWeekStart=addDays(habitWeekStart,-7);renderHabits();});
-document.getElementById('next-habit-week').addEventListener('click',()=>{habitWeekStart=addDays(habitWeekStart,7);renderHabits();});
 document.getElementById('m-save').addEventListener('click',saveModal);
 document.getElementById('m-delete').addEventListener('click',deleteBlock);
 document.getElementById('m-reset').addEventListener('click',resetDay);
