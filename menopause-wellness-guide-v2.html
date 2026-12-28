@@ -236,9 +236,9 @@ details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-h
     <span class="badge badge-rose">Hypothyroidism</span>
     <span class="badge badge-teal">IBS / SIBO</span>
     <span class="badge badge-lav">Fibromyalgia</span>
-    <span class="badge badge-gold">Pre-Diabetic (HBA1C 6%)</span>
-    <span class="badge badge-sage">High LDL 131</span>
-    <span class="badge badge-rose">Low Iron</span>
+    <span class="badge badge-gold">Pre-Diabetic (HBA1C 6.1%)</span>
+    <span class="badge badge-sage">High LDL 151</span>
+    <span class="badge badge-sage">High Total Cholesterol 211</span>
     <span class="badge badge-teal">Menopausal</span>
   </div>
 </div>
@@ -253,6 +253,7 @@ details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-h
   <button class="tab-btn" onclick="showTab('tracker')">📋 Tracker</button>
   <button class="tab-btn" onclick="showTab('resources')">🔗 Resources</button>
   <button class="tab-btn" onclick="showTab('schedule')">📅 My Schedule</button>
+  <button class="tab-btn" onclick="showTab('labresults')">🧪 Lab Results</button>
 </nav>
 
 <div class="container">
@@ -262,17 +263,29 @@ details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-h
   <h2 class="section-title">Your Health Dashboard</h2>
   <p class="section-sub">Key blood markers to monitor + your daily healing rhythm</p>
 
+  <div style="background:linear-gradient(135deg,#FFF8E8,#FEF3D6);border:1px solid #E8D094;border-radius:10px;padding:11px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <span style="font-size:1.3em">🧪</span>
+    <div>
+      <span style="font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8B6914">Last blood test — </span>
+      <span style="font-weight:700;color:#5A3A00">October 21, 2026</span>
+      <span style="font-size:.8em;color:#8B6914"> · Orange Health Labs, Bengaluru · Full Body Checkup Advanced</span>
+    </div>
+    <span style="margin-left:auto;background:#FDE8E8;color:#C0392B;border-radius:6px;padding:3px 10px;font-size:.75em;font-weight:700">Retest due Jan 2027</span>
+  </div>
+
   <div class="stat-row">
-    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.0%</div><div class="stat-label">HBA1C</div><span class="stat-status status-warn">Pre-Diabetic</span></div>
-    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">131</div><div class="stat-label">LDL (mg/dL)</div><span class="stat-status status-high">High</span></div>
-    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">48.3</div><div class="stat-label">Serum Iron (µg/dL)</div><span class="stat-status status-low">Low</span></div>
-    <div class="stat-tile"><div class="stat-num" style="color:#E65100">26.5</div><div class="stat-label">Vitamin D (ng/mL)</div><span class="stat-status status-warn">Deficient</span></div>
-    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.3</div><div class="stat-label">Uric Acid (mg/dL)</div><span class="stat-status status-warn">Borderline High</span></div>
-    <div class="stat-tile"><div class="stat-num" style="color:#E65100">7.6%</div><div class="stat-label">Eosinophil</div><span class="stat-status status-warn">Elevated</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.1%</div><div class="stat-label">HBA1C</div><span class="stat-status status-warn">Pre-Diabetic ↑</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">151</div><div class="stat-label">LDL (mg/dL)</div><span class="stat-status status-high">High ↑</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">211</div><div class="stat-label">Total Chol (mg/dL)</div><span class="stat-status status-high">Borderline High</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#C0392B">41</div><div class="stat-label">HDL (mg/dL)</div><span class="stat-status status-low">Low</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#2E7D32">31.1</div><div class="stat-label">Vitamin D (ng/mL)</div><span class="stat-status status-ok">Sufficient ↑</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#2E7D32">98</div><div class="stat-label">Iron (µg/dL)</div><span class="stat-status status-ok">Normal ↑↑</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">6.45</div><div class="stat-label">Uric Acid (mg/dL)</div><span class="stat-status status-warn">Borderline High</span></div>
+    <div class="stat-tile"><div class="stat-num" style="color:#E65100">9.4%</div><div class="stat-label">Eosinophil</div><span class="stat-status status-warn">Elevated ↑</span></div>
   </div>
 
   <div class="info-box gold">
-    <strong>Retest targets (3 months):</strong> HBA1C &lt; 5.7% · LDL &lt; 100 mg/dL · Iron 60–170 µg/dL · Vitamin D 60–80 ng/mL · Uric Acid &lt; 6.0 mg/dL · Eosinophil &lt; 6%
+    <strong>Retest targets (Jan 2027 — 3-month priority):</strong> LDL &lt; 100 mg/dL · Total Cholesterol &lt; 200 · HDL &gt; 50 · HBA1C &lt; 5.7% · Vitamin D 60–80 ng/mL · Uric Acid &lt; 6.0 mg/dL · Eosinophil &lt; 6% (+ IgE test)
   </div>
 
   <hr class="divider">
@@ -320,7 +333,7 @@ details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-h
         <li>Lactose-free alternatives (IBS)</li>
         <li>Gluten-free diet preferred (SIBO)</li>
         <li>Brazil nuts for selenium (Hypothyroidism)</li>
-        <li>Halim seeds for iron (Low serum iron)</li>
+        <li>Iron normalized (98 µg/dL) — maintain with halim seeds + iron-rich foods</li>
         <li>Seed cycling: flax+pumpkin (1st half), sesame+sunflower (2nd half)</li>
         <li>No red meat (High uric acid)</li>
         <li>No alcohol, limit caffeine to 1 cup before 2pm</li>
@@ -828,6 +841,208 @@ details .detail-body{padding:0 14px 14px;font-size:.85em;color:var(--mid);line-h
 
     <div class="resource-item"><div class="res-icon">📚</div><div class="res-info"><a href="https://www.menopausedoctor.co.uk/book" target="_blank">The Menopause Bible — Dr. Louise Newson</a><p>Comprehensive guide to perimenopause and menopause management.</p></div></div>
     <div class="resource-item"><div class="res-icon">📚</div><div class="res-info"><a href="https://www.amazon.in/s?k=menopause+body+wisdom+ayurveda" target="_blank">The Menopause Makeover / Women's Bodies, Women's Wisdom</a><p>Christiane Northrup MD — integrative and Ayurvedic menopause wisdom.</p></div></div>
+  </div>
+</div>
+
+<!-- ======================================================= LAB RESULTS -->
+<div id="tab-labresults" class="tab-content">
+  <h2 class="section-title">Blood Test Results</h2>
+  <p class="section-sub">Orange Health Labs · Full Body Checkup Advanced · Report Ref: BLR7186616</p>
+
+  <div style="background:linear-gradient(135deg,#FFF8E8,#FEF3D6);border:1px solid #E8D094;border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8B6914;margin-bottom:3px">Lab Report Date</div>
+      <div style="font-size:1.4em;font-weight:700;color:#5A3A00">October 21, 2026</div>
+      <div style="font-size:.82em;color:#8B6914;margin-top:3px">Orange Health Labs · 953/28/1, Kothanur, Bengaluru 560077 · Patient ID: OHP920CB1564229</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8B6914;margin-bottom:3px">Priority Retest Due</div>
+      <div style="font-size:1.1em;font-weight:700;color:#C0392B">January 2027</div>
+      <div style="font-size:.78em;color:#8B6914">Lipids + HbA1C + IgE (new)</div>
+    </div>
+  </div>
+
+  <div style="background:#FDE8E8;border:1px solid #F5AFAF;border-radius:12px;padding:16px 20px;margin-bottom:16px">
+    <div style="font-size:.82em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#C0392B;margin-bottom:12px">⚠️ Results Needing Attention — 8 flags</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px">
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#C0392B">LDL: 151 mg/dL</div><div style="font-size:.78em;color:#666">Target &lt;100 · Significantly high</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#C0392B">Total Cholesterol: 211 mg/dL</div><div style="font-size:.78em;color:#666">Target &lt;200 · Borderline high</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#C0392B">HDL: 41 mg/dL</div><div style="font-size:.78em;color:#666">Target &gt;50 · Low "good" cholesterol</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#E65100">HbA1C: 6.1%</div><div style="font-size:.78em;color:#666">Pre-Diabetes range (5.7–6.4%)</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#E65100">Eosinophils: 9.4%</div><div style="font-size:.78em;color:#666">High (1–6%) · Doctor: check IgE levels</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#E65100">Uric Acid: 6.45 mg/dL</div><div style="font-size:.78em;color:#666">Slightly high (2.5–6.2) · Correlate clinically</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#E65100">MPV: 13.1 fL</div><div style="font-size:.78em;color:#666">Slightly high (7–13) · Mean platelet volume</div></div>
+      <div style="background:white;border-radius:8px;padding:10px 12px"><div style="font-weight:700;font-size:.88em;color:#E65100">Mean Blood Glucose: 128 mg/dL</div><div style="font-size:.78em;color:#666">High (target &lt;117) · Reflects HbA1C</div></div>
+    </div>
+  </div>
+
+  <div style="background:#E8F5E9;border:1px solid #A5D6A7;border-radius:12px;padding:14px 20px;margin-bottom:24px">
+    <div style="font-size:.82em;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#2E7D32;margin-bottom:10px">✅ Improvements &amp; Good News</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:.84em">
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#2E7D32;font-weight:700">Iron: 48.3 → 98 µg/dL ✓ Now Normal</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#2E7D32;font-weight:700">Vitamin D: 26.5 → 31.1 ng/mL ✓ Now Sufficient</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#1565C0;font-weight:700">CRP: 1.1 — Excellent, low inflammation</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#1565C0;font-weight:700">Thyroid TSH: 2.56 — Normal</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#1565C0;font-weight:700">Kidney eGFR: 106.7 — Excellent</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#1565C0;font-weight:700">Liver ALT/AST — Normal</span>
+      <span style="background:white;border-radius:6px;padding:5px 11px;color:#1565C0;font-weight:700">Vitamin B12: 601 — Normal</span>
+    </div>
+  </div>
+
+  <details open>
+    <summary>Cardiovascular / Lipid Profile <span style="float:right;font-weight:400;font-size:.85em;color:#C0392B">⚠️ 5 flags — Priority</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Total Cholesterol</td><td style="font-weight:700;color:#E65100">211 mg/dL</td><td>&lt;200</td><td><span class="warn-pill">BORDERLINE HIGH</span></td></tr>
+          <tr><td>Triglycerides</td><td>95 mg/dL</td><td>&lt;150</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>HDL (Good Cholesterol)</td><td style="font-weight:700;color:#C0392B">41 mg/dL</td><td>&gt;50</td><td><span class="stop-pill">LOW</span></td></tr>
+          <tr><td>LDL (Bad Cholesterol)</td><td style="font-weight:700;color:#C0392B">151 mg/dL</td><td>&lt;100</td><td><span class="stop-pill">HIGH</span></td></tr>
+          <tr><td>Non-HDL Cholesterol</td><td style="font-weight:700;color:#C0392B">170 mg/dL</td><td>&lt;130</td><td><span class="stop-pill">HIGH</span></td></tr>
+          <tr><td>VLDL Cholesterol</td><td>19 mg/dL</td><td>&lt;30</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Cholesterol/HDL Ratio</td><td style="font-weight:700;color:#C0392B">5.1</td><td>3.3–4.4</td><td><span class="stop-pill">HIGH</span></td></tr>
+          <tr><td>LDL/HDL Ratio</td><td style="font-weight:700;color:#C0392B">3.7</td><td>0.5–3.0</td><td><span class="stop-pill">HIGH</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box rose" style="margin-top:12px;font-size:.82em">
+        <strong>Priority action:</strong> LDL at 151 is significantly above target. At perimenopause, estrogen decline raises cardiovascular risk — this needs focus. Continue avoiding saturated fats &amp; fried foods; increase soluble fibre (oats, barley, dal), omega-3 fatty fish 3×/week, and regular aerobic exercise. Retest Jan 2027.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Diabetic Profile <span style="float:right;font-weight:400;font-size:.85em;color:#E65100">⚠️ 2 flags</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Random Blood Glucose</td><td>89 mg/dL</td><td>70–140</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>HbA1C</td><td style="font-weight:700;color:#E65100">6.1%</td><td>&lt;5.7% Normal · 5.7–6.4% Pre-Diabetes</td><td><span class="warn-pill">PRE-DIABETES</span></td></tr>
+          <tr><td>Mean Blood Glucose</td><td style="font-weight:700;color:#E65100">128 mg/dL</td><td>&lt;117</td><td><span class="warn-pill">HIGH</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box gold" style="margin-top:12px;font-size:.82em">
+        HbA1C of 6.1% is in the pre-diabetes zone (reversible with lifestyle). Continue the current diet protocol: no sugar/refined carbs, protein-first meals, finish dinner by 7:30 PM, and 10,000 steps daily.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Complete Blood Count (CBC) with ESR <span style="float:right;font-weight:400;font-size:.85em;color:#E65100">⚠️ 3 flags</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Hemoglobin</td><td>12.8 g/dL</td><td>12–15</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>RBC Count</td><td>4.48 mill/mm³</td><td>3.8–4.8</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>WBC (TC)</td><td>5370 cells/mm³</td><td>4000–10000</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Platelets</td><td>249 × 10³/µL</td><td>150–450</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>ESR</td><td>13 mm/h</td><td>0–20</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Eosinophils</td><td style="font-weight:700;color:#E65100">9.4%</td><td>1–6%</td><td><span class="warn-pill">HIGH</span></td></tr>
+          <tr><td>AEC (Absolute Eosinophil)</td><td style="font-weight:700;color:#E65100">505 /mm³</td><td>20–500</td><td><span class="warn-pill">SLIGHTLY HIGH</span></td></tr>
+          <tr><td>MPV (Mean Platelet Volume)</td><td style="font-weight:700;color:#E65100">13.1 fL</td><td>7–13</td><td><span class="warn-pill">SLIGHTLY HIGH</span></td></tr>
+          <tr><td>NLR (Neutrophil/Lymphocyte)</td><td>1.3</td><td>1–3</td><td><span class="safe-pill">Normal</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box gold" style="margin-top:12px;font-size:.82em">
+        <strong>Eosinophilia note (doctor's advisory):</strong> Kindly correlate clinically and check IgE levels for further evaluation. Elevated eosinophils may indicate allergic response or food sensitivities — relevant given IBS/SIBO history.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Nutritional Status — Iron · B12 · Vitamin D <span style="float:right;font-weight:400;font-size:.85em;color:#2E7D32">✅ All Normal — Improved!</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Serum Iron</td><td style="font-weight:700;color:#2E7D32">98 µg/dL ↑ (was 48.3)</td><td>50–170</td><td><span class="safe-pill">Normal — IMPROVED</span></td></tr>
+          <tr><td>TIBC</td><td>281 µg/dL</td><td>265–497</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Transferrin Saturation</td><td>34.9%</td><td>22–55%</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Vitamin B12</td><td>601 pg/mL</td><td>187–883</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Vitamin D (25-OH)</td><td style="font-weight:700;color:#2E7D32">31.1 ng/mL ↑ (was 26.5)</td><td>Sufficient: 30–100</td><td><span class="safe-pill">Sufficient — IMPROVED</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box sage" style="margin-top:12px;font-size:.82em">
+        Iron has normalized from 48.3 → 98 µg/dL — halim seeds and iron protocol are working. Continue to maintain. Vitamin D at 31.1 is just at the sufficient threshold — target 60–80 for optimal bone protection at menopause. Consider increasing weekly D3 dose.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Kidney Function &amp; Electrolytes <span style="float:right;font-weight:400;font-size:.85em;color:#E65100">⚠️ 2 minor flags</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Creatinine</td><td>0.68 mg/dL</td><td>0.5–1.1</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>eGFR</td><td style="font-weight:700;color:#2E7D32">106.7 mL/min/1.73m²</td><td>≥90 = Normal</td><td><span class="safe-pill">Excellent</span></td></tr>
+          <tr><td>BUN</td><td>12.3 mg/dL</td><td>6–20</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Uric Acid</td><td style="font-weight:700;color:#E65100">6.45 mg/dL</td><td>2.5–6.2</td><td><span class="warn-pill">SLIGHTLY HIGH</span></td></tr>
+          <tr><td>Sodium</td><td>141 mmol/L</td><td>136–145</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Potassium</td><td>4.1 mmol/L</td><td>3.5–5.1</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Chloride</td><td style="font-weight:700;color:#E65100">108 mmol/L</td><td>98–107</td><td><span class="warn-pill">SLIGHTLY HIGH</span></td></tr>
+          <tr><td>Calcium</td><td>8.8 mg/dL</td><td>8.4–10.2</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Microalbumin/Creatinine Ratio</td><td>&lt;9.6</td><td>&lt;30 = Normal</td><td><span class="safe-pill">Normal</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary>Thyroid Function (TFT) <span style="float:right;font-weight:400;font-size:.85em;color:#2E7D32">✅ All Normal</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>T3 (Triiodothyronine)</td><td>0.76 ng/mL</td><td>0.35–1.93</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>T4 (Thyroxine)</td><td>8.66 µg/dL</td><td>4.87–11.72</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>TSH</td><td>2.56 µIU/mL</td><td>0.35–4.94</td><td><span class="safe-pill">Normal</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box teal" style="margin-top:12px;font-size:.82em">
+        Thyroid well-managed. TSH at 2.56 is in the optimal range. Continue current thyroid medication protocol.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Liver Function (LFT) <span style="float:right;font-weight:400;font-size:.85em;color:#2E7D32">✅ All Normal</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>AST/SGOT</td><td>19 U/L</td><td>11–34</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>ALT/SGPT</td><td>14 U/L</td><td>&lt;34</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>ALP</td><td>78 U/L</td><td>46–122</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>GGT</td><td>23 U/L</td><td>&lt;38</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Total Protein</td><td>7.5 g/dL</td><td>6.4–8.3</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Albumin</td><td>4.64 g/dL</td><td>3.5–5.2</td><td><span class="safe-pill">Normal</span></td></tr>
+          <tr><td>Bilirubin (Total)</td><td>0.60 mg/dL</td><td>0.3–1.2</td><td><span class="safe-pill">Normal</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary>Inflammation Markers <span style="float:right;font-weight:400;font-size:.85em;color:#2E7D32">✅ Excellent</span></summary>
+    <div class="detail-body">
+      <table class="supp-table" style="margin-top:8px">
+        <thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>CRP (C-Reactive Protein)</td><td style="font-weight:700;color:#2E7D32">1.1 mg/L</td><td>≤5 mg/L</td><td><span class="safe-pill">Excellent</span></td></tr>
+          <tr><td>ESR</td><td>13 mm/h</td><td>0–20</td><td><span class="safe-pill">Normal</span></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box sage" style="margin-top:12px;font-size:.82em">
+        CRP at 1.1 is excellent — no systemic inflammation detected. This is very reassuring for fibromyalgia monitoring. The anti-inflammatory diet protocol (turmeric, omega-3, no refined carbs) appears to be working well.
+      </div>
+    </div>
+  </details>
+
+  <div class="disclaimer" style="margin-top:24px">
+    <strong>Report:</strong> Orange Health Labs, Bengaluru · BLR7186616 · Collected 21/10/2026 07:56 AM · Approved by Dr. Shachi Shrivastava MBBS MD (Pathology) &amp; Dr. Shivaprakash MSc PhD (Medical Biochemistry). This dashboard is for personal health tracking only. Always follow your treating physician's clinical advice — blood marker targets shown are general guidelines.
   </div>
 </div>
 
